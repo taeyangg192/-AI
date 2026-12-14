@@ -101,7 +101,7 @@
           id="dateSelect"
           class="px-3 py-1.5 text-xs sm:text-sm font-semibold bg-[#181e2c] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500 cursor-pointer"
         >
-          <option id="latestDateOption" value="latest">2026년 12월 14일 (월) 마감</option>
+          <option id="latestDateOption" value="2026-12-14">2026년 12월 14일 (월) 마감</option>
           <option value="custom">사용자 추가 리포트 (누적)</option>
         </select>
 
@@ -121,7 +121,7 @@
       <div class="glass-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold tracking-wider uppercase text-slate-400">KOSPI 코스피</span>
-          <span id="kospiTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono">실시간/마감 지수</span>
+          <span id="kospiTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono">거래대금 12.17조</span>
         </div>
         <div class="mt-2 flex items-baseline gap-2.5">
           <span id="kospiCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">5,131.24</span>
@@ -135,7 +135,7 @@
       <div class="glass-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden border-krUp/30">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold tracking-wider uppercase text-slate-400">KOSDAQ 코스닥</span>
-          <span id="kosdaqTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-krUp/15 text-krUp font-mono font-semibold">실시간/마감 지수</span>
+          <span id="kosdaqTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-krUp/15 text-krUp font-mono font-semibold">거래대금 6.44조</span>
         </div>
         <div class="mt-2 flex items-baseline gap-2.5">
           <span id="kosdaqCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">734.17</span>
@@ -149,16 +149,17 @@
       <div class="glass-panel rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#161b29] to-[#1d1624]">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold tracking-wider text-rose-400">MONEY FLOW · 핵심 주도 테마</span>
-          <span id="flowCountBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-semibold">일일 수급 요약</span>
+          <span id="flowCountBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-semibold">상한가 총 10종목</span>
         </div>
         <div class="mt-2">
           <div id="topThemeVal" class="text-lg sm:text-xl font-extrabold text-white">AI·사이버보안 & 제약·바이오</div>
-          <div id="moneyFlowVal" class="text-xs text-slate-300 mt-1">대형 반도체 차익실현 → 보안·바이오 순환매</div>
+          <div id="moneyFlowVal" class="text-xs text-slate-300 mt-1 hidden"></div>
         </div>
         <div id="themeTagsContainer" class="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
           <span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30">#엔키화이트햇 2연상</span>
           <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">#보안주 4상한가</span>
           <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">#바이오 순환매</span>
+          <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">#유수홀딩스 공개매수</span>
         </div>
       </div>
     </section>
@@ -183,21 +184,21 @@
         onclick="switchTab('tomorrow-plan')"
         class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-bgCard text-slate-400 hover:text-white hover:bg-bgHover"
       >
-        🎯 핵심 공략주 & 수급 체크리스트
+        🎯 내일(15일) 핵심 공략주 & 수급 체크리스트
       </button>
       <button
         data-tab="ai-analyzer"
         onclick="switchTab('ai-analyzer')"
         class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-bgCard text-slate-400 hover:text-white hover:bg-bgHover"
       >
-        🤖 새 시황 추가 / 마감뉴스 브리핑
+        🤖 새 시황 추가 / AI 자동 분석기
       </button>
     </nav>
 
     <section id="tab-top-stocks" class="tab-content space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="setStockFilter('all')" data-filter="all" id="allFilterBtn" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900 transition">전체 종목</button>
+          <button onclick="setStockFilter('all')" data-filter="all" id="allFilterBtn" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900 transition">전체 종목 (22)</button>
           <button onclick="setStockFilter('volume')" data-filter="volume" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">💰 거래대금 상위</button>
           <button onclick="setStockFilter('gainer')" data-filter="gainer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🚀 상승률 상위 (+20%↑)</button>
           <button onclick="setStockFilter('limit')" data-filter="limit" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🔺 상한가 달성</button>
@@ -212,7 +213,7 @@
       <div class="glass-panel rounded-2xl p-4 sm:p-5 border-l-4 border-l-krUp">
         <h2 class="text-base sm:text-lg font-extrabold text-white">오늘 돈의 이동 경로 (Sector Money Flow)</h2>
         <p id="sectorBannerDesc" class="text-xs sm:text-sm text-slate-400 mt-1">
-          대형주 수급과 테마·섹터별 대장주 → 후발주 흐름을 한눈에 비교합니다.
+          코스피 대형 반도체에서 차익실현 매물이 나오는 동안, 단기 테마 수급은 <span class="text-rose-400 font-bold">AI·사이버보안(상한가 4개 + 20%대 5개)</span>으로 쏠렸고, 지수 반등 수급은 <span class="text-emerald-400 font-bold">제약·바이오와 2차전지</span>로 이동했습니다.
         </p>
       </div>
 
@@ -223,7 +224,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-base sm:text-lg font-extrabold text-white">🎯 장 초반 공략 핵심 후보군</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">🎯 내일(15일) 장 초반 공략 핵심 후보군 (1~5순위)</h2>
             <span class="text-xs text-slate-400">시초가 갭 및 눌림목 시나리오</span>
           </div>
           <div id="watchlistContainer" class="space-y-3"></div>
@@ -236,46 +237,53 @@
               <button onclick="resetChecklist()" class="text-[11px] text-slate-400 hover:text-white underline">초기화</button>
             </div>
             <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-              장중 <strong class="text-rose-400">09:30~35분</strong>부터 첫 실시간 잠정치가 찍히므로 호가창과 수급 강도를 함께 확인합니다.
+              장 마감 후엔 15:30 확정치만 남지만, 장중에는 <strong class="text-rose-400">09:30~35분</strong>부터 첫 실시간 잠정치가 찍힙니다.
             </p>
             <div id="checklistItems" class="space-y-2.5"></div>
+
+            <div class="mt-5 pt-4 border-t border-borderSubtle space-y-2">
+              <div class="text-xs font-bold text-amber-400">⚡ 급등 직전 메이저 수급 전조 4가지</div>
+              <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed">
+                <li>• <strong class="text-white">지수 급락일 방어력:</strong> 11일 폭락장에서 밀리지 않고 양봉으로 버틴 종목군</li>
+                <li>• <strong class="text-white">선행 뉴스 잠복:</strong> 보안·해킹 뉴스가 2~3일 전부터 나왔으나 주가만 횡보한 경우</li>
+                <li>• <strong class="text-white">신규 상장 트리거:</strong> 대장주(엔키화이트햇) 폭등 직후 동종 업계 호가창 매수세 유입</li>
+                <li>• <strong class="text-white">이평선 수렴 돌파:</strong> 거래량 바닥 후 전일 대비 200~300% 거래량 동반 첫 장대양봉</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="tab-ai-analyzer" class="tab-content hidden space-y-6">
-      <div class="glass-panel rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">NEWS & BRIEFING</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">평일 마감뉴스 & 주말 이슈</h2>
-          </div>
-        </div>
-        <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-      </div>
-
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="glass-panel rounded-2xl p-5 space-y-4 border border-rose-500/30">
           <div>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">QUICK MEMO PARSER</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">메모 텍스트로 종목 카드 빠른 추가</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">장마감 종목 & 뉴스 빠른 카드 추가</h2>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed">
-            <strong class="text-slate-200">종목명 + 등락률(%) + 한줄 메모</strong> 형태로 붙여넣으면 대시보드 카드로 바로 추가됩니다.
+            <strong class="text-slate-200">종목명, 등락률(%), 재료/뉴스</strong>를 한 줄씩 붙여넣으면 대시보드 카드로 바로 추가됩니다.
           </p>
-          <textarea
-            id="rawMarketInput"
-            rows="5"
-            placeholder="예시:&#10;한화에어로스페이스 +8.5% 방산 수주 기대감&#10;알테오젠 +8.42% 바이오 순환매 수급"
-            class="w-full p-3 text-xs sm:text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-rose-500"
-          ></textarea>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">원본 데이터 붙여넣기</label>
+            <textarea
+              id="rawMarketInput"
+              rows="6"
+              placeholder="예시:&#10;한화에어로스페이스 +8.5% 폴란드 K9 추가 계약 기대감&#10;알테오젠 +8.42% 바이오 순환매 수급 유입"
+              class="w-full p-3 text-xs sm:text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-rose-500"
+            ></textarea>
+          </div>
+
           <button
+            id="analyzeBtn"
             onclick="parseMemoToStocks()"
-            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-krUp to-rose-600 hover:from-rose-500 hover:to-rose-500 text-white text-xs sm:text-sm font-extrabold transition"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-krUp to-rose-600 hover:from-rose-500 hover:to-rose-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-rose-900/30 transition flex items-center justify-center gap-2"
           >
             <span>⚡ 메모에서 종목 카드 추출 및 추가</span>
           </button>
+
           <div id="aiStatusBox" class="hidden p-3 rounded-xl bg-slate-900/90 border border-borderSubtle text-xs text-slate-300"></div>
         </div>
 
@@ -313,12 +321,12 @@
 
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">핵심 상승 재료 및 뉴스 *</label>
-              <input required id="mCatalyst" type="text" placeholder="예: 보안 이슈 부각 및 수급 유입" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
+              <input required id="mCatalyst" type="text" placeholder="예: 글로벌 해킹 이슈 부각 및 기관 순매수 유입" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">차트 및 수급 흐름 요약</label>
-              <input id="mChartFlow" type="text" placeholder="예: 거래량 동반 장대양봉 마감" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
+              <input id="mChartFlow" type="text" placeholder="예: 장 초반 20일선 돌파 후 거래량 동반 장대양봉 마감" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
             </div>
 
             <div class="flex items-center justify-between pt-1">
@@ -333,6 +341,14 @@
             </div>
           </form>
         </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-5 space-y-4">
+        <div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">NEWS BRIEFING</span>
+          <h3 class="text-base font-extrabold text-white mt-1">평일 마감뉴스 & 주말 이슈</h3>
+        </div>
+        <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
     </section>
 
@@ -363,7 +379,7 @@
           </div>
           <div>
             <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-              <span>일중 흐름 요약</span>
+              <span>장중 주가 궤적</span>
               <span id="modalCandleTag" class="font-bold text-krUp">상승 마감</span>
             </div>
             <div id="modalChartSvg" class="w-full h-24 bg-[#131722] rounded-lg border border-slate-800/80 p-2 flex items-center justify-center"></div>
@@ -393,71 +409,466 @@
   <script>
     const INITIAL_STOCKS = [
       {
-        id: 'sec_stock_1',
-        name: '삼성전자',
+        id: 'enki',
+        name: '엔키화이트햇',
+        market: '코스닥',
+        change: 30.00,
+        isLimitUp: true,
+        isVolumeTop: true,
+        volumeText: '거래대금 약 3,965억',
+        sector: 'AI·사이버보안',
+        role: '섹터 원탑 대장주',
+        supply: '상장 첫날 기관 물량 잠김 + 개인·단기 수급 폭발',
+        catalyst: [
+          '코스닥 상장 2일차 연속 급등 (공모가 16,500원 대비 4.4배인 72,800원 도달)',
+          'AI 보안 위협 부각 및 공격형 사이버보안 플랫폼 고성장 기대',
+          '기존 보안 테마주 전체의 수급을 끌어올리는 트리거 역할'
+        ],
+        chartFlow: '공모가 대비 급등 마감 후 유통물량이 잠기면서 상한가에 직행해 매수 잔량을 쌓았습니다.',
+        chartPoints: [15, 35, 65, 92, 95, 95, 95, 95],
+        peers: ['휴네시온', '샌즈랩', '한국전자인증', '파수AI', '안랩']
+      },
+      {
+        id: 'skhynix',
+        name: 'SK하이닉스',
         market: '코스피',
-        change: 1.20,
+        change: 2.23,
         isLimitUp: false,
         isVolumeTop: true,
-        volumeText: '거래대금 상위',
+        volumeText: '코스피 거래대금 최상위',
         sector: '반도체 대형주',
-        role: '지수 대표 대형주',
-        supply: '장중 수급 확인 대기',
-        catalyst: ['워크플로 실행 후 최신 시세 및 재료가 반영됩니다.'],
-        chartFlow: '주요 이동평균선 및 거래대금 흐름 확인 필요',
-        chartPoints: [40, 48, 52, 58, 62, 65],
+        role: '지수 주도 대형주',
+        supply: '기타법인 자사주 매입 vs 오후 외국인 매도',
+        catalyst: [
+          '낙폭 과대에 따른 저가 반발 매수세 유입 및 미 기술주 반등 영향',
+          '자사주 매입 수급이 하단을 지지'
+        ],
+        chartFlow: '장 초반 강세 출발 후 오후 외국인 수급 변화에 따라 상승폭 일부를 조절했습니다.',
+        chartPoints: [55, 85, 90, 78, 68, 62, 60, 58],
+        peers: ['삼성전자']
+      },
+      {
+        id: 'samsung',
+        name: '삼성전자',
+        market: '코스피',
+        change: -0.23,
+        isLimitUp: false,
+        isVolumeTop: true,
+        volumeText: '코스피 거래대금 최상위',
+        sector: '반도체 대형주',
+        role: '지수 대장주',
+        supply: '외국인 순매도 출회로 약보합 전환',
+        catalyst: [
+          '글로벌 반도체 업종 경계심리 작용',
+          '단기 반등에 따른 차익실현 매물 출회'
+        ],
+        chartFlow: '출발 이후 수급 변화에 따라 약보합권에서 마감했습니다.',
+        chartPoints: [65, 72, 68, 58, 50, 46, 44, 45],
         peers: ['SK하이닉스']
+      },
+      {
+        id: 'lges',
+        name: 'LG에너지솔루션',
+        market: '코스피',
+        change: 4.85,
+        isLimitUp: false,
+        isVolumeTop: true,
+        volumeText: '거래대금 상위 (2차전지 대장)',
+        sector: '2차전지·자동차부품',
+        role: '2차전지 대형 대장주',
+        supply: '저가 반발 매수세 및 기관 수급 유입',
+        catalyst: [
+          '2차전지·화학 업종 전반의 저가 반발 매수세 집중',
+          '코스닥 2차전지 대형주와 동반 강세'
+        ],
+        chartFlow: '장 초반 급등 출발 후 견조한 흐름을 유지하며 양봉으로 마감했습니다.',
+        chartPoints: [30, 82, 85, 84, 86, 85, 84, 85],
+        peers: ['오리엔트정공', '유니켐']
+      },
+      {
+        id: 'samsungbio',
+        name: '삼성바이오로직스',
+        market: '코스피',
+        change: 5.04,
+        isLimitUp: false,
+        isVolumeTop: true,
+        volumeText: '거래대금 상위 (의약품 주도)',
+        sector: '제약·바이오',
+        role: '코스피 바이오 대장주',
+        supply: '기관 순매수 집중',
+        catalyst: [
+          '의약품 업종 강세 및 금리 사이클 수혜 기대감',
+          '시총 상위 대형주 중 탄력적인 기관 수급 유입'
+        ],
+        chartFlow: '우상향 흐름을 유지하며 강세로 마감했습니다.',
+        chartPoints: [25, 45, 58, 68, 75, 82, 88, 92],
+        peers: ['알테오젠', '에이비엘바이오', '아이빔테크놀로지', '넥스아이']
+      },
+      {
+        id: 'alteogen',
+        name: '알테오젠',
+        market: '코스닥',
+        change: 8.42,
+        isLimitUp: false,
+        isVolumeTop: true,
+        volumeText: '코스닥 거래대금 1위권',
+        sector: '제약·바이오',
+        role: '코스닥 바이오 대장주',
+        supply: '외국인·기관 동반 쌍끌이 순매수',
+        catalyst: [
+          '코스닥 시총 상위 바이오 순환매 수급 집중',
+          '외국인·기관 동반 매수세로 코스닥 지수 반등 견인'
+        ],
+        chartFlow: '장대양봉을 형성하며 단기 이평선을 돌파했습니다.',
+        chartPoints: [20, 42, 55, 62, 74, 80, 86, 90],
+        peers: ['삼성바이오로직스', '에이비엘바이오', '아이빔테크놀로지', '넥스아이']
+      },
+      {
+        id: 'hunesion',
+        name: '휴네시온',
+        market: '코스닥',
+        change: 30.00,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: '보안 1군 상한가',
+        sector: 'AI·사이버보안',
+        role: '1군 동반 상한가',
+        supply: '대장주 상한가 직후 단타·프로그램 수급 집중',
+        catalyst: ['보안 테마 확산 속 1순위 후발 상한가 안착'],
+        chartFlow: '거래량 증가와 함께 상한가로 마감했습니다.',
+        chartPoints: [15, 28, 52, 85, 95, 95, 95, 95],
+        peers: ['엔키화이트햇', '샌즈랩', '한국전자인증', '파수AI', '안랩']
+      },
+      {
+        id: 'sandsLab',
+        name: '샌즈랩',
+        market: '코스닥',
+        change: 29.97,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: '보안 1군 상한가',
+        sector: 'AI·사이버보안',
+        role: '1군 동반 상한가',
+        supply: '외국인·단기 매수 유입',
+        catalyst: ['사이버 위협 인텔리전스 및 보안 수요 부각으로 상한가 합류'],
+        chartFlow: '거래량 동반 상한가 마감했습니다.',
+        chartPoints: [12, 22, 40, 68, 88, 95, 95, 95],
+        peers: ['엔키화이트햇', '휴네시온', '한국전자인증', '파수AI', '안랩']
+      },
+      {
+        id: 'kica',
+        name: '한국전자인증',
+        market: '코스닥',
+        change: 29.88,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: '보안 1군 상한가',
+        sector: 'AI·사이버보안',
+        role: '1군 동반 상한가',
+        supply: '단기 매수세 확산',
+        catalyst: ['디지털 인증·보안 테마 강세 속 상한가 안착'],
+        chartFlow: '오후장 매수세 유입으로 상한가 마감했습니다.',
+        chartPoints: [18, 25, 35, 50, 72, 90, 95, 95],
+        peers: ['엔키화이트햇', '휴네시온', '샌즈랩', '파수AI', '안랩']
+      },
+      {
+        id: 'fasoo',
+        name: '파수AI',
+        market: '코스닥',
+        change: 27.77,
+        isLimitUp: false,
+        isVolumeTop: false,
+        volumeText: '보안 2군 후발 급등',
+        sector: 'AI·사이버보안',
+        role: '2군 핵심 후발주',
+        supply: '기관·단기 순환매 유입',
+        catalyst: ['데이터·AI 보안 솔루션 기대감으로 27%대 급등'],
+        chartFlow: '고점 부근에서 강하게 버티며 마감했습니다.',
+        chartPoints: [15, 25, 42, 60, 78, 92, 86, 88],
+        peers: ['엔키화이트햇', '휴네시온', '샌즈랩', '안랩', '싸이버원']
+      },
+      {
+        id: 'ahnlab',
+        name: '안랩',
+        market: '코스닥',
+        change: 23.95,
+        isLimitUp: false,
+        isVolumeTop: true,
+        volumeText: '보안 섹터 대표 대형주',
+        sector: 'AI·사이버보안',
+        role: '2군 섹터 대형주',
+        supply: '기관 수급 유입',
+        catalyst: ['정보보호 강화 모멘텀으로 23%대 급등'],
+        chartFlow: '장대양봉으로 강세 마감했습니다.',
+        chartPoints: [20, 32, 48, 62, 70, 78, 82, 80],
+        peers: ['엔키화이트햇', '파수AI', '휴네시온', '모니터랩', '파이오링크']
+      },
+      {
+        id: 'cyberone',
+        name: '싸이버원',
+        market: '코스닥',
+        change: 22.05,
+        isLimitUp: false,
+        isVolumeTop: false,
+        volumeText: '보안 2군 후발 급등',
+        sector: 'AI·사이버보안',
+        role: '2군 후발주',
+        supply: '테마 순환매 수급',
+        catalyst: ['보안관제·컨설팅 수요 기대감으로 동반 급등'],
+        chartFlow: '거래량 증가와 함께 +22%대 마감했습니다.',
+        chartPoints: [15, 20, 30, 48, 65, 76, 74, 75],
+        peers: ['엔키화이트햇', '휴네시온', '파수AI', '모니터랩']
+      },
+      {
+        id: 'monitorapp',
+        name: '모니터랩',
+        market: '코스닥',
+        change: 21.60,
+        isLimitUp: false,
+        isVolumeTop: false,
+        volumeText: '보안 2군 후발 급등',
+        sector: 'AI·사이버보안',
+        role: '2군 후발주',
+        supply: '단기 테마 수급 유입',
+        catalyst: ['클라우드 보안 솔루션 부각으로 동반 강세'],
+        chartFlow: '거래량 동반 양봉 마감했습니다.',
+        chartPoints: [18, 22, 34, 52, 68, 75, 72, 73],
+        peers: ['엔키화이트햇', '파이오링크', '안랩', '파수AI']
+      },
+      {
+        id: 'piolink',
+        name: '파이오링크',
+        market: '코스닥',
+        change: 20.94,
+        isLimitUp: false,
+        isVolumeTop: false,
+        volumeText: '보안 2군 후발 급등',
+        sector: 'AI·사이버보안',
+        role: '2군 후발주',
+        supply: '단기 테마 수급 유입',
+        catalyst: ['네트워크·클라우드 보안 인프라 수혜 기대'],
+        chartFlow: '+20%대 강세 마감했습니다.',
+        chartPoints: [16, 24, 38, 50, 62, 70, 71, 71],
+        peers: ['모니터랩', '안랩', '휴네시온']
+      },
+      {
+        id: 'yusu',
+        name: '유수홀딩스',
+        market: '코스피',
+        change: 30.00,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: '코스피 상한가',
+        sector: '공개매수·M&A',
+        role: '개별 모멘텀 대장',
+        supply: '공개매수 이슈로 상한가 안착',
+        catalyst: ['공개매수 추진 모멘텀 부각'],
+        chartFlow: '상한가로 마감했습니다.',
+        chartPoints: [95, 95, 95, 95, 95, 95, 95, 95],
+        peers: []
+      },
+      {
+        id: 'agentai',
+        name: '에이전트AI',
+        market: '코스닥',
+        change: 29.98,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: 'AI 정책 테마 상한가',
+        sector: 'AI SW·디지털트윈',
+        role: '정책 모멘텀 상한가',
+        supply: '정책 기대감 단기 수급 유입',
+        catalyst: ['AI 서비스 출시 기대감으로 상한가 안착'],
+        chartFlow: '상한가에 안착했습니다.',
+        chartPoints: [20, 45, 70, 60, 82, 95, 95, 95],
+        peers: ['E8']
+      },
+      {
+        id: 'e8',
+        name: 'E8',
+        market: '코스닥',
+        change: 29.97,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: '디지털트윈 상한가',
+        sector: 'AI SW·디지털트윈',
+        role: 'AI SW 동반 상한가',
+        supply: 'AI 소프트웨어 순환매',
+        catalyst: ['산업용 AI·디지털트윈 기대감으로 상한가'],
+        chartFlow: '상한가로 마감했습니다.',
+        chartPoints: [15, 30, 55, 78, 95, 95, 95, 95],
+        peers: ['에이전트AI']
+      },
+      {
+        id: 'ivim',
+        name: '아이빔테크놀로지',
+        market: '코스닥',
+        change: 29.79,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: '바이오 상한가',
+        sector: '제약·바이오',
+        role: '바이오 중소형 상한가',
+        supply: '바이오 섹터 강세 속 매수세 유입',
+        catalyst: ['바이오·영상 플랫폼 모멘텀으로 상한가 도달'],
+        chartFlow: '상한가로 마감했습니다.',
+        chartPoints: [22, 35, 48, 65, 80, 94, 95, 95],
+        peers: ['알테오젠', '에이비엘바이오', '넥스아이', '삼성바이오로직스']
+      },
+      {
+        id: 'nexi',
+        name: '넥스아이',
+        market: '코스닥',
+        change: 24.96,
+        isLimitUp: false,
+        isVolumeTop: false,
+        volumeText: '바이오 신약 급등주',
+        sector: '제약·바이오',
+        role: '바이오 후발 급등주',
+        supply: '바이오 바스켓 수급 유입',
+        catalyst: ['항암 신약 파이프라인 기대감으로 +24%대 급등'],
+        chartFlow: '장대양봉으로 마감했습니다.',
+        chartPoints: [20, 32, 45, 58, 70, 82, 80, 82],
+        peers: ['아이빔테크놀로지', '에이비엘바이오', '알테오젠']
+      },
+      {
+        id: 'ablbio',
+        name: '에이비엘바이오',
+        market: '코스닥',
+        change: 22.75,
+        isLimitUp: false,
+        isVolumeTop: true,
+        volumeText: '바이오 시총 상위 급등',
+        sector: '제약·바이오',
+        role: '바이오 핵심 주도주',
+        supply: '외국인·기관 동반 순매수',
+        catalyst: ['이중항체·임상 진척 기대감으로 22%대 급등'],
+        chartFlow: '거래대금 동반 강한 양봉을 만들었습니다.',
+        chartPoints: [22, 40, 56, 68, 75, 84, 79, 80],
+        peers: ['알테오젠', '삼성바이오로직스', '아이빔테크놀로지', '넥스아이']
+      },
+      {
+        id: 'orient',
+        name: '오리엔트정공',
+        market: '코스닥',
+        change: 29.81,
+        isLimitUp: true,
+        isVolumeTop: false,
+        volumeText: '거래량 급증 상한가',
+        sector: '2차전지·자동차부품',
+        role: '자동차부품 상한가',
+        supply: '거래량 급증과 함께 상한가',
+        catalyst: ['전동화·자동차 부품 모멘텀으로 상한가'],
+        chartFlow: '상한가로 마감했습니다.',
+        chartPoints: [12, 25, 50, 85, 95, 95, 95, 95],
+        peers: ['유니켐', 'LG에너지솔루션']
+      },
+      {
+        id: 'unichem',
+        name: '유니켐',
+        market: '코스피',
+        change: 20.65,
+        isLimitUp: false,
+        isVolumeTop: false,
+        volumeText: '자동차 부품 급등',
+        sector: '2차전지·자동차부품',
+        role: '자동차부품 후발 급등',
+        supply: '단기 수급 유입',
+        catalyst: ['자동차 부품 순환매로 +20%대 급등'],
+        chartFlow: '강세로 마감했습니다.',
+        chartPoints: [18, 28, 40, 52, 65, 72, 70, 72],
+        peers: ['오리엔트정공', 'LG에너지솔루션']
       }
     ];
 
     let SECTORS_DATA = [
       {
-        title: '주요 섹터 수급',
-        badge: '대장주 → 후발주',
-        summary: '워크플로 실행 후 섹터별 대장주 및 후발주 동향이 업데이트됩니다.',
+        title: '1. AI·사이버보안 섹터 (시장 주도 테마)',
+        badge: '대장주 → 1군 → 2군 서열',
+        summary: '보안·AI 테마 확산 시 대장주와 동반 상한가·후발 급등주 흐름을 함께 확인합니다.',
         tiers: [
-          { label: '핵심 동향', stocks: ['데이터 업데이트 대기'] }
+          { label: '원탑 대장주', stocks: ['엔키화이트햇 (+30.00%)'] },
+          { label: '1군 동반 상한가', stocks: ['휴네시온 (+30.00%)', '샌즈랩 (+29.97%)', '한국전자인증 (+29.88%)'] },
+          { label: '2군 후발 급등주', stocks: ['파수AI (+27.77%)', '안랩 (+23.95%)', '싸이버원 (+22.05%)', '모니터랩 (+21.60%)', '파이오링크 (+20.94%)'] }
+        ]
+      },
+      {
+        title: '2. 제약·바이오 섹터 (코스닥 반등 견인)',
+        badge: '대형주 → 중소형 순환매',
+        summary: '시총 상위 주도주와 중소형 급등주 흐름을 함께 살펴봅니다.',
+        tiers: [
+          { label: '시총 상위 주도주', stocks: ['알테오젠 (+8.42%)', '삼성바이오로직스 (+5.04%)'] },
+          { label: '중소형 상한가', stocks: ['아이빔테크놀로지 (+29.79%)'] },
+          { label: '신약·플랫폼 급등', stocks: ['넥스아이 (+24.96%)', '에이비엘바이오 (+22.75%)'] }
+        ]
+      },
+      {
+        title: '3. 2차전지·자동차 부품 섹터 (저가 반발 매수세)',
+        badge: '대장주 → 부품 후발주',
+        summary: '대형주와 부품주 동반 움직임을 체크합니다.',
+        tiers: [
+          { label: '2차전지 대형 대장', stocks: ['LG에너지솔루션 (+4.85%)'] },
+          { label: '부품 상한가', stocks: ['오리엔트정공 (+29.81%)'] },
+          { label: '부품 후발 급등', stocks: ['유니켐 (+20.65%)'] }
+        ]
+      },
+      {
+        title: '4. AI SW·디지털트윈 & 공개매수 M&A',
+        badge: '개별 정책·지배구조 모멘텀',
+        summary: '정책·공개매수 등 개별 모멘텀 종목을 정리합니다.',
+        tiers: [
+          { label: '공개매수 상한가', stocks: ['유수홀딩스 (+30.00%)'] },
+          { label: 'AI SW 상한가', stocks: ['에이전트AI (+29.98%)', 'E8 (+29.97%)'] }
         ]
       }
     ];
 
-    let NEWS_DATA = [
-      {
-        title: '주요 증시 및 경제 뉴스 업데이트 대기',
-        source: '뉴스 피드',
-        category: '마감뉴스',
-        summary: '워크플로 실행 후 최신 마감뉴스 또는 주말 이슈가 표시됩니다.'
-      }
-    ];
+    let NEWS_DATA = [];
 
     const WATCHLIST_DATA = [
       {
         rank: '1순위',
-        tag: '주도 테마 대장',
-        name: '당일 거래대금·상승률 최상위 주도주',
-        sector: '최고 주도 테마',
-        strategy: '장 초반 시초가 지지 여부와 분봉 고점 돌파 및 거래대금 유지력을 중심으로 확인합니다.'
+        tag: '테마 원탑 대장주',
+        name: '엔키화이트햇',
+        sector: 'AI·사이버보안',
+        strategy: '시초가 갭상승 후 장 초반 지지 여부와 첫 눌림목(분봉 이평선) 반응 확인.'
       },
       {
         rank: '2순위',
-        tag: '동반 강세 1군',
-        name: '섹터 내 20%대 급등·상한가 동반 종목',
-        sector: '동반 급등 섹터',
-        strategy: '대장주 수급이 흔들릴 때 가장 먼저 따라붙거나 버티는 후발주를 체크합니다.'
+        tag: '테마 동반 상한가',
+        name: '휴네시온 · 샌즈랩 · 한국전자인증',
+        sector: 'AI·사이버보안',
+        strategy: '대장주와 함께 강한 흐름을 보인 1군 종목 중 장중 수급 유지력 비교.'
       },
       {
         rank: '3순위',
-        tag: '수급 순환매 후보',
-        name: '외국인·기관 동반 유입 대형/중소형주',
-        sector: '수급 유입 업종',
-        strategy: '단기 테마 과열 구간에서 순환매가 유입되는 업종의 지지 구간을 확인합니다.'
+        tag: '2등주 순환매 후보',
+        name: '파수AI (+27.8%) · 안랩 (+23.9%)',
+        sector: 'AI·사이버보안',
+        strategy: '상한가 종목 과열 시 순환매가 유입되는지 분봉 거래대금 확인.'
+      },
+      {
+        rank: '4순위',
+        tag: '수급 스윙 후보',
+        name: '알테오젠 · 에이비엘바이오',
+        sector: '제약·바이오',
+        strategy: '장대양봉 이후 눌림 구간에서 매수세 지지 여부 점검.'
+      },
+      {
+        rank: '5순위',
+        tag: '정책 이벤트 단타 (주의)',
+        name: '에이전트AI',
+        sector: 'AI 소프트웨어',
+        strategy: '이벤트 전후 변동성 확대 및 관리종목 리스크 유의.'
       }
     ];
 
     const DEFAULT_CHECKLIST = [
-      { id: 'c1', text: '09:00~09:20 | 당일 주도 테마 대장주 및 상한가·급등 종목 갭과 거래대금 선별' },
-      { id: 'c2', text: '09:30~09:35 | 토스증권 [투자자] → [오늘] 탭 첫 잠정치에서 외국인·기관 순매수 확인' },
-      { id: 'c3', text: '10:30 업데이트 | 장중 수급 강도가 유지되는지, 개인 수급만 쏠리는지 점검' }
+      { id: 'c1', text: '09:00~09:20 | 상한가·급등 종목 중 최고 갭·거래대금 종목 선별' },
+      { id: 'c2', text: '09:00~09:30 | 호가창 체결 강도 및 매수세 유입 확인' },
+      { id: 'c3', text: '09:30~09:35 | 토스증권 [투자자] → [오늘] 탭 첫 잠정치에서 외국인·기관 순매수 확인' },
+      { id: 'c4', text: '수급 크기 검증 | 개인 수급만 쏠리는지 기관·외국인 수급이 동반되는지 체크' },
+      { id: 'c5', text: '10:30 업데이트 | 장중 수급 금액이 확대되는지 유지력 확인' }
     ];
 
     let customStocks = JSON.parse(localStorage.getItem('custom_stocks_v1') || '[]');
@@ -509,7 +920,7 @@
         grid.innerHTML = `
           <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-2">
             <div class="text-slate-400 text-sm font-semibold">조건에 해당하는 종목 데이터가 없습니다.</div>
-            <p class="text-xs text-slate-500">다른 필터를 선택하거나 검색어를 지워 보세요.</p>
+            <p class="text-xs text-slate-500">필터를 변경하거나 우측 상단 '+ 새 시황 추가' 버튼을 눌러 종목을 추가해 보세요.</p>
           </div>
         `;
         return;
@@ -607,7 +1018,11 @@
 
     function renderNews() {
       const container = document.getElementById('newsContainer');
-      if (!container || !Array.isArray(NEWS_DATA) || NEWS_DATA.length === 0) return;
+      if (!container) return;
+      if (!Array.isArray(NEWS_DATA) || NEWS_DATA.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-xs text-slate-400">워크플로 실행 시 최신 마감뉴스·주말이슈가 이곳에 표시됩니다.</div>`;
+        return;
+      }
 
       container.innerHTML = NEWS_DATA.map(item => `
         <div class="p-4 rounded-xl bg-[#0e121b] border border-borderSubtle space-y-1.5">
@@ -615,7 +1030,7 @@
             <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">${item.category || '마감뉴스'}</span>
             <span>${item.source || ''}</span>
           </div>
-          <h3 class="text-sm font-bold text-white leading-snug">${item.title || ''}</h3>
+          <h4 class="text-sm font-bold text-white leading-snug">${item.title || ''}</h4>
           ${item.summary ? `<p class="text-xs text-slate-300 leading-relaxed">${item.summary}</p>` : ''}
         </div>
       `).join('');
@@ -927,7 +1342,7 @@
           }
         }
 
-        if (data.kospiClose && String(data.kospiClose).trim() !== '-') {
+        if (data.kospiClose && String(data.kospiClose).trim() !== '-' && String(data.kospiClose).trim() !== '0') {
           document.getElementById('kospiCloseVal').textContent = String(data.kospiClose).trim();
         }
         if (data.kospiChange && String(data.kospiChange).trim()) {
@@ -936,7 +1351,7 @@
           applyIndexColorClass(kChgEl, data.kospiChange);
         }
 
-        if (data.kosdaqClose && String(data.kosdaqClose).trim() !== '-') {
+        if (data.kosdaqClose && String(data.kosdaqClose).trim() !== '-' && String(data.kosdaqClose).trim() !== '0') {
           document.getElementById('kosdaqCloseVal').textContent = String(data.kosdaqClose).trim();
         }
         if (data.kosdaqChange && String(data.kosdaqChange).trim()) {
@@ -949,10 +1364,12 @@
           document.getElementById('topThemeVal').textContent = String(data.topTheme).trim();
         }
         if (data.moneyFlowSummary && String(data.moneyFlowSummary).trim()) {
-          document.getElementById('moneyFlowVal').textContent = String(data.moneyFlowSummary).trim();
+          const mfEl = document.getElementById('moneyFlowVal');
+          mfEl.textContent = String(data.moneyFlowSummary).trim();
+          mfEl.classList.remove('hidden');
         }
 
-        if (Array.isArray(data.stocks) && data.stocks.length > 0) {
+        if (Array.isArray(data.stocks) && data.stocks.length >= 3) {
           const mappedStocks = data.stocks
             .filter(st => st && st.name && String(st.name).trim())
             .map((st, idx) => {
@@ -987,7 +1404,7 @@
               };
             });
 
-          if (mappedStocks.length > 0) {
+          if (mappedStocks.length >= 3) {
             INITIAL_STOCKS.splice(0, INITIAL_STOCKS.length, ...mappedStocks);
             renderStocks();
           }
