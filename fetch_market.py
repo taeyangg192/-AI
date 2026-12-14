@@ -1,6 +1,7 @@
 import json
 import os
 from datetime import datetime
+from io import StringIO
 from typing import Any
 
 import pandas as pd
@@ -40,21 +41,37 @@ class MarketReport(BaseModel):
 
 
 def _fetch_naver_sise(sosok: int, market_label: str) -> pd.DataFrame:
-    """네이버 금융 시세 페이지에서 종목 목록(종목명, 현재가, 등락률, 거래대금)을 가져옵니다."""
-    headers = {"User-Agent": "Mozilla/5.0"}
+    """네이버 금융 시세 표에서 종목 데이터를 안전하게 수집합니다."""
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0.0.0 Safari/537.36"
+        ),
+        "Referer": "https://finance.naver.com/",
+    }
     all_rows: list[dict[str, Any]] = []
 
-    for page in range(1, 25):
+    for page in range(1, 15):
         url = f"https://finance.naver.com/sise/sise_market_sum.naver?sosok={sosok}&page={page}"
-        resp = requests.get(url, headers=headers, timeout=15)
-        resp.raise_for_status()
+        try:
+            resp = requests.get(url, headers=headers, timeout=15)
+            resp.raise_for_status()
+            resp.encoding = resp.apparent_encoding or "euc-kr"
 
-        tables = pd.read_html(resp.text)
+            if "종목명" not in resp.text:
+                break
+
+            tables = pd.read_html(StringIO(resp.text))
+        except Exception:
+            break
+
         target_df = None
         for tbl in tables:
-            cols = [str(c) for c in tbl.columns]
-            if "종목명" in cols and ("거래대금" in cols or "전일거래량" in cols):
-                target_df = tbl
+            cols = [str(c).strip() for c in tbl.columns]
+            if "종목명" in cols and ("거래대금" in cols or "전일거래량" in cols or "현재가" in cols):
+                target_df = tbl.copy()
+                target_df.columns = cols
                 break
 
         if target_df is None or target_df.empty:
@@ -65,11 +82,16 @@ def _fetch_naver_sise(sosok: int, market_label: str) -> pd.DataFrame:
         if df.empty:
             break
 
-        amount_col = "거래대금" if "거래대금" in df.columns else "전일거래량"
+        amount_col = (
+            "거래대금"
+            if "거래대금" in df.columns
+            else ("전일거래량" if "전일거래량" in df.columns else None)
+        )
 
+        page_added = 0
         for _, r in df.iterrows():
             name = str(r.get("종목명", "")).strip()
-            if not name or name in ("N", "합계"):
+            if not name or name in ("N", "합계", "nan"):
                 continue
 
             close_val = pd.to_numeric(
@@ -84,24 +106,31 @@ def _fetch_naver_sise(sosok: int, market_label: str) -> pd.DataFrame:
             )
             chg_val = pd.to_numeric(chg_str, errors="coerce")
 
-            amount_val = pd.to_numeric(
-                str(r.get(amount_col, "")).replace(",", "").strip(),
-                errors="coerce",
-            )
+            amount_val = 0.0
+            if amount_col and amount_col in df.columns:
+                parsed_amt = pd.to_numeric(
+                    str(r.get(amount_col, "")).replace(",", "").strip(),
+                    errors="coerce",
+                )
+                if pd.notna(parsed_amt):
+                    amount_val = float(parsed_amt)
 
             all_rows.append({
                 "name": name,
                 "market": market_label,
                 "close": "" if pd.isna(close_val) else str(int(close_val)),
                 "chg_rate": 0.0 if pd.isna(chg_val) else float(chg_val),
-                "turnover": 0.0 if pd.isna(amount_val) else float(amount_val),
+                "turnover": amount_val,
             })
+            page_added += 1
+
+        if page_added == 0:
+            break
 
     if not all_rows:
         return pd.DataFrame(columns=["name", "market", "close", "chg_rate", "turnover"])
 
-    result = pd.DataFrame(all_rows).drop_duplicates(subset=["name", "market"])
-    return result
+    return pd.DataFrame(all_rows).drop_duplicates(subset=["name", "market"])
 
 
 def get_top_movers() -> dict[str, Any]:
