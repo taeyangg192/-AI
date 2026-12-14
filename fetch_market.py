@@ -4,30 +4,30 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from io import StringIO
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import pandas as pd
 import requests
 from google import genai
 from pydantic import BaseModel, Field
 
 KST = ZoneInfo("Asia/Seoul")
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
     "Referer": "https://finance.naver.com/",
 }
 
 RSS_FEEDS = [
     ("연합뉴스 증시", "https://www.yna.co.kr/rss/market.xml"),
     ("연합뉴스 경제", "https://www.yna.co.kr/rss/economy.xml"),
-    ("한국경제 금융", "https://www.hankyung.com/feed/finance"),
 ]
 
 MODEL_CANDIDATES = [
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-3-flash-preview",
 ]
 
 
@@ -85,7 +85,9 @@ def _parse_num(val: Any) -> float | None:
         return None
 
 
-def fetch_index_info(code: str, fallback_close: str, fallback_change: str) -> dict[str, str]:
+def fetch_index_info(
+    code: str, fallback_close: str, fallback_change: str
+) -> dict[str, str]:
     url = f"https://finance.naver.com/sise/sise_index.naver?code={code}"
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -94,7 +96,9 @@ def fetch_index_info(code: str, fallback_close: str, fallback_change: str) -> di
         html = resp.text
 
         now_m = re.search(r'id=["\']now_value["\'][^>]*>([^<]+)<', html)
-        chg_m = re.search(r'id=["\']change_value_and_rate["\'][^>]*>([\s\S]*?)</span>', html)
+        chg_m = re.search(
+            r'id=["\']change_value_and_rate["\'][^>]*>([\s\S]*?)</span>', html
+        )
 
         close_val = now_m.group(1).strip() if now_m else ""
         chg_raw = _clean_html(chg_m.group(1)) if chg_m else ""
@@ -116,33 +120,47 @@ def fetch_index_info(code: str, fallback_close: str, fallback_change: str) -> di
     return {"close": fallback_close, "change": fallback_change}
 
 
-def _fetch_sise_page(sosok: int, market_label: str, page: int) -> list[dict[str, Any]]:
-    url = f"https://finance.naver.com/sise/sise_market_sum.naver?sosok={sosok}&page={page}"
-    resp = requests.get(url, headers=HEADERS, timeout=15)
-    resp.raise_for_status()
-    resp.encoding = resp.apparent_encoding or "euc-kr"
-    tables = pd.read_html(StringIO(resp.text))
-
+def _extract_table_rows(html: str, market_label: str) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
-    for tbl in tables:
-        cols = [str(c).strip() for c in tbl.columns]
-        if "종목명" not in cols:
+    table_matches = re.findall(
+        r"<table[^>]*class=[\"'][^\"']*type_2[^\"']*[\"'][^>]*>([\s\S]*?)</table>",
+        html,
+    )
+    if not table_matches:
+        table_matches = re.findall(r"<table[^>]*>([\s\S]*?)</table>", html)
+
+    for tbl_html in table_matches:
+        headers_raw = re.findall(r"<th[^>]*>([\s\S]*?)</th>", tbl_html)
+        headers = [_clean_html(h) for h in headers_raw]
+        if "종목명" not in headers:
             continue
-        df = tbl.copy()
-        df.columns = cols
-        df = df.dropna(subset=["종목명"])
 
-        amt_col = next((c for c in ["거래대금", "거래량", "전일거래량"] if c in df.columns), None)
-        chg_col = next((c for c in ["등락률", "전일비"] if c in df.columns), None)
-        prc_col = next((c for c in ["현재가", "체결가"] if c in df.columns), None)
+        name_idx = headers.index("종목명")
+        prc_idx = next(
+            (i for i, h in enumerate(headers) if h in ("현재가", "체결가")), None
+        )
+        chg_idx = next(
+            (i for i, h in enumerate(headers) if h in ("등락률", "전일비")), None
+        )
+        amt_idx = next(
+            (i for i, h in enumerate(headers) if h in ("거래대금", "거래량")), None
+        )
 
-        for _, r in df.iterrows():
-            name = str(r.get("종목명", "")).strip()
-            if not name or name in ("N", "합계", "nan", "None"):
+        tr_list = re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", tbl_html)
+        for tr in tr_list:
+            td_list = re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr)
+            if len(td_list) <= name_idx:
                 continue
-            chg = _parse_num(r.get(chg_col)) if chg_col else 0.0
-            amt = _parse_num(r.get(amt_col)) if amt_col else 0.0
-            prc = _parse_num(r.get(prc_col)) if prc_col else None
+
+            cells = [_clean_html(td) for td in td_list]
+            name = cells[name_idx]
+            if not name or name in ("N", "합계", "종목명", "None"):
+                continue
+
+            prc = _parse_num(cells[prc_idx]) if prc_idx is not None and prc_idx < len(cells) else None
+            chg = _parse_num(cells[chg_idx]) if chg_idx is not None and chg_idx < len(cells) else 0.0
+            amt = _parse_num(cells[amt_idx]) if amt_idx is not None and amt_idx < len(cells) else 0.0
+
             rows.append({
                 "name": name,
                 "market": market_label,
@@ -150,8 +168,10 @@ def _fetch_sise_page(sosok: int, market_label: str, page: int) -> list[dict[str,
                 "chg_rate": 0.0 if chg is None else chg,
                 "turnover": 0.0 if amt is None else amt,
             })
+
         if rows:
             break
+
     return rows
 
 
@@ -159,8 +179,15 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     all_rows: list[dict[str, Any]] = []
     for sosok, label in [(0, "KOSPI"), (1, "KOSDAQ")]:
         for page in range(1, 5):
+            url = (
+                f"https://finance.naver.com/sise/sise_market_sum.naver"
+                f"?sosok={sosok}&page={page}"
+            )
             try:
-                part = _fetch_sise_page(sosok, label, page)
+                resp = requests.get(url, headers=HEADERS, timeout=15)
+                resp.raise_for_status()
+                resp.encoding = resp.apparent_encoding or "euc-kr"
+                part = _extract_table_rows(resp.text, label)
                 if not part:
                     break
                 all_rows.extend(part)
@@ -172,15 +199,18 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
         print("경고: 네이버 시세 목록이 비어 있습니다.")
         return [], []
 
-    df = pd.DataFrame(all_rows).drop_duplicates(subset=["name", "market"])
-    print(f"총 시세 종목 수집 수: {len(df)}개")
+    dedup: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in all_rows:
+        dedup[(r["name"], r["market"])] = r
+    rows_sorted = list(dedup.values())
+    print(f"총 시세 종목 수집 수: {len(rows_sorted)}개")
 
-    turn_df = df.sort_values(by="turnover", ascending=False).head(10)
-    gain_df = df.sort_values(by="chg_rate", ascending=False).head(12)
+    turn_sorted = sorted(rows_sorted, key=lambda x: x["turnover"], reverse=True)[:10]
+    gain_sorted = sorted(rows_sorted, key=lambda x: x["chg_rate"], reverse=True)[:12]
 
-    def fmt(sub: pd.DataFrame) -> list[dict[str, str]]:
+    def fmt(sub: list[dict[str, Any]]) -> list[dict[str, str]]:
         out: list[dict[str, str]] = []
-        for _, r in sub.iterrows():
+        for r in sub:
             c = float(r["chg_rate"])
             out.append({
                 "name": str(r["name"]),
@@ -191,7 +221,7 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
             })
         return out
 
-    return fmt(turn_df), fmt(gain_df)
+    return fmt(turn_sorted), fmt(gain_sorted)
 
 
 def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
@@ -214,7 +244,12 @@ def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
                     continue
                 seen.add(title)
                 desc = _clean_html(it.findtext("description") or "")[:140]
-                items.append({"source": name, "category": cat, "title": title, "summary": desc})
+                items.append({
+                    "source": name,
+                    "category": cat,
+                    "title": title,
+                    "summary": desc,
+                })
                 cnt += 1
                 if cnt >= 6:
                     break
@@ -240,7 +275,10 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
     now = datetime.now(KST)
     wk = ["월", "화", "수", "목", "금", "토", "일"][now.weekday()]
     is_wknd = now.weekday() >= 5
-    label = f"{now.year}년 {now.month}월 {now.day}일 ({wk}) {'주말 이슈 브리핑' if is_wknd else '장마감'}"
+    label = (
+        f"{now.year}년 {now.month}월 {now.day}일 ({wk}) "
+        f"{'주말 이슈 브리핑' if is_wknd else '장마감'}"
+    )
 
     prev_k_close = prev.get("kospiClose")
     prev_q_close = prev.get("kosdaqClose")
@@ -266,6 +304,77 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
+    stocks: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+
+    for item in raw.get("top_turnover", [])[:6]:
+        nm = item.get("name", "")
+        if not nm or nm in seen_names:
+            continue
+        seen_names.add(nm)
+        pct_s = item.get("chg_rate", "+0.00%")
+        num_c = _parse_num(pct_s) or 0.0
+        stocks.append({
+            "name": nm,
+            "market": item.get("market", "KRX"),
+            "pct": pct_s,
+            "isUp": num_c >= 0,
+            "categories": ["turnover"],
+            "tags": ["거래대금 상위", item.get("market", "KRX")],
+            "summary": f"종가 {item.get('close', '-')} / 등락률 {pct_s}",
+            "reason": "거래대금 상위 종목군 포착",
+            "chart": "거래대금 상위 수급 유입",
+            "news": "장마감 시세 데이터 반영",
+        })
+
+    for item in raw.get("top_gainers", [])[:6]:
+        nm = item.get("name", "")
+        if not nm or nm in seen_names:
+            continue
+        seen_names.add(nm)
+        pct_s = item.get("chg_rate", "+0.00%")
+        num_c = _parse_num(pct_s) or 0.0
+        cats = ["gainer"]
+        if num_c >= 29.5:
+            cats.append("limit")
+        stocks.append({
+            "name": nm,
+            "market": item.get("market", "KRX"),
+            "pct": pct_s,
+            "isUp": num_c >= 0,
+            "categories": cats,
+            "tags": ["상승률 상위", item.get("market", "KRX")],
+            "summary": f"종가 {item.get('close', '-')} / 등락률 {pct_s}",
+            "reason": "당일 상승률 상위 종목군 포착",
+            "chart": "강세 흐름 지속 여부 확인",
+            "news": "장마감 시세 데이터 반영",
+        })
+
+    news_out = [
+        {
+            "title": n.get("title", ""),
+            "source": n.get("source", "뉴스"),
+            "category": n.get("category", "마감뉴스"),
+            "summary": n.get("summary", ""),
+        }
+        for n in raw.get("news_candidates", [])[:8]
+    ]
+
+    return {
+        "dateLabel": raw["dateLabel"],
+        "kospiClose": raw["kospiClose"],
+        "kospiChange": raw["kospiChange"],
+        "kosdaqClose": raw["kosdaqClose"],
+        "kosdaqChange": raw["kosdaqChange"],
+        "topTheme": prev.get("topTheme") or "거래대금·상승률 상위 수급 추적",
+        "moneyFlowSummary": prev.get("moneyFlowSummary") or "시세 및 마감뉴스 기준 수급 확인",
+        "stocks": stocks,
+        "sectors": prev.get("sectors") or [],
+        "news": news_out,
+    }
+
+
 def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     client = genai.Client()
     prompt = f"""
@@ -281,32 +390,36 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 {json.dumps(raw, ensure_ascii=False, indent=2)}
 
 이전 참고:
-{json.dumps({"topTheme": prev.get("topTheme", ""), "moneyFlowSummary": prev.get("moneyFlowSummary", "")}, ensure_ascii=False)}
+{json.dumps({
+    "topTheme": prev.get("topTheme", ""),
+    "moneyFlowSummary": prev.get("moneyFlowSummary", ""),
+}, ensure_ascii=False)}
 """
 
-    last_err: Exception | None = None
     parsed: dict[str, Any] | None = None
 
     for model in MODEL_CANDIDATES:
-        for attempt in range(1, 4):
+        for attempt in range(1, 3):
             try:
                 res = client.models.generate_content(
                     model=model,
                     contents=prompt,
-                    config={"response_mime_type": "application/json", "response_schema": MarketReport},
+                    config={
+                        "response_mime_type": "application/json",
+                        "response_schema": MarketReport,
+                    },
                 )
                 parsed = json.loads(res.text)
                 break
             except Exception as e:
-                last_err = e
-                print(f"[{model}] 시도 {attempt}/3 실패: {e}")
-                if attempt < 3:
-                    time.sleep(3 * attempt)
+                print(f"[{model}] 시도 {attempt}/2 실패: {e}")
+                time.sleep(2 * attempt)
         if parsed is not None:
             break
 
     if parsed is None:
-        raise RuntimeError(f"Gemini 생성 실패: {last_err}")
+        print("Gemini 호출이 불안정하여 원본 시세·뉴스 기반 데이터로 저장합니다.")
+        return _fallback_report(raw, prev)
 
     if raw["kospiClose"] and raw["kospiClose"] != "-":
         parsed["kospiClose"] = raw["kospiClose"]
