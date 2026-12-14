@@ -3,423 +3,573 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일일 증시 마감 & 주도주 AI 대시보드</title>
+  <title>일일 증시 마감 &amp; 주도주 대시보드</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #162032;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --up: #ef4444;
-      --up-bg: rgba(239, 68, 68, 0.14);
-      --down: #3b82f6;
-      --down-bg: rgba(59, 130, 246, 0.14);
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #182234;
+      --line: #243247;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
       --accent: #38bdf8;
-      --gold: #f59e0b;
-      --green: #10b981;
+      --up: #ef4444;
+      --down: #3b82f6;
+      --flat: #cbd5e1;
+      --tag-bg: rgba(56, 189, 248, 0.14);
+      --tag-text: #7dd3fc;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: var(--bg);
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, #090e1a 0%, var(--bg) 100%);
       color: var(--text);
-      line-height: 1.5;
-      padding: 20px;
+      line-height: 1.55;
     }
-    .container { max-width: 1240px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
     }
-    .title-group h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-    .title-group p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-    .badge-date {
-      background: rgba(56, 189, 248, 0.15); color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35); padding: 6px 12px;
-      border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 22px; }
+
+    .title-area h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .title-area p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .date-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
     .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
     }
-    .kpi-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    .kpi-val { font-size: 1.35rem; font-weight: 800; }
-    .kpi-sub { font-size: 0.82rem; margin-top: 4px; color: var(--muted); }
-    .up { color: var(--up); }
-    .down { color: var(--down); }
+
+    .card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .card .sub {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .is-up {
+      color: var(--up) !important;
+    }
+
+    .is-down {
+      color: var(--down) !important;
+    }
+
+    .is-flat {
+      color: var(--flat) !important;
+    }
+
     .section-title {
-      font-size: 1.1rem; font-weight: 700; margin: 24px 0 12px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin: 26px 0 12px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .filter-btn {
-      background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
-      padding: 6px 13px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .filter-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
-    .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
     .stock-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 15px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
     }
-    .stock-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .stock-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .stock-name { font-size: 1.02rem; font-weight: 800; }
-    .stock-mkt { font-size: 0.75rem; color: var(--muted); margin-left: 6px; }
-    .pct-pill {
-      padding: 3px 8px; border-radius: 6px; font-weight: 800; font-size: 0.85rem; white-space: nowrap;
+
+    .stock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
     }
-    .pct-up { background: var(--up-bg); color: var(--up); }
-    .pct-down { background: var(--down-bg); color: var(--down); }
-    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 8px; }
+
+    .stock-name {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .stock-market {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .stock-pct {
+      font-size: 1rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
     .tag {
-      font-size: 0.73rem; padding: 2px 8px; border-radius: 6px;
-      background: rgba(148, 163, 184, 0.12); color: #cbd5e1;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-weight: 600;
     }
-    .tag.limit { background: rgba(245, 158, 11, 0.18); color: #fbbf24; font-weight: 700; }
-    .stock-desc { font-size: 0.84rem; color: #cbd5e1; }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-    .sector-box { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .sector-box h3 { font-size: 1rem; margin-bottom: 10px; color: var(--accent); }
-    .sector-item { padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,0.12); font-size: 0.88rem; }
-    .sector-item:last-child { border-bottom: none; }
-    .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+
+    .stock-detail {
+      font-size: 0.88rem;
+      color: #dbe4f0;
+      margin: 5px 0;
+    }
+
+    .stock-detail strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sector-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .sector-box h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .sector-item {
+      font-size: 0.88rem;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+    }
+
+    .sector-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
     .news-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 17px;
     }
-    .news-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.76rem; }
-    .news-cat {
-      padding: 2px 8px; border-radius: 999px; font-weight: 700;
-      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    .news-cat.weekend { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-    .news-source { color: var(--muted); }
-    .news-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-    .news-summary { font-size: 0.84rem; color: #cbd5e1; }
-    .check-item {
-      display: flex; align-items: flex-start; gap: 10px; padding: 8px 0;
-      border-bottom: 1px solid rgba(148,163,184,0.12); font-size: 0.88rem; cursor: pointer;
+
+    .news-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
-    .check-item:last-child { border-bottom: none; }
-    textarea, input {
-      width: 100%; background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem;
+
+    .news-summary {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin: 0;
     }
-    textarea { min-height: 90px; resize: vertical; margin-top: 8px; }
-    .btn-primary {
-      margin-top: 10px; background: var(--green); color: #052e16; font-weight: 800;
-      border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 0.9rem;
+
+    @media (max-width: 900px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stock-grid,
+      .sector-grid,
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
     }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
-      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
+
+    @media (max-width: 540px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      max-width: 580px; width: 100%; padding: 22px; max-height: 88vh; overflow-y: auto;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-btn {
-      background: transparent; color: var(--muted); border: 1px solid var(--border);
-      border-radius: 8px; padding: 4px 10px; cursor: pointer;
-    }
-    .modal-sec { margin-top: 12px; }
-    .modal-sec h4 { font-size: 0.88rem; color: var(--accent); margin-bottom: 4px; }
-    .modal-sec p { font-size: 0.9rem; color: #e2e8f0; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="title-group">
-        <h1>일일 증시 마감 & 주도주 대시보드</h1>
-        <p>돈의 이동 경로 · 섹터 대장/후발주 서열 · 평일 마감뉴스 & 주말 이슈</p>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title-area">
+        <h1>일일 증시 마감 &amp; 주도주 대시보드</h1>
+        <p>돈의 이동 경로 · 섹터 대장/후발주 서열 · 평일 마감뉴스 &amp; 주말 이슈</p>
       </div>
-      <div class="badge-date" id="dateBadge">기준일: 2026년 12월 14일 (월) 장마감</div>
-    </header>
-
-    <section class="grid-4">
-      <div class="card">
-        <div class="kpi-label">코스피 (KOSPI)</div>
-        <div class="kpi-val up" id="kospiVal">5,131.24 <span style="font-size:0.95rem;">(+1.32%)</span></div>
-        <div class="kpi-sub" id="kospiSub">실시간/마감 지수 기준</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">코스닥 (KOSDAQ)</div>
-        <div class="kpi-val up" id="kosdaqVal">734.17 <span style="font-size:0.95rem;">(+3.71%)</span></div>
-        <div class="kpi-sub" id="kosdaqSub">실시간/마감 지수 기준</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">최고 주도 테마</div>
-        <div class="kpi-val" id="topThemeVal" style="color:var(--gold);">AI · 사이버보안</div>
-        <div class="kpi-sub" id="topThemeSub">당일 핵심 주도 테마 및 이슈</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">돈의 이동 요약</div>
-        <div class="kpi-val" id="moneyFlowVal" style="color:var(--accent);">반도체 → 보안·바이오</div>
-        <div class="kpi-sub" id="moneyFlowSub">자금 유입 섹터 및 수급 흐름</div>
-      </div>
-    </section>
-
-    <div class="section-title">
-      <span>평일 마감뉴스 & 주말 이슈</span>
+      <div class="date-badge" id="dateBadge">기준일: 장마감 집계</div>
     </div>
-    <div class="news-grid" id="newsGrid">
-      <div class="news-card">
-        <div class="news-meta">
-          <span class="news-cat">마감뉴스</span>
-          <span class="news-source">자동 수집 대기</span>
-        </div>
-        <div class="news-title">평일 마감뉴스 및 주말 이슈가 이곳에 업데이트됩니다.</div>
-        <p class="news-summary">워크플로 실행 후 최신 증시·경제 뉴스 요약이 표시됩니다.</p>
+
+    <div class="summary-grid">
+      <div class="card">
+        <div class="label">코스피 (KOSPI)</div>
+        <div class="val is-flat" id="kospiVal">장마감 집계 <span style="font-size:0.95rem;">(보합)</span></div>
+        <div class="sub">실시간/마감 지수 기준</div>
+      </div>
+      <div class="card">
+        <div class="label">코스닥 (KOSDAQ)</div>
+        <div class="val is-flat" id="kosdaqVal">장마감 집계 <span style="font-size:0.95rem;">(보합)</span></div>
+        <div class="sub">실시간/마감 지수 기준</div>
+      </div>
+      <div class="card">
+        <div class="label">최고 주도 테마</div>
+        <div class="val" id="topThemeVal" style="color:#fbbf24;">시장 데이터 집계 중</div>
+        <div class="sub">당일 핵심 주도 테마 및 이슈</div>
+      </div>
+      <div class="card">
+        <div class="label">돈의 이동 요약</div>
+        <div class="val" id="moneyFlowVal" style="color:var(--accent);">수급 데이터 확인 중</div>
+        <div class="sub">자금 유입 섹터 및 수급 흐름</div>
       </div>
     </div>
 
-    <div class="section-title">
-      <span>거래대금 & 상승률 핵심 종목 (클릭 시 상세 분석)</span>
-      <div class="filters" id="filterBar">
-        <button class="filter-btn active" data-filter="all">전체</button>
-        <button class="filter-btn" data-filter="turnover">거래대금 상위</button>
-        <button class="filter-btn" data-filter="gainer">상승률 상위</button>
-        <button class="filter-btn" data-filter="limit">상한가</button>
-      </div>
+    <div class="section-title">평일 마감뉴스 &amp; 주말 이슈</div>
+    <div class="news-grid" id="newsGrid"></div>
+
+    <div class="section-title">주요 종목 동향</div>
+    <div class="controls">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">전체</button>
+      <button class="filter-btn" data-filter="turnover" onclick="setFilter('turnover', this)">거래대금 상위</button>
+      <button class="filter-btn" data-filter="gainer" onclick="setFilter('gainer', this)">급등/상승률 상위</button>
+      <button class="filter-btn" data-filter="limit" onclick="setFilter('limit', this)">상한가/초강세</button>
     </div>
     <div class="stock-grid" id="stockGrid"></div>
 
-    <div class="section-title"><span>섹터별 동반 급등 서열 (대장주 → 후발주)</span></div>
-    <div class="two-col" id="sectorGrid">
-      <div class="sector-box">
-        <h3>① AI · 사이버보안 섹터</h3>
-        <div class="sector-item"><strong>상한가(대장·선도):</strong> 엔키화이트햇(+30.00%), 휴네시온(+30.00%), 샌즈랩(+29.97%), 한국전자인증(+29.88%)</div>
-        <div class="sector-item"><strong>20%대 후발주:</strong> 파수AI(+27.77%), 안랩(+23.95%), 싸이버원(+22.05%), 모니터랩(+21.60%), 파이오링크(+20.94%)</div>
-      </div>
-      <div class="sector-box">
-        <h3>② 제약·바이오 & 2차전지·모빌리티</h3>
-        <div class="sector-item"><strong>바이오 급등·대형:</strong> 아이빔테크놀로지(+29.79%), 넥스아이(+24.96%), 에이비엘바이오(+22.75%), 알테오젠(+8.42%), 삼성바이오로직스(+5.04%)</div>
-        <div class="sector-item"><strong>2차전지·자동차부품:</strong> LG에너지솔루션(+4.85%), 오리엔트정공(+29.81%), 유니켐(+20.65%)</div>
-      </div>
-    </div>
-
-    <div class="section-title"><span>장 초반 토스증권 수급 체크리스트</span></div>
-    <div class="sector-box" id="checklistBox">
-      <label class="check-item"><input type="checkbox" /> <span><strong>[09:00~09:30]</strong> 호가·체결창에서 대장주 및 상한가 종목 거래대금·시초가 지지 확인</span></label>
-      <label class="check-item"><input type="checkbox" /> <span><strong>[09:30 직후]</strong> 토스증권 [투자자] → [오늘] 탭 열어서 외국인·기관 잠정치 빨간불(+) 여부 및 금액 크기(+5억~10억 이상) 체크</span></label>
-      <label class="check-item"><input type="checkbox" /> <span><strong>[10:30 업데이트]</strong> 9:30 대비 수급 숫자가 더 불어나는지 확인 (후발주 순환매 여부 체크)</span></label>
-    </div>
-
-    <div class="section-title"><span>시황 메모 / 종목 빠른 추가 (로컬 저장)</span></div>
-    <div class="sector-box">
-      <input type="text" id="newStockName" placeholder="종목명 (예: 휴네시온)" />
-      <textarea id="newStockNote" placeholder="재료, 차트 흐름, 대응 메모를 적어두면 브라우저에 저장됩니다."></textarea>
-      <button class="btn-primary" id="addStockBtn">대시보드에 카드 추가하기</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal" id="modalContent"></div>
+    <div class="section-title">섹터별 대장주 → 후발주 서열</div>
+    <div class="sector-grid" id="sectorGrid"></div>
   </div>
 
   <script>
     const INITIAL_STOCKS = [
       {
-        name: "엔키화이트햇", market: "코스닥", pct: "+30.00%", isUp: true,
-        categories: ["turnover", "gainer", "limit"],
-        tags: ["거래대금 상위", "상한가", "AI보안 대장"],
-        summary: "상장 이틀 차 연속 상한가(72,800원). 거래대금 약 3,965억 원 폭증.",
-        reason: "AI 보안 위협 부각 및 공격형 보안 플랫폼 'OFFen' 고성장 전망 리포트.",
-        chart: "오전 일찍 상한가에 안착하며 섹터 전체의 트리거 역할.",
-        news: "AI 기술 고도화에 따른 사이버 보안 대응 수요 확대."
-      },
-      {
-        name: "휴네시온", market: "코스닥", pct: "+30.00%", isUp: true,
-        categories: ["gainer", "limit"],
-        tags: ["상한가", "AI보안 1군", "망연계"],
-        summary: "AI 사이버보안 테마 확산 속 상한가 직행.",
-        reason: "대장주 상한가 안착 이후 망연계·공공 보안 솔루션으로 매수세 유입.",
-        chart: "저점 매물 소화 후 강한 거래량과 함께 상한가 마감.",
-        news: "공공·기업 보안 강화 및 AI 해킹 위협 대응 보도 부각."
-      },
-      {
-        name: "샌즈랩", market: "코스닥", pct: "+29.97%", isUp: true,
-        categories: ["gainer", "limit"],
-        tags: ["상한가", "AI보안 1군", "위협인텔리전스"],
-        summary: "사이버 위협 인텔리전스(CTI)·AI 보안 분석 테마 강세 속 상한가.",
-        reason: "AI 기반 사이버 위협 분석 및 보안 인텔리전스 수혜 기대감 확산.",
-        chart: "단기 이동평균선을 강하게 돌파하는 거래량 동반 장대양봉 형성.",
-        news: "글로벌 보안 위협 증가 및 AI 접목 보안 분석 수요 확대 이슈."
-      },
-      {
-        name: "알테오젠", market: "코스닥", pct: "+8.42%", isUp: true,
+        name: "삼성전자",
+        market: "KOSPI",
+        pct: "+1.20%",
+        isUp: true,
         categories: ["turnover"],
-        tags: ["거래대금 상위", "코스닥 바이오", "외인·기관 수급"],
-        summary: "코스닥 시총 상위 바이오 주도주로 강세 마감.",
-        reason: "코스닥 바이오 순환매와 외국인·기관 동반 순매수 수급 집중.",
-        chart: "직전 거래일 하락분을 만회하는 장대양봉 형성.",
-        news: "제약·바이오 업종 강세 및 코스닥 메이저 수급 유입."
+        tags: ["반도체", "대형주"],
+        summary: "장중 수급 확인 대기",
+        reason: "최신 일일 데이터가 반영되면 상세 재료가 업데이트됩니다.",
+        chart: "주요 이동평균선 및 거래대금 흐름 확인 필요",
+        news: "장마감 시세 및 공시/뉴스 반영 대기"
       }
     ];
 
-    const STORAGE_KEY = "custom_kr_stocks_v1";
-    function loadStocks() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        return [...INITIAL_STOCKS, ...saved];
-      } catch {
-        return INITIAL_STOCKS;
+    const INITIAL_SECTORS = [
+      {
+        title: "주요 섹터 수급",
+        items: ["대장주 및 후발주 동향 업데이트 대기"]
       }
-    }
+    ];
 
-    function applyIndexColor(el, changeText) {
-      el.classList.remove("up", "down");
-      const trimmed = (changeText || "").trim();
-      if (trimmed.startsWith("-")) {
-        el.classList.add("down");
-      } else if (trimmed.startsWith("+")) {
-        el.classList.add("up");
+    const INITIAL_NEWS = [
+      {
+        title: "주요 증시 및 경제 뉴스 업데이트 대기",
+        source: "뉴스 피드",
+        category: "마감뉴스",
+        summary: "워크플로 실행 후 최신 마감뉴스 또는 주말 이슈가 표시됩니다."
       }
-    }
+    ];
 
     let currentFilter = "all";
+
+    function applyIndexColor(el, changeText) {
+      el.classList.remove("is-up", "is-down", "is-flat");
+      const text = String(changeText || "");
+      if (text.includes("+") || text.includes("상승")) {
+        el.classList.add("is-up");
+      } else if (text.includes("-") || text.includes("하락")) {
+        el.classList.add("is-down");
+      } else {
+        el.classList.add("is-flat");
+      }
+    }
+
+    function setFilter(filterKey, btnEl) {
+      currentFilter = filterKey;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderStocks();
+    }
+
     function renderStocks() {
       const grid = document.getElementById("stockGrid");
-      const all = loadStocks();
-      const filtered = currentFilter === "all" ? all : all.filter(s => s.categories.includes(currentFilter));
-      grid.innerHTML = filtered.map((s, idx) => `
-        <div class="stock-card" data-idx="${idx}">
-          <div class="stock-top">
-            <div><span class="stock-name">${s.name}</span><span class="stock-mkt">${s.market}</span></div>
-            <span class="pct-pill ${s.isUp ? "pct-up" : "pct-down"}">${s.pct}</span>
-          </div>
-          <div class="tag-row">
-            ${(s.tags || []).map(t => `<span class="tag ${t.includes("상한가") ? "limit" : ""}">${t}</span>`).join("")}
-          </div>
-          <p class="stock-desc">${s.summary}</p>
-        </div>
-      `).join("");
+      if (!grid) return;
 
-      grid.querySelectorAll(".stock-card").forEach(card => {
-        card.addEventListener("click", () => {
-          const item = filtered[Number(card.dataset.idx)];
-          openModal(item);
-        });
+      const list = Array.isArray(INITIAL_STOCKS) ? INITIAL_STOCKS : [];
+      const filtered = list.filter((item) => {
+        if (!item || typeof item !== "object") return false;
+        if (currentFilter === "all") return true;
+        const cats = Array.isArray(item.categories) ? item.categories : [];
+        return cats.includes(currentFilter);
       });
+
+      const displayList = filtered.length > 0 ? filtered : list;
+      if (!displayList.length) return;
+
+      grid.innerHTML = displayList
+        .map((st) => {
+          const isUp = Boolean(st.isUp) || String(st.pct || "").includes("+");
+          const isDown = !isUp && String(st.pct || "").includes("-");
+          const pctClass = isUp ? "is-up" : isDown ? "is-down" : "is-flat";
+          const tags = Array.isArray(st.tags)
+            ? st.tags.filter((t) => t && String(t).trim())
+            : [];
+
+          return `
+            <div class="stock-card">
+              <div class="stock-head">
+                <div>
+                  <span class="stock-name">${st.name || "종목명"}</span>
+                  <span class="stock-market">${st.market || ""}</span>
+                </div>
+                <div class="stock-pct ${pctClass}">${st.pct || "0.00%"}</div>
+              </div>
+              ${
+                tags.length > 0
+                  ? `<div class="tags">${tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>`
+                  : ""
+              }
+              ${st.reason ? `<div class="stock-detail"><strong>핵심 이유:</strong> ${st.reason}</div>` : ""}
+              ${st.chart ? `<div class="stock-detail"><strong>차트·수급:</strong> ${st.chart}</div>` : ""}
+              ${st.news ? `<div class="stock-detail"><strong>관련 뉴스:</strong> ${st.news}</div>` : ""}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderSectors(sectorsList) {
+      const grid = document.getElementById("sectorGrid");
+      if (!grid) return;
+
+      const sourceList =
+        Array.isArray(sectorsList) && sectorsList.length > 0
+          ? sectorsList
+          : INITIAL_SECTORS;
+
+      const valid = sourceList.filter(
+        (sec) =>
+          sec &&
+          typeof sec === "object" &&
+          sec.title &&
+          String(sec.title).trim() &&
+          Array.isArray(sec.items) &&
+          sec.items.some((it) => it && String(it).trim())
+      );
+
+      if (!valid.length) return;
+
+      grid.innerHTML = valid
+        .map((sec) => {
+          const cleanItems = sec.items
+            .map((it) => String(it || "").trim())
+            .filter(Boolean);
+          return `
+            <div class="sector-box">
+              <h3>${String(sec.title).trim()}</h3>
+              ${cleanItems.map((it) => `<div class="sector-item">${it}</div>`).join("")}
+            </div>
+          `;
+        })
+        .join("");
     }
 
     function renderNews(newsList) {
-      const newsGrid = document.getElementById("newsGrid");
-      if (!Array.isArray(newsList) || newsList.length === 0) return;
+      const grid = document.getElementById("newsGrid");
+      if (!grid) return;
 
-      newsGrid.innerHTML = newsList.map(n => {
-        const isWeekendCat = (n.category || "").includes("주말");
-        return `
+      const sourceList =
+        Array.isArray(newsList) && newsList.length > 0
+          ? newsList
+          : INITIAL_NEWS;
+
+      const valid = sourceList.filter(
+        (n) => n && typeof n === "object" && n.title && String(n.title).trim()
+      );
+
+      if (!valid.length) return;
+
+      grid.innerHTML = valid
+        .map((n) => `
           <div class="news-card">
             <div class="news-meta">
-              <span class="news-cat ${isWeekendCat ? "weekend" : ""}">${n.category || "마감뉴스"}</span>
-              <span class="news-source">${n.source || "뉴스"}</span>
+              <span>${n.category || "마감뉴스"}</span>
+              <span>${n.source || ""}</span>
             </div>
-            <div class="news-title">${n.title}</div>
-            <p class="news-summary">${n.summary || ""}</p>
+            <div class="news-title">${String(n.title).trim()}</div>
+            ${n.summary ? `<p class="news-summary">${String(n.summary).trim()}</p>` : ""}
           </div>
-        `;
-      }).join("");
+        `)
+        .join("");
     }
-
-    function openModal(item) {
-      const backdrop = document.getElementById("modalBackdrop");
-      const content = document.getElementById("modalContent");
-      content.innerHTML = `
-        <div class="modal-head">
-          <div><strong style="font-size:1.2rem;">${item.name}</strong> <span style="color:var(--muted);font-size:0.85rem;">${item.market} · ${item.pct}</span></div>
-          <button class="close-btn" id="closeModalBtn">닫기</button>
-        </div>
-        <div class="modal-sec"><h4>핵심 재료</h4><p>${item.reason}</p></div>
-        <div class="modal-sec"><h4>차트 및 수급 흐름</h4><p>${item.chart}</p></div>
-        <div class="modal-sec"><h4>관련 뉴스 요약</h4><p>${item.news}</p></div>
-      `;
-      backdrop.classList.add("open");
-      document.getElementById("closeModalBtn").onclick = () => backdrop.classList.remove("open");
-    }
-
-    document.getElementById("modalBackdrop").addEventListener("click", e => {
-      if (e.target.id === "modalBackdrop") e.currentTarget.classList.remove("open");
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderStocks();
-      });
-    });
-
-    document.getElementById("addStockBtn").addEventListener("click", () => {
-      const name = document.getElementById("newStockName").value.trim();
-      const note = document.getElementById("newStockNote").value.trim();
-      if (!name || !note) return;
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      saved.push({
-        name, market: "사용자 추가", pct: "메모", isUp: true,
-        categories: ["gainer", "turnover"], tags: ["직접 추가"],
-        summary: note, reason: note, chart: "사용자 메모 기준", news: "사용자 메모 기준"
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      document.getElementById("newStockName").value = "";
-      document.getElementById("newStockNote").value = "";
-      renderStocks();
-    });
 
     async function loadExternalData() {
       try {
-        const res = await fetch("./data.json?t=" + Date.now());
+        const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
+        if (!data || typeof data !== "object") return;
 
-        if (data.dateLabel) {
-          document.getElementById("dateBadge").textContent = `기준일: ${data.dateLabel}`;
+        if (data.dateLabel && String(data.dateLabel).trim()) {
+          document.getElementById("dateBadge").textContent = `기준일: ${String(data.dateLabel).trim()}`;
         }
-        if (data.kospiClose && data.kospiChange) {
+
+        if (
+          data.kospiClose &&
+          String(data.kospiClose).trim() !== "-" &&
+          data.kospiChange &&
+          String(data.kospiChange).trim()
+        ) {
           const kospiEl = document.getElementById("kospiVal");
-          kospiEl.innerHTML = `${data.kospiClose} <span style="font-size:0.95rem;">(${data.kospiChange})</span>`;
+          kospiEl.innerHTML = `${String(data.kospiClose).trim()} <span style="font-size:0.95rem;">(${String(data.kospiChange).trim()})</span>`;
           applyIndexColor(kospiEl, data.kospiChange);
         }
-        if (data.kosdaqClose && data.kosdaqChange) {
+
+        if (
+          data.kosdaqClose &&
+          String(data.kosdaqClose).trim() !== "-" &&
+          data.kosdaqChange &&
+          String(data.kosdaqChange).trim()
+        ) {
           const kosdaqEl = document.getElementById("kosdaqVal");
-          kosdaqEl.innerHTML = `${data.kosdaqClose} <span style="font-size:0.95rem;">(${data.kosdaqChange})</span>`;
+          kosdaqEl.innerHTML = `${String(data.kosdaqClose).trim()} <span style="font-size:0.95rem;">(${String(data.kosdaqChange).trim()})</span>`;
           applyIndexColor(kosdaqEl, data.kosdaqChange);
         }
-        if (data.topTheme) {
-          document.getElementById("topThemeVal").textContent = data.topTheme;
+
+        if (data.topTheme && String(data.topTheme).trim()) {
+          document.getElementById("topThemeVal").textContent = String(data.topTheme).trim();
         }
-        if (data.moneyFlowSummary) {
-          document.getElementById("moneyFlowVal").textContent = data.moneyFlowSummary;
+
+        if (data.moneyFlowSummary && String(data.moneyFlowSummary).trim()) {
+          document.getElementById("moneyFlowVal").textContent = String(data.moneyFlowSummary).trim();
         }
+
         if (Array.isArray(data.news) && data.news.length > 0) {
           renderNews(data.news);
         }
+
         if (Array.isArray(data.stocks) && data.stocks.length > 0) {
           INITIAL_STOCKS.splice(0, INITIAL_STOCKS.length, ...data.stocks);
           renderStocks();
         }
+
         if (Array.isArray(data.sectors) && data.sectors.length > 0) {
-          const sectorGrid = document.getElementById("sectorGrid");
-          sectorGrid.innerHTML = data.sectors.map(sec => `
-            <div class="sector-box">
-              <h3>${sec.title}</h3>
-              ${(sec.items || []).map(it => `<div class="sector-item">${it}</div>`).join("")}
-            </div>
-          `).join("");
+          renderSectors(data.sectors);
         }
       } catch (err) {
-        console.log("로컬 기본 데이터로 표시 중");
+        console.log("기본 데이터 유지 중:", err);
       }
     }
 
+    renderNews(INITIAL_NEWS);
     renderStocks();
+    renderSectors(INITIAL_SECTORS);
     loadExternalData();
   </script>
 </body>
