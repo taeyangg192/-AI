@@ -117,13 +117,4 @@ def fetch_index_info(
                 else:
                     pct_str = f"+{pct_str}"
 
-            pt_str = pt_match.group(1) if pt_match else ""
-            change_display = f"{pct_str} ({pt_str}pt)" if pt_str else pct_str
-            return {"close": close_val, "change": change_display}
-    except Exception as e:
-        print(f"[{code}] 지수 조회 경고: {e}")
-
-    return {"close": fallback_close, "change": fallback_change}
-
-
-def fetch_news_items(is_weekend: bool, limit_per
+            pt_str = pt_match.group(
