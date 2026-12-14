@@ -86,6 +86,19 @@
     .sector-box h3 { font-size: 1rem; margin-bottom: 10px; color: var(--accent); }
     .sector-item { padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,0.12); font-size: 0.88rem; }
     .sector-item:last-child { border-bottom: none; }
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .news-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+    }
+    .news-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.76rem; }
+    .news-cat {
+      padding: 2px 8px; border-radius: 999px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+    }
+    .news-cat.weekend { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .news-source { color: var(--muted); }
+    .news-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .news-summary { font-size: 0.84rem; color: #cbd5e1; }
     .check-item {
       display: flex; align-items: flex-start; gap: 10px; padding: 8px 0;
       border-bottom: 1px solid rgba(148,163,184,0.12); font-size: 0.88rem; cursor: pointer;
@@ -124,7 +137,7 @@
     <header>
       <div class="title-group">
         <h1>일일 증시 마감 & 주도주 대시보드</h1>
-        <p>돈의 이동 경로 · 섹터 대장/후발주 서열 · 장 초반 수급 체크리스트</p>
+        <p>돈의 이동 경로 · 섹터 대장/후발주 서열 · 평일 마감뉴스 & 주말 이슈</p>
       </div>
       <div class="badge-date" id="dateBadge">기준일: 2026년 12월 14일 (월) 장마감</div>
     </header>
@@ -133,24 +146,38 @@
       <div class="card">
         <div class="kpi-label">코스피 (KOSPI)</div>
         <div class="kpi-val up" id="kospiVal">5,131.24 <span style="font-size:0.95rem;">(+1.32%)</span></div>
-        <div class="kpi-sub">거래대금 약 12.18조 · 외인 윗꼬리 매물 출회</div>
+        <div class="kpi-sub" id="kospiSub">실시간/마감 지수 기준</div>
       </div>
       <div class="card">
         <div class="kpi-label">코스닥 (KOSDAQ)</div>
         <div class="kpi-val up" id="kosdaqVal">734.17 <span style="font-size:0.95rem;">(+3.71%)</span></div>
-        <div class="kpi-sub">거래대금 약 6.45조 · 외인·기관 쌍끌이 반등</div>
+        <div class="kpi-sub" id="kosdaqSub">실시간/마감 지수 기준</div>
       </div>
       <div class="card">
         <div class="kpi-label">최고 주도 테마</div>
         <div class="kpi-val" id="topThemeVal" style="color:var(--gold);">AI · 사이버보안</div>
-        <div class="kpi-sub">상한가 4개 + 20%대 5개 동반 폭발</div>
+        <div class="kpi-sub" id="topThemeSub">당일 핵심 주도 테마 및 이슈</div>
       </div>
       <div class="card">
         <div class="kpi-label">돈의 이동 요약</div>
         <div class="kpi-val" id="moneyFlowVal" style="color:var(--accent);">반도체 → 보안·바이오</div>
-        <div class="kpi-sub">가벼운 코스닥 테마·낙폭과대 반발 수급 집중</div>
+        <div class="kpi-sub" id="moneyFlowSub">자금 유입 섹터 및 수급 흐름</div>
       </div>
     </section>
+
+    <div class="section-title">
+      <span>평일 마감뉴스 & 주말 이슈</span>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <div class="news-card">
+        <div class="news-meta">
+          <span class="news-cat">마감뉴스</span>
+          <span class="news-source">자동 수집 대기</span>
+        </div>
+        <div class="news-title">평일 마감뉴스 및 주말 이슈가 이곳에 업데이트됩니다.</div>
+        <p class="news-summary">워크플로 실행 후 최신 증시·경제 뉴스 요약이 표시됩니다.</p>
+      </div>
+    </div>
 
     <div class="section-title">
       <span>거래대금 & 상승률 핵심 종목 (클릭 시 상세 분석)</span>
@@ -246,6 +273,16 @@
       }
     }
 
+    function applyIndexColor(el, changeText) {
+      el.classList.remove("up", "down");
+      const trimmed = (changeText || "").trim();
+      if (trimmed.startsWith("-")) {
+        el.classList.add("down");
+      } else if (trimmed.startsWith("+")) {
+        el.classList.add("up");
+      }
+    }
+
     let currentFilter = "all";
     function renderStocks() {
       const grid = document.getElementById("stockGrid");
@@ -258,7 +295,7 @@
             <span class="pct-pill ${s.isUp ? "pct-up" : "pct-down"}">${s.pct}</span>
           </div>
           <div class="tag-row">
-            ${s.tags.map(t => `<span class="tag ${t.includes("상한가") ? "limit" : ""}">${t}</span>`).join("")}
+            ${(s.tags || []).map(t => `<span class="tag ${t.includes("상한가") ? "limit" : ""}">${t}</span>`).join("")}
           </div>
           <p class="stock-desc">${s.summary}</p>
         </div>
@@ -270,6 +307,25 @@
           openModal(item);
         });
       });
+    }
+
+    function renderNews(newsList) {
+      const newsGrid = document.getElementById("newsGrid");
+      if (!Array.isArray(newsList) || newsList.length === 0) return;
+
+      newsGrid.innerHTML = newsList.map(n => {
+        const isWeekendCat = (n.category || "").includes("주말");
+        return `
+          <div class="news-card">
+            <div class="news-meta">
+              <span class="news-cat ${isWeekendCat ? "weekend" : ""}">${n.category || "마감뉴스"}</span>
+              <span class="news-source">${n.source || "뉴스"}</span>
+            </div>
+            <div class="news-title">${n.title}</div>
+            <p class="news-summary">${n.summary || ""}</p>
+          </div>
+        `;
+      }).join("");
     }
 
     function openModal(item) {
@@ -327,16 +383,23 @@
           document.getElementById("dateBadge").textContent = `기준일: ${data.dateLabel}`;
         }
         if (data.kospiClose && data.kospiChange) {
-          document.getElementById("kospiVal").innerHTML = `${data.kospiClose} <span style="font-size:0.95rem;">(${data.kospiChange})</span>`;
+          const kospiEl = document.getElementById("kospiVal");
+          kospiEl.innerHTML = `${data.kospiClose} <span style="font-size:0.95rem;">(${data.kospiChange})</span>`;
+          applyIndexColor(kospiEl, data.kospiChange);
         }
         if (data.kosdaqClose && data.kosdaqChange) {
-          document.getElementById("kosdaqVal").innerHTML = `${data.kosdaqClose} <span style="font-size:0.95rem;">(${data.kosdaqChange})</span>`;
+          const kosdaqEl = document.getElementById("kosdaqVal");
+          kosdaqEl.innerHTML = `${data.kosdaqClose} <span style="font-size:0.95rem;">(${data.kosdaqChange})</span>`;
+          applyIndexColor(kosdaqEl, data.kosdaqChange);
         }
         if (data.topTheme) {
           document.getElementById("topThemeVal").textContent = data.topTheme;
         }
         if (data.moneyFlowSummary) {
           document.getElementById("moneyFlowVal").textContent = data.moneyFlowSummary;
+        }
+        if (Array.isArray(data.news) && data.news.length > 0) {
+          renderNews(data.news);
         }
         if (Array.isArray(data.stocks) && data.stocks.length > 0) {
           INITIAL_STOCKS.splice(0, INITIAL_STOCKS.length, ...data.stocks);
