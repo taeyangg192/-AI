@@ -117,4 +117,37 @@ def fetch_index_info(
                 else:
                     pct_str = f"+{pct_str}"
 
-            pt_str = pt_match.group(
+            pt_str = pt_match.group(1) if pt_match else ""
+            change_display = f"{pct_str} ({pt_str}pt)" if pt_str else pct_str
+            return {"close": close_val, "change": change_display}
+    except Exception as e:
+        print(f"[{code}] 지수 조회 경고: {e}")
+
+    return {"close": fallback_close, "change": fallback_change}
+
+
+def fetch_news_items(is_weekend: bool, limit_per_feed: int = 6) -> list[dict[str, str]]:
+    items: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+    category_label = "주말이슈" if is_weekend else "마감뉴스"
+
+    for source_name, feed_url in RSS_FEEDS:
+        try:
+            resp = requests.get(feed_url, headers=HEADERS, timeout=12)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+            channel = root.find("channel")
+            if channel is None:
+                continue
+
+            count = 0
+            for entry in channel.findall("item"):
+                raw_title = entry.findtext("title") or ""
+                title = _clean_html(raw_title)
+                if not title or title in seen_titles:
+                    continue
+                seen_titles.add(title)
+
+                raw_desc = entry.findtext("description") or ""
+                summary = _clean_html(raw_desc)[:140]
+                pub_date = _clean
