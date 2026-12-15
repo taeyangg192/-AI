@@ -54,6 +54,7 @@ class NewsItem(BaseModel):
     source: str
     category: str = Field(description="마감뉴스 또는 주말이슈")
     summary: str
+    relatedStocks: list[str] = Field(default_factory=list, description="뉴스에서 언급된 관련 종목명")
 
 
 class MarketReport(BaseModel):
@@ -95,9 +96,13 @@ def fetch_index_info(
         resp.encoding = resp.apparent_encoding or "euc-kr"
         html = resp.text
 
-        now_m = re.search(r'id=["\']now_value["\'][^>]*>([^<]+)<', html)
+        now_m = re.search(
+            r'(?:id=["\']now_value["\']|class=["\'][^"\']*now_value[^"\']*["\'])[^>]*>([^<]+)<',
+            html,
+        )
         chg_m = re.search(
-            r'id=["\']change_value_and_rate["\'][^>]*>([\s\S]*?)</span>', html
+            r'(?:id=["\']change_value_and_rate["\']|id=["\']change_sample["\'])[^>]*>([\s\S]*?)</span>',
+            html,
         )
 
         close_val = now_m.group(1).strip() if now_m else ""
@@ -106,12 +111,20 @@ def fetch_index_info(
         pct_m = re.search(r"([+-]?\d+(?:\.\d+)?%)", chg_raw)
         pt_m = re.search(r"([+-]?\d[\d,]*(?:\.\d+)?)", chg_raw.split("%")[0])
 
-        if close_val and pct_m:
-            pct = pct_m.group(1)
-            if not pct.startswith(("+", "-")):
+        if close_val and close_val not in ("0", "0.00", "-"):
+            pct = pct_m.group(1) if pct_m else ""
+            if pct and not pct.startswith(("+", "-")):
                 pct = ("-" if ("하락" in chg_raw or "-" in chg_raw) else "+") + pct
             pt = pt_m.group(1) if pt_m else ""
-            change_str = f"{pct} ({pt}pt)" if pt else pct
+            if pct and pt:
+                change_str = f"{pct} ({pt}pt)"
+            elif pct:
+                change_str = pct
+            elif pt:
+                change_str = f"{pt}pt"
+            else:
+                change_str = fallback_change
+
             print(f"[{code}] 지수 조회 성공: {close_val} / {change_str}")
             return {"close": close_val, "change": change_str}
     except Exception as e:
@@ -157,9 +170,21 @@ def _extract_table_rows(html: str, market_label: str) -> list[dict[str, Any]]:
             if not name or name in ("N", "합계", "종목명", "None"):
                 continue
 
-            prc = _parse_num(cells[prc_idx]) if prc_idx is not None and prc_idx < len(cells) else None
-            chg = _parse_num(cells[chg_idx]) if chg_idx is not None and chg_idx < len(cells) else 0.0
-            amt = _parse_num(cells[amt_idx]) if amt_idx is not None and amt_idx < len(cells) else 0.0
+            prc = (
+                _parse_num(cells[prc_idx])
+                if prc_idx is not None and prc_idx < len(cells)
+                else None
+            )
+            chg = (
+                _parse_num(cells[chg_idx])
+                if chg_idx is not None and chg_idx < len(cells)
+                else 0.0
+            )
+            amt = (
+                _parse_num(cells[amt_idx])
+                if amt_idx is not None and amt_idx < len(cells)
+                else 0.0
+            )
 
             rows.append({
                 "name": name,
@@ -282,11 +307,19 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
 
     prev_k_close = prev.get("kospiClose")
     prev_q_close = prev.get("kosdaqClose")
-    fb_k = str(prev_k_close) if prev_k_close and str(prev_k_close) != "0" else "-"
-    fb_q = str(prev_q_close) if prev_q_close and str(prev_q_close) != "0" else "-"
+    fb_k = (
+        str(prev_k_close)
+        if prev_k_close and str(prev_k_close) not in ("0", "0.00", "-")
+        else "-"
+    )
+    fb_q = (
+        str(prev_q_close)
+        if prev_q_close and str(prev_q_close) not in ("0", "0.00", "-")
+        else "-"
+    )
 
-    k_info = fetch_index_info("KOSPI", fb_k, str(prev.get("kospiChange") or "0.00%"))
-    q_info = fetch_index_info("KOSDAQ", fb_q, str(prev.get("kosdaqChange") or "0.00%"))
+    k_info = fetch_index_info("KOSPI", fb_k, str(prev.get("kospiChange") or ""))
+    q_info = fetch_index_info("KOSDAQ", fb_q, str(prev.get("kosdaqChange") or ""))
 
     top_turnover, top_gainers = fetch_market_stocks()
     news_list = fetch_news_items(is_wknd)
@@ -357,6 +390,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "source": n.get("source", "뉴스"),
             "category": n.get("category", "마감뉴스"),
             "summary": n.get("summary", ""),
+            "relatedStocks": [],
         }
         for n in raw.get("news_candidates", [])[:8]
     ]
@@ -382,9 +416,9 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 규칙:
 1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
 2. topTheme에는 핵심 주도 테마를 짧게 적고, moneyFlowSummary에는 자금 이동 경로를 간결히 적으세요.
-3. stocks에는 top_turnover와 top_gainers에 있는 실제 종목들을 중심으로 8~15개 작성하세요. 거래대금 상위는 categories에 'turnover', 상승률 상위는 'gainer', 상한가(약 +29.5% 이상)는 'limit'를 포함하세요.
+3. stocks에는 반드시 top_turnover(거래대금 상위)와 top_gainers(상승률 상위)에 있는 실제 종목들을 중심으로 8~15개 작성하세요. 거래대금 상위는 categories에 'turnover', 상승률 상위는 'gainer', 상한가(약 +29.5% 이상)는 'limit'를 포함하세요. 뉴스 기사에서만 나온 종목은 stocks가 아니라 news의 relatedStocks에 넣으세요.
 4. sectors에는 대장주 -> 후발주 흐름을 섹터별로 정리하세요.
-5. news에는 news_candidates 중 핵심 5~8개를 정리하세요.
+5. news에는 news_candidates 중 핵심 5~8개를 고르고, 각 뉴스에서 언급된 종목들을 relatedStocks 배열에 담으세요.
 
 원본 데이터:
 {json.dumps(raw, ensure_ascii=False, indent=2)}
