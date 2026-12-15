@@ -74,6 +74,7 @@ class MarketReport(BaseModel):
     kosdaqClose: str
     kosdaqChange: str
     topTheme: str
+    marketDirection: str = Field(default="", description="코스피·코스닥 등락률 기반 한 줄 시장 방향성 태그")
     moneyFlowSummary: str
     supplyNote: str
     foreignTop: list[str] = Field(default_factory=list)
@@ -97,6 +98,60 @@ def _parse_num(val: Any) -> float | None:
         return float(s)
     except Exception:
         return None
+
+
+def _extract_pct_float(change_str: str) -> float | None:
+    if not change_str:
+        return None
+    m = re.search(r"([+-]?\d+(?:\.\d+)?)\s*%", str(change_str))
+    if not m:
+        return None
+    try:
+        return float(m.group(1))
+    except Exception:
+        return None
+
+
+def build_market_direction(kospi_change: str, kosdaq_change: str) -> str:
+    k_pct = _extract_pct_float(kospi_change)
+    q_pct = _extract_pct_float(kosdaq_change)
+
+    if k_pct is None and q_pct is None:
+        return "지수 흐름 확인 중 · 지지·거래대금 기준 보수 대응"
+
+    def tone(v: float | None) -> str:
+        if v is None:
+            return "보합"
+        if v >= 1.0:
+            return "강세"
+        if v > 0.15:
+            return "소폭 강세"
+        if v <= -1.0:
+            return "약세"
+        if v < -0.15:
+            return "소폭 약세"
+        return "보합"
+
+    k_tone = tone(k_pct)
+    q_tone = tone(q_pct)
+    k_txt = f"{k_pct:+.2f}%" if k_pct is not None else "-"
+    q_txt = f"{q_pct:+.2f}%" if q_pct is not None else "-"
+
+    k_up = (k_pct or 0.0) > 0.15
+    q_up = (q_pct or 0.0) > 0.15
+    k_dn = (k_pct or 0.0) < -0.15
+    q_dn = (q_pct or 0.0) < -0.15
+
+    if k_up and q_up:
+        stance = "양지수 동반 상승 · 눌림 선점 유리"
+    elif k_dn and q_dn:
+        stance = "양지수 동반 약세 · 비중 축소 및 보수 대응"
+    elif k_up != q_up or k_dn != q_dn:
+        stance = "지수 온도차 장세 · 주도주·수급 선별 대응"
+    else:
+        stance = "횡보·혼조 장세 · 거래대금·지지 확인 대응"
+
+    return f"코스피 {k_tone}({k_txt}) · 코스닥 {q_tone}({q_txt}) → {stance}"
 
 
 def fetch_index_info(
@@ -358,6 +413,7 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
 
     top_turnover, top_gainers, acc_candidates, foreign_top, inst_top = fetch_market_stocks()
     news_list, news_date_label = fetch_news_items(is_wknd)
+    direction_line = build_market_direction(k_info["change"], q_info["change"])
 
     return {
         "dateLabel": label,
@@ -368,6 +424,7 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
         "kospiChange": k_info["change"],
         "kosdaqClose": q_info["close"],
         "kosdaqChange": q_info["change"],
+        "marketDirection": direction_line,
         "top_turnover": top_turnover,
         "top_gainers": top_gainers,
         "accumulation_candidates": acc_candidates,
@@ -490,6 +547,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         "kosdaqClose": raw["kosdaqClose"],
         "kosdaqChange": raw["kosdaqChange"],
         "topTheme": prev.get("topTheme") or "1차 후보 필터 & 주요 테마",
+        "marketDirection": raw.get("marketDirection") or build_market_direction(raw["kospiChange"], raw["kosdaqChange"]),
         "moneyFlowSummary": prev.get("moneyFlowSummary") or "등락폭 제한 구간 거래대금 및 랭킹 팩트 요약",
         "supplyNote": "무료 공개 데이터 기반 1차 필터입니다. 실제 체결강도·수급 반전은 증권사 앱·HTS에서 확인하세요.",
         "foreignTop": raw.get("foreign_top") or prev.get("foreignTop") or [],
@@ -505,7 +563,7 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     prompt = f"""
 한국 증시 데이터({raw['dateLabel']})를 바탕으로 1차 후보 선별용 대시보드 JSON을 작성하세요.
 규칙:
-1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
+1. kospiClose, kospiChange, kosdaqClose, kosdaqChange, marketDirection은 제공된 원본 값을 그대로 유지하세요.
 2. stocks 배열에는 accumulation_candidates, top_turnover, top_gainers의 실제 종목을 모두 포함하고, 실제 chg_rate를 pct에 넣으세요.
 3. accumulation_candidates에 있는 종목들은 반드시 'accumulation' 카테고리를 포함하세요. 단, 등락률이 +8% 이상인 종목에는 'accumulation'을 넣지 말고 priceZone을 '단기 급등 구간'으로 적으세요.
 4. 거래대금 상위는 'turnover', 상승률 상위는 'gainer', +29.5% 이상은 'limit'를 넣으세요.
@@ -562,6 +620,10 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     elif prev.get("newsDateLabel"):
         parsed["newsDateLabel"] = prev["newsDateLabel"]
 
+    parsed["marketDirection"] = raw.get("marketDirection") or build_market_direction(
+        parsed.get("kospiChange", ""), parsed.get("kosdaqChange", "")
+    )
+
     turn_names = {x["name"] for x in raw.get("top_turnover", [])}
     acc_names = {x["name"] for x in raw.get("accumulation_candidates", [])}
     stocks_list = parsed.get("stocks") or []
@@ -593,7 +655,6 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
         if not st.get("playPlan"):
             st["playPlan"] = "지지선·체결강도·수급 확인 후 접근 여부 판단"
 
-    # accumulation_candidates가 AI 응답에서 누락되었을 때 보충
     existing_names = {s.get("name") for s in stocks_list}
     for item in raw.get("accumulation_candidates", []):
         nm = item.get("name", "")
