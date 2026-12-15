@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일일 증시 마감 & 주도주 AI 대시보드</title>
+  <title>한눈에 보는 증시 & 주도주 대시보드</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,393 +35,209 @@
       color: #e5e8eb;
       font-family: 'Noto Sans KR', sans-serif;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b0e14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #232a3b;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #354059;
-    }
     .glass-panel {
-      background: rgba(19, 23, 34, 0.92);
+      background: rgba(19, 23, 34, 0.94);
       backdrop-filter: blur(12px);
       border: 1px solid #232a3b;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-    .live-dot {
-      animation: pulseGlow 2s infinite;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-krUp/30 selection:text-white">
 
+  <!-- 상단 헤더: 제목 + 업데이트 시각 + 즉시 새로고침 + 검색/추가 -->
   <header class="sticky top-0 z-30 glass-panel border-b border-borderSubtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-krUp to-rose-700 flex items-center justify-center shadow-lg shadow-krUp/20 shrink-0">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
-          </svg>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-krUp to-rose-700 flex items-center justify-center font-extrabold text-white shrink-0">
+          KR
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">일일 증시 마감 & 주도주 AI 대시보드</h1>
-            <span id="headerSessionBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-krUp/15 text-krUp border border-krUp/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-krUp live-dot"></span> 장마감 리포트
+            <h1 class="text-base sm:text-lg font-extrabold text-white">증시 · 눌림·매집 선점 대시보드</h1>
+            <span id="headerSessionBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">
+              데이터 로딩 중
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">거래대금 · 상승률 · 눌림·매집 선점 · 섹터 서열 & 마감뉴스 관련 종목</p>
+          <p id="supplyNoteText" class="text-[11px] text-slate-400">
+            무료 자동 수집은 약 15분 주기이며 초단위 수급·체결강도는 증권사 앱·HTS와 함께 보세요.
+          </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <div class="relative flex-1 sm:flex-initial">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="종목명·테마·매집단서 검색..."
-            class="w-full sm:w-56 pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500 transition"
-          />
-          <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-          </svg>
-        </div>
-
-        <select
-          id="dateSelect"
-          class="px-3 py-1.5 text-xs sm:text-sm font-semibold bg-[#181e2c] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500 cursor-pointer"
-        >
-          <option id="latestDateOption" value="latest">최신 장마감 리포트</option>
-          <option value="custom">사용자 추가 리포트 (누적)</option>
-        </select>
-
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="종목·테마·단서 검색..."
+          class="w-40 sm:w-48 px-3 py-1.5 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500"
+        />
         <button
-          onclick="switchTab('ai-analyzer')"
-          class="px-3 py-1.5 text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl transition flex items-center gap-1.5 shadow-md shadow-rose-900/30"
+          id="refreshBtn"
+          onclick="manualRefresh()"
+          class="px-3 py-1.5 text-xs font-bold bg-[#181e2c] hover:bg-bgHover text-slate-200 border border-borderSubtle rounded-xl transition"
         >
-          <span>+ 새 시황 추가</span>
+          ↻ 최신 반영
+        </button>
+        <button
+          onclick="toggleDrawer()"
+          class="px-3 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl transition"
+        >
+          + 종목/메모 추가
         </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-    <!-- 상단 지수 & 핵심 주도 테마 -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold tracking-wider uppercase text-slate-400">KOSPI 코스피</span>
-          <span id="kospiTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono">코스피 지수</span>
-        </div>
-        <div class="mt-2 flex items-baseline gap-2.5">
-          <span id="kospiCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">확인 중</span>
-          <span id="kospiChangeVal" class="text-sm font-bold font-mono text-slate-300 flex items-center">-</span>
-        </div>
-        <p id="kospiSummaryText" class="mt-2.5 text-xs text-slate-400 leading-relaxed">
-          거래대금 상위 대형주와 지수 수급 흐름을 확인합니다.
-        </p>
+  <!-- 접이식 메모/직접 추가 패널 -->
+  <div id="addDrawer" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="glass-panel rounded-2xl p-4 grid grid-cols-1 lg:grid-cols-2 gap-4 border border-rose-500/30">
+      <div class="space-y-2">
+        <div class="text-xs font-extrabold text-rose-300">⚡ 메모 한 줄씩 붙여넣기</div>
+        <textarea
+          id="rawMarketInput"
+          rows="3"
+          placeholder="예시: 한화에어로스페이스 +4.2% 눌림 구간 거래대금 유입"
+          class="w-full p-2.5 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 focus:outline-none focus:border-rose-500"
+        ></textarea>
+        <button
+          onclick="parseMemoToStocks()"
+          class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+        >
+          메모 카드 추가
+        </button>
+        <span id="aiStatusBox" class="ml-2 text-xs text-emerald-400"></span>
       </div>
 
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden border-krUp/30">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold tracking-wider uppercase text-slate-400">KOSDAQ 코스닥</span>
-          <span id="kosdaqTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-krUp/15 text-krUp font-mono font-semibold">코스닥 지수</span>
+      <form onsubmit="handleManualAdd(event)" class="space-y-2">
+        <div class="text-xs font-extrabold text-slate-200">✍️ 직접 관심종목 등록</div>
+        <div class="grid grid-cols-3 gap-2">
+          <input required id="mName" type="text" placeholder="종목명" class="px-2.5 py-1.5 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
+          <input required id="mChange" type="number" step="0.01" placeholder="등락률(%)" class="px-2.5 py-1.5 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
+          <input required id="mSector" type="text" placeholder="테마/섹터" class="px-2.5 py-1.5 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
         </div>
-        <div class="mt-2 flex items-baseline gap-2.5">
-          <span id="kosdaqCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">확인 중</span>
-          <span id="kosdaqChangeVal" class="text-sm font-bold font-mono text-slate-300 flex items-center">-</span>
-        </div>
-        <p id="kosdaqSummaryText" class="mt-2.5 text-xs text-slate-400 leading-relaxed">
-          상승률 상위 주도 테마 및 중소형주 수급 강도를 확인합니다.
-        </p>
-      </div>
-
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#161b29] to-[#1d1624]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold tracking-wider text-rose-400">MONEY FLOW · 핵심 주도 테마</span>
-          <span id="flowCountBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-semibold">주도 테마 & 수급</span>
-        </div>
-        <div class="mt-2">
-          <div id="topThemeVal" class="text-lg sm:text-xl font-extrabold text-white">거래대금·상승률 주도 테마</div>
-          <div id="moneyFlowVal" class="text-xs text-slate-300 mt-1">대장주 → 후발주 순환매 수급 흐름</div>
-        </div>
-        <div id="themeTagsContainer" class="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
-          <span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30">#거래대금 상위</span>
-          <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">#눌림·매집 선점</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">#대장주·후발주 서열</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 외국인·기관 수급 요약 바 -->
-    <section class="glass-panel rounded-2xl p-4 border border-amber-500/25 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300">🌐 외국인 주목</span>
-        <div id="foreignTopChips" class="flex flex-wrap gap-1.5">
-          <span class="text-xs text-slate-400">데이터 확인 중</span>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">🏦 기관 주목</span>
-        <div id="instTopChips" class="flex flex-wrap gap-1.5">
-          <span class="text-xs text-slate-400">데이터 확인 중</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 탭 메뉴 -->
-    <nav class="flex overflow-x-auto gap-2 pb-1 border-b border-borderSubtle">
-      <button
-        data-tab="top-stocks"
-        onclick="switchTab('top-stocks')"
-        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-rose-600 text-white"
-      >
-        📊 거래대금 & 상승률 상위종목
-      </button>
-      <button
-        data-tab="sector-map"
-        onclick="switchTab('sector-map')"
-        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-bgCard text-slate-400 hover:text-white hover:bg-bgHover"
-      >
-        🔥 섹터별 동반 급등주 (대장주 vs 후발주)
-      </button>
-      <button
-        data-tab="tomorrow-plan"
-        onclick="switchTab('tomorrow-plan')"
-        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-bgCard text-slate-400 hover:text-white hover:bg-bgHover"
-      >
-        🎯 핵심 공략주 & 수급 체크리스트
-      </button>
-      <button
-        data-tab="ai-analyzer"
-        onclick="switchTab('ai-analyzer')"
-        class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-bgCard text-slate-400 hover:text-white hover:bg-bgHover"
-      >
-        🤖 새 시황 추가 / 메모 등록
-      </button>
-    </nav>
-
-    <!-- 위쪽 섹션 1: 거래대금 & 상승률 상위종목 + 눌림·매집 선점 -->
-    <section id="tab-top-stocks" class="tab-content space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="setStockFilter('all')" data-filter="all" id="allFilterBtn" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900 transition">전체 종목</button>
-          <button onclick="setStockFilter('accumulation')" data-filter="accumulation" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-amber-300 hover:bg-bgHover border border-amber-500/30 transition">🎯 눌림·매집 선점</button>
-          <button onclick="setStockFilter('volume')" data-filter="volume" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">💰 거래대금 상위</button>
-          <button onclick="setStockFilter('gainer')" data-filter="gainer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🚀 상승률 상위 (+20%↑)</button>
-          <button onclick="setStockFilter('limit')" data-filter="limit" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🔺 상한가 달성</button>
-        </div>
-        <span class="text-xs text-slate-400">💡 <strong class="text-amber-300">눌림·매집 선점</strong>은 과열 전 구간에서 거래대금·수급 단서가 붙은 후보입니다.</span>
-      </div>
-
-      <div id="stockGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- 섹션 2: 섹터별 동반 급등주 (대장주 vs 후발주) -->
-    <section id="tab-sector-map" class="tab-content hidden space-y-5">
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 border-l-4 border-l-krUp">
-        <h2 class="text-base sm:text-lg font-extrabold text-white">오늘 돈의 이동 경로 (Sector Money Flow)</h2>
-        <p id="sectorBannerDesc" class="text-xs sm:text-sm text-slate-400 mt-1">
-          주도 테마·섹터별 대장주와 동반 강세·후발주 서열을 확인합니다.
-        </p>
-      </div>
-
-      <div id="sectorContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
-    </section>
-
-    <!-- 섹션 3: 공략 후보군 & 수급 체크리스트 -->
-    <section id="tab-tomorrow-plan" class="tab-content hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base sm:text-lg font-extrabold text-white">🎯 장 초반 공략 핵심 후보군</h2>
-            <span class="text-xs text-slate-400">눌림목 선점 및 돌파 시나리오</span>
-          </div>
-          <div id="watchlistContainer" class="space-y-3"></div>
-        </div>
-
-        <div class="space-y-4">
-          <div class="glass-panel rounded-2xl p-5 border border-rose-500/30">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-base font-extrabold text-white">📱 기관 매집·수급 체크 루틴</h3>
-              <button onclick="resetChecklist()" class="text-[11px] text-slate-400 hover:text-white underline">초기화</button>
-            </div>
-            <p id="supplyNoteText" class="text-xs text-slate-400 mb-4 leading-relaxed">
-              가격 횡보·눌림 중 거래대금·체결강도 증가, 프로그램 순매수 유입, 연속 순매수 반전 여부를 실전 호가·수급 잠정치로 함께 확인하세요.
-            </p>
-            <div id="checklistItems" class="space-y-2.5"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 섹션 4: 새 시황 추가 / 메모 등록 -->
-    <section id="tab-ai-analyzer" class="tab-content hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="glass-panel rounded-2xl p-5 space-y-4 border border-rose-500/30">
-          <div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">QUICK MEMO PARSER</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">장마감 종목 & 뉴스 빠른 카드 추가</h2>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            <strong class="text-slate-200">종목명, 등락률(%), 재료/뉴스</strong>를 한 줄씩 붙여넣으면 대시보드 카드로 바로 추가됩니다.
-          </p>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1.5">원본 데이터 붙여넣기</label>
-            <textarea
-              id="rawMarketInput"
-              rows="6"
-              placeholder="예시:&#10;한화에어로스페이스 +8.5% 방산 수주 모멘텀&#10;알테오젠 +8.42% 바이오 순환매 수급 유입"
-              class="w-full p-3 text-xs sm:text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-rose-500"
-            ></textarea>
-          </div>
-
-          <button
-            id="analyzeBtn"
-            onclick="parseMemoToStocks()"
-            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-krUp to-rose-600 hover:from-rose-500 hover:to-rose-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-rose-900/30 transition flex items-center justify-center gap-2"
-          >
-            <span>⚡ 메모에서 종목 카드 추출 및 추가</span>
+        <div class="flex gap-2">
+          <input required id="mCatalyst" type="text" placeholder="눌림·매집·수급 단서" class="flex-1 px-2.5 py-1.5 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
+          <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-white text-slate-900 text-xs font-extrabold shrink-0">
+            추가
           </button>
-
-          <div id="aiStatusBox" class="hidden p-3 rounded-xl bg-slate-900/90 border border-borderSubtle text-xs text-slate-300"></div>
         </div>
+      </form>
+    </div>
+  </div>
 
-        <div class="glass-panel rounded-2xl p-5 space-y-4">
-          <div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">MANUAL ENTRY</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">관심 주도주 직접 카드 등록</h2>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- 상단 1줄 요약: 코스피 · 코스닥 · 주도테마 · 외인/기관 -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-3.5">
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[11px] font-bold text-slate-400">KOSPI</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kospiCloseVal" class="text-xl font-extrabold font-mono text-white">-</span>
+          <span id="kospiChangeVal" class="text-xs font-bold font-mono text-slate-300">-</span>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[11px] font-bold text-slate-400">KOSDAQ</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kosdaqCloseVal" class="text-xl font-extrabold font-mono text-white">-</span>
+          <span id="kosdaqChangeVal" class="text-xs font-bold font-mono text-slate-300">-</span>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-4 md:col-span-2 bg-gradient-to-r from-[#161b29] to-[#1b1624]">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-rose-400">핵심 주도 테마 & 수급</span>
+          <span id="topThemeVal" class="text-xs font-extrabold text-white truncate">주도 테마 확인 중</span>
+        </div>
+        <p id="moneyFlowVal" class="text-xs text-slate-300 mt-1 line-clamp-1">수급 흐름 확인 중</p>
+        <div class="mt-2.5 pt-2 border-t border-borderSubtle/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-amber-300">🌐 외인:</span>
+            <span id="foreignTopChips" class="flex flex-wrap gap-1 text-slate-300">-</span>
           </div>
-
-          <form id="manualStockForm" onsubmit="handleManualAdd(event)" class="space-y-3">
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">종목명 *</label>
-                <input required id="mName" type="text" placeholder="예: 알테오젠" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">시장 구분</label>
-                <select id="mMarket" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500">
-                  <option value="KOSDAQ">KOSDAQ</option>
-                  <option value="KOSPI">KOSPI</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">등락률 (%) *</label>
-                <input required id="mChange" type="number" step="0.01" placeholder="예: 2.45" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 mb-1">테마 / 섹터 *</label>
-                <input required id="mSector" type="text" placeholder="예: 주도 테마" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1">매집·수급 단서 및 재료 *</label>
-              <input required id="mCatalyst" type="text" placeholder="예: 눌림 구간 거래대금·체결강도 증가, 프로그램 순매수 유입" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1">가격 위치 및 공략 기준</label>
-              <input id="mChartFlow" type="text" placeholder="예: 박스 지지 확인 후 분할 접근" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
-            </div>
-
-            <div class="flex items-center justify-between pt-1">
-              <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                <input id="mIsVolumeTop" type="checkbox" class="rounded bg-slate-800 border-slate-600 text-rose-500 focus:ring-0" />
-                <span>거래대금 상위 / 눌림 선점 표시</span>
-              </label>
-
-              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-white text-slate-900 text-xs font-extrabold transition">
-                대시보드에 추가하기
-              </button>
-            </div>
-          </form>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-emerald-300">🏦 기관:</span>
+            <span id="instTopChips" class="flex flex-wrap gap-1 text-slate-300">-</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 아래쪽 별도 칸: 장 마감 후 나온 뉴스 & 뉴스에서 언급된 관련 종목 -->
-    <section id="closing-news-section" class="glass-panel rounded-2xl p-5 space-y-4 border-t-2 border-t-sky-500/50">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">CLOSING NEWS & RELATED STOCKS</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">📰 장 마감 뉴스 & 뉴스 언급 관련 종목</h2>
-        </div>
-        <span class="text-xs text-slate-400">위쪽 거래대금·상승률 종목과 별도 분리된 뉴스 섹션</span>
-      </div>
-      <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-    </section>
+    <!-- 메인 2단 레이아웃: 좌측 종목 리스트(8칸) + 우측 섹터 서열 & 마감뉴스(4칸) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
+      <!-- 좌측 8칸: 필터 + 종목 카드 -->
+      <section class="lg:col-span-8 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="setStockFilter('all')" data-filter="all" id="allFilterBtn" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900">전체</button>
+            <button onclick="setStockFilter('accumulation')" data-filter="accumulation" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-amber-300 hover:bg-bgHover border border-amber-500/30">🎯 눌림·매집 선점</button>
+            <button onclick="setStockFilter('volume')" data-filter="volume" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle">💰 거래대금 상위</button>
+            <button onclick="setStockFilter('gainer')" data-filter="gainer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle">🚀 상승률 상위</button>
+            <button onclick="setStockFilter('limit')" data-filter="limit" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle">🔺 상한가</button>
+          </div>
+          <span class="text-[11px] text-slate-400">카드 클릭 시 상세</span>
+        </div>
+
+        <div id="stockGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- 우측 4칸: 섹터별 대장주·후발주 서열 + 장 마감 뉴스 -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="glass-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-white">🔥 섹터 서열 (대장 → 후발)</h2>
+            <span class="text-[10px] text-slate-400">클릭 시 종목 조회</span>
+          </div>
+          <div id="sectorContainer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 space-y-3 border-t-2 border-t-sky-500/50">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-white">📰 장 마감 뉴스 & 관련 종목</h2>
+            <span class="text-[10px] text-sky-300">NEWS</span>
+          </div>
+          <div id="newsContainer" class="space-y-2.5"></div>
+        </div>
+      </aside>
+
+    </div>
   </main>
 
   <!-- 종목 상세 모달 -->
   <div id="stockModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-panel w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
-      <div class="px-5 py-4 bg-[#161c2b] border-b border-borderSubtle flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
+    <div class="glass-panel w-full max-w-xl rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+      <div class="px-5 py-3.5 bg-[#161c2b] border-b border-borderSubtle flex items-center justify-between">
+        <div class="flex items-center gap-2">
           <span id="modalMarketBadge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">KRX</span>
-          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-white">종목명</h3>
-          <span id="modalChangeBadge" class="px-2.5 py-0.5 rounded-lg text-sm font-extrabold font-mono bg-krUp/20 text-krUp">+0.00%</span>
+          <h3 id="modalTitle" class="text-lg font-extrabold text-white">종목명</h3>
+          <span id="modalChangeBadge" class="px-2 py-0.5 rounded-lg text-xs font-extrabold font-mono bg-krUp/20 text-krUp">+0.00%</span>
         </div>
-        <button onclick="closeStockModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <button onclick="closeStockModal()" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">✕</button>
       </div>
-
-      <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-[#0d111a] p-4 rounded-xl border border-borderSubtle">
-          <div class="space-y-2">
-            <div class="text-xs text-slate-400">소속 섹터 · 가격 위치</div>
-            <div id="modalSector" class="text-sm font-bold text-rose-400">주요 종목</div>
-            <div class="text-xs text-slate-400 pt-1">매집·수급 단서</div>
-            <div id="modalSupply" class="text-xs font-semibold text-amber-200">수급 동향 반영</div>
-          </div>
-          <div>
-            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-              <span>일중 흐름 요약</span>
-              <span id="modalCandleTag" class="font-bold text-krUp">상승 마감</span>
-            </div>
-            <div id="modalChartSvg" class="w-full h-24 bg-[#131722] rounded-lg border border-slate-800/80 p-2 flex items-center justify-center"></div>
-          </div>
+      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-[#0d111a] border border-borderSubtle space-y-1.5">
+          <div id="modalSector" class="font-bold text-rose-400">테마 · 위치</div>
+          <div id="modalSupply" class="font-semibold text-amber-200">매집·수급 단서</div>
         </div>
-
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">🎯 트레이더 공략 기준 및 핵심 재료</h4>
-          <div id="modalCatalyst" class="p-3.5 rounded-xl bg-[#161b29] border border-borderSubtle text-xs sm:text-sm text-slate-200 leading-relaxed space-y-1.5"></div>
+          <div class="text-xs font-bold text-slate-400 mb-1.5">🎯 공략 기준 및 재료</div>
+          <div id="modalCatalyst" class="p-3.5 rounded-xl bg-[#161b29] border border-borderSubtle text-slate-200 space-y-1"></div>
         </div>
-
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">📈 차트 모습 및 수급 흐름 분석</h4>
-          <p id="modalChartFlow" class="p-3.5 rounded-xl bg-[#161b29] border border-borderSubtle text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          <div class="text-xs font-bold text-slate-400 mb-1.5">📈 차트·수급 흐름</div>
+          <p id="modalChartFlow" class="p-3.5 rounded-xl bg-[#161b29] border border-borderSubtle text-slate-300"></p>
         </div>
-
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">🔗 같은 섹터·연관 종목 (클릭 시 이동)</h4>
-          <div id="modalPeers" class="flex flex-wrap gap-2"></div>
+          <div class="text-xs font-bold text-slate-400 mb-1.5">🔗 연관 종목</div>
+          <div id="modalPeers" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs sm:text-sm font-semibold text-white shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-bold text-white shadow-xl"></div>
 
   <script>
     const INITIAL_STOCKS = [];
@@ -430,39 +246,7 @@
     let FOREIGN_TOP = [];
     let INST_TOP = [];
 
-    const WATCHLIST_DATA = [
-      {
-        rank: '1순위',
-        tag: '횡보·눌림 매집 선점',
-        name: '가격 변동 제한 속 거래대금·체결강도 유입 종목',
-        sector: '눌림·매집 선점',
-        strategy: '급등 추격보다 횡보·눌림 구간에서 거래대금과 체결강도가 살아나고 프로그램·연속 순매수가 반전되는 종목을 우선 체크합니다.'
-      },
-      {
-        rank: '2순위',
-        tag: '거래대금·상승률 주도주',
-        name: '당일 거래대금·상승률 최상위 종목',
-        sector: '주도 테마',
-        strategy: '장 초반 시초가 지지 여부와 분봉 고점 돌파 및 거래대금 유지력을 중심으로 확인합니다.'
-      },
-      {
-        rank: '3순위',
-        tag: '뉴스·수급 순환매',
-        name: '마감뉴스 언급 종목 및 동반 후발주',
-        sector: '이슈·후발주',
-        strategy: '아래 마감뉴스 칸에서 언급된 종목과 대장주 강세 시 따라붙는 후발주의 지지 구간을 확인합니다.'
-      }
-    ];
-
-    const DEFAULT_CHECKLIST = [
-      { id: 'c1', text: '횡보·눌림 구간 체크 | 주가 등락폭이 크지 않은데 거래대금과 체결강도가 살아나는지 확인' },
-      { id: 'c2', text: '프로그램·연속 순매수 반전 | 하락·횡보 흐름에서 프로그램 및 외인·기관 순매수가 돌아서는지 점검' },
-      { id: 'c3', text: '09:30~09:35 수급 잠정치 | 토스증권·HTS에서 첫 잠정치와 호가창 매수 잔량 유지력 대조' }
-    ];
-
     let customStocks = JSON.parse(localStorage.getItem('custom_stocks_v1') || '[]');
-    let checklistState = JSON.parse(localStorage.getItem('checklist_state_v1') || '{}');
-    let currentTab = 'top-stocks';
     let currentFilter = 'all';
     let searchQuery = '';
 
@@ -474,9 +258,19 @@
     }
 
     function getAllStocks() {
-      const dateVal = document.getElementById('dateSelect').value;
-      if (dateVal === 'custom') return customStocks;
       return [...customStocks, ...INITIAL_STOCKS];
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    function toggleDrawer() {
+      document.getElementById('addDrawer').classList.toggle('hidden');
     }
 
     function renderInvestorChips() {
@@ -484,16 +278,13 @@
       const iBox = document.getElementById('instTopChips');
       if (!fBox || !iBox) return;
 
-      const fList = Array.isArray(FOREIGN_TOP) && FOREIGN_TOP.length > 0 ? FOREIGN_TOP : [];
-      const iList = Array.isArray(INST_TOP) && INST_TOP.length > 0 ? INST_TOP : [];
+      fBox.innerHTML = FOREIGN_TOP.length
+        ? FOREIGN_TOP.map(nm => `<button onclick="openStockByName('${String(nm).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 font-bold text-[11px]">${nm}</button>`).join('')
+        : `<span class="text-[11px] text-slate-400">장중 HTS/앱 잠정치 참고</span>`;
 
-      fBox.innerHTML = fList.length
-        ? fList.map(nm => `<button onclick="openStockByName('${String(nm).replace(/'/g, "\\'")}')" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#181e2c] hover:bg-amber-500/20 text-amber-200 border border-amber-500/30 transition">${nm}</button>`).join('')
-        : `<span class="text-xs text-slate-400">장중 토스증권/HTS 잠정치 참고</span>`;
-
-      iBox.innerHTML = iList.length
-        ? iList.map(nm => `<button onclick="openStockByName('${String(nm).replace(/'/g, "\\'")}')" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#181e2c] hover:bg-emerald-500/20 text-emerald-200 border border-emerald-500/30 transition">${nm}</button>`).join('')
-        : `<span class="text-xs text-slate-400">장중 토스증권/HTS 잠정치 참고</span>`;
+      iBox.innerHTML = INST_TOP.length
+        ? INST_TOP.map(nm => `<button onclick="openStockByName('${String(nm).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-bold text-[11px]">${nm}</button>`).join('')
+        : `<span class="text-[11px] text-slate-400">장중 HTS/앱 잠정치 참고</span>`;
     }
 
     function renderStocks() {
@@ -528,23 +319,15 @@
           String(s.name || '').toLowerCase().includes(q) ||
           String(s.sector || '').toLowerCase().includes(q) ||
           String(s.accumulationClue || '').toLowerCase().includes(q) ||
-          String(s.priceZone || '').toLowerCase().includes(q) ||
-          (Array.isArray(s.catalyst) && s.catalyst.some(c => String(c).toLowerCase().includes(q)))
+          String(s.priceZone || '').toLowerCase().includes(q)
         );
       }
 
       const allBtn = document.getElementById('allFilterBtn');
-      if (allBtn) {
-        allBtn.textContent = `전체 종목 (${allStocks.length})`;
-      }
+      if (allBtn) allBtn.textContent = `전체 (${allStocks.length})`;
 
       if (stocks.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-2">
-            <div class="text-slate-400 text-sm font-semibold">표시할 종목 데이터가 없습니다.</div>
-            <p class="text-xs text-slate-500">다른 필터를 선택하거나 검색어를 지워 보세요.</p>
-          </div>
-        `;
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">표시할 종목이 없습니다.</div>`;
         return;
       }
 
@@ -558,60 +341,39 @@
         const isAcc = Array.isArray(stock.categories) && stock.categories.includes('accumulation');
 
         const badgeBg = isLimit
-          ? 'bg-krUp text-white shadow-sm shadow-krUp/40'
+          ? 'bg-krUp text-white'
           : isUp
             ? 'bg-krUp/15 text-krUp border border-krUp/30'
             : 'bg-krDown/15 text-krDown border border-krDown/30';
 
-        const sigLabel = stock.signalTag || (isAcc ? '눌림·매집 선점' : isLimit ? '상한가 안착' : '수급·시세 포착');
+        const sigLabel = stock.signalTag || (isAcc ? '눌림·매집 선점' : isLimit ? '상한가' : '수급·시세');
         const sigStyle = isAcc
           ? 'bg-amber-500/20 text-amber-300 border border-amber-500/35'
           : 'bg-rose-500/15 text-rose-300 border border-rose-500/30';
 
-        const zoneText = stock.priceZone || '횡보·눌림 및 수급 구간';
-        const clueText = stock.accumulationClue || (Array.isArray(stock.catalyst) && stock.catalyst[0]) || '거래대금·체결강도 확인';
-        const planText = stock.playPlan || '지지 확인 후 분할 접근';
-
         return `
           <article
             onclick="openStockModal('${stock.id}')"
-            class="glass-panel rounded-2xl p-4 hover:bg-bgHover hover:border-slate-600 transition cursor-pointer flex flex-col justify-between group"
+            class="glass-panel rounded-2xl p-4 hover:bg-bgHover hover:border-slate-600 transition cursor-pointer flex flex-col justify-between gap-2.5"
           >
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${stock.market || 'KRX'}</span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded ${sigStyle}">${sigLabel}</span>
-                    ${stock.isCustom ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">추가됨</span>' : ''}
-                  </div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-white mt-1.5 group-hover:text-rose-300 transition">
-                    ${stock.name}
-                  </h3>
-                  <div class="text-[11px] text-rose-400 font-semibold">${stock.sector || '주요 테마'} · ${zoneText}</div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${stock.market || 'KRX'}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded ${sigStyle}">${sigLabel}</span>
                 </div>
-
-                <div class="text-right shrink-0">
-                  <span class="inline-block px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold font-mono ${badgeBg}">
-                    ${isLimit ? '▲ 상한가 ' : ''}${pctLabel}
-                  </span>
-                  <div class="text-[11px] text-slate-400 mt-1">${stock.volumeText || ''}</div>
-                </div>
+                <h3 class="text-base font-extrabold text-white mt-1 truncate">${stock.name}</h3>
+                <div class="text-[11px] text-rose-400 font-semibold truncate">${stock.sector || ''} · ${stock.priceZone || ''}</div>
               </div>
-
-              <div class="mt-3 pt-3 border-t border-borderSubtle/80 space-y-1.5 text-xs">
-                <div class="text-amber-200/95 leading-relaxed">
-                  <span class="font-bold text-amber-300">단서:</span> ${clueText}
-                </div>
-                <div class="text-slate-300 leading-relaxed">
-                  <span class="font-bold text-slate-400">공략:</span> ${planText}
-                </div>
+              <div class="text-right shrink-0">
+                <span class="inline-block px-2 py-1 rounded-xl text-xs font-extrabold font-mono ${badgeBg}">${pctLabel}</span>
+                <div class="text-[10px] text-slate-400 mt-1">${stock.volumeText || ''}</div>
               </div>
             </div>
 
-            <div class="mt-3 pt-2.5 border-t border-borderSubtle/60 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400 truncate max-w-[80%]">📈 ${stock.chartFlow || '상세 흐름 보기'}</span>
-              <span class="text-rose-400 font-bold shrink-0 group-hover:translate-x-0.5 transition">상세 →</span>
+            <div class="pt-2 border-t border-borderSubtle/80 space-y-1 text-xs">
+              <div class="text-amber-200 line-clamp-1"><span class="font-bold text-amber-300">단서:</span> ${stock.accumulationClue || '-'}</div>
+              <div class="text-slate-300 line-clamp-1"><span class="font-bold text-slate-400">공략:</span> ${stock.playPlan || '-'}</div>
             </div>
           </article>
         `;
@@ -620,33 +382,22 @@
 
     function renderSectors() {
       const container = document.getElementById('sectorContainer');
-      const list = Array.isArray(SECTORS_DATA) && SECTORS_DATA.length > 0 ? SECTORS_DATA : [];
-      if (!list.length) {
-        container.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-xs text-slate-400">섹터 서열 데이터 대기 중입니다.</div>`;
+      if (!Array.isArray(SECTORS_DATA) || SECTORS_DATA.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-400">섹터 서열 데이터 대기 중</div>`;
         return;
       }
 
-      container.innerHTML = list.map(sec => `
-        <div class="glass-panel rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold text-white">${sec.title || '섹터 동향'}</h3>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">${sec.badge || '대장주 → 후발주'}</span>
+      container.innerHTML = SECTORS_DATA.slice(0, 4).map(sec => `
+        <div class="p-3 rounded-xl bg-[#0e121b] border border-borderSubtle space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-white truncate">${sec.title}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 shrink-0">${sec.badge || '서열'}</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">${sec.summary || ''}</p>
-          <div class="space-y-2.5 pt-1">
-            ${(sec.tiers || []).map((tier, idx) => `
-              <div class="p-3 rounded-xl bg-[#0e121b] border border-borderSubtle flex flex-col sm:flex-row sm:items-center gap-2">
-                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded w-fit shrink-0 ${
-                  idx === 0 ? 'bg-krUp text-white' : 'bg-slate-800 text-slate-300'
-                }">${tier.label || '서열'}</span>
-                <div class="flex flex-wrap gap-1.5">
-                  ${(tier.stocks || []).map(stName => {
-                    const pureName = String(stName).split(' ')[0];
-                    return `<button onclick="openStockByName('${pureName.replace(/'/g, "\\'")}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#171d2b] hover:bg-rose-600/20 hover:text-rose-300 text-slate-200 border border-slate-700/70 transition">${stName}</button>`;
-                  }).join('')}
-                </div>
-              </div>
-            `).join('')}
+          <div class="flex flex-wrap gap-1.5">
+            ${(sec.items || []).map(stName => {
+              const pureName = String(stName).split(' ')[0];
+              return `<button onclick="openStockByName('${pureName.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#171d2b] hover:bg-rose-600/20 hover:text-rose-300 text-slate-200 border border-slate-700/70">${stName}</button>`;
+            }).join('')}
           </div>
         </div>
       `).join('');
@@ -654,120 +405,48 @@
 
     function renderNews() {
       const container = document.getElementById('newsContainer');
-      if (!container) return;
       if (!Array.isArray(NEWS_DATA) || NEWS_DATA.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-xs text-slate-400">장 마감 뉴스 및 뉴스 언급 관련 종목 데이터가 없습니다.</div>`;
+        container.innerHTML = `<div class="text-xs text-slate-400">마감뉴스 대기 중</div>`;
         return;
       }
 
-      container.innerHTML = NEWS_DATA.map(item => {
+      container.innerHTML = NEWS_DATA.slice(0, 6).map(item => {
         const mentioned = Array.isArray(item.relatedStocks) ? item.relatedStocks.filter(Boolean) : [];
         return `
-          <div class="p-4 rounded-xl bg-[#0e121b] border border-borderSubtle flex flex-col justify-between space-y-2.5">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[11px] text-slate-400">
-                <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">${item.category || '마감뉴스'}</span>
-                <span>${item.source || ''}</span>
+          <div class="p-3 rounded-xl bg-[#0e121b] border border-borderSubtle space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">${item.category || '마감뉴스'}</span>
+              <span>${item.source || ''}</span>
+            </div>
+            <div class="text-xs font-bold text-white leading-snug">${item.title}</div>
+            ${mentioned.length ? `
+              <div class="flex flex-wrap gap-1 pt-1">
+                ${mentioned.map(st => `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300">${st}</span>`).join('')}
               </div>
-              <h3 class="text-sm font-bold text-white leading-snug">${item.title || ''}</h3>
-              ${item.summary ? `<p class="text-xs text-slate-300 leading-relaxed">${item.summary}</p>` : ''}
-            </div>
-            <div class="pt-2 border-t border-borderSubtle/70 flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] text-slate-400 font-semibold">뉴스 언급 종목:</span>
-              ${
-                mentioned.length > 0
-                  ? mentioned.map(st => `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">${st}</span>`).join('')
-                  : `<span class="text-[11px] text-slate-500">시황·정책 중심 기사</span>`
-              }
-            </div>
+            ` : ''}
           </div>
         `;
       }).join('');
-    }
-
-    function renderWatchlistAndChecklist() {
-      const wContainer = document.getElementById('watchlistContainer');
-      wContainer.innerHTML = WATCHLIST_DATA.map(item => `
-        <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-3.5 items-start">
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-krUp/20 text-krUp border border-krUp/30">${item.rank}</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">${item.tag}</span>
-          </div>
-          <div class="space-y-1 flex-1">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm sm:text-base font-extrabold text-white">${item.name}</h4>
-              <span class="text-[11px] text-rose-400 font-semibold">${item.sector}</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${item.strategy}</p>
-          </div>
-        </div>
-      `).join('');
-
-      const cContainer = document.getElementById('checklistItems');
-      cContainer.innerHTML = DEFAULT_CHECKLIST.map(chk => {
-        const checked = !!checklistState[chk.id];
-        return `
-          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#0e121b] border border-borderSubtle hover:border-slate-600 cursor-pointer transition">
-            <input
-              type="checkbox"
-              ${checked ? 'checked' : ''}
-              onchange="toggleCheck('${chk.id}')"
-              class="mt-0.5 rounded bg-slate-800 border-slate-600 text-rose-500 focus:ring-0"
-            />
-            <span class="text-xs leading-relaxed ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${chk.text}</span>
-          </label>
-        `;
-      }).join('');
-    }
-
-    function switchTab(tabId) {
-      currentTab = tabId;
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-rose-600 text-white';
-        } else {
-          btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-bgCard text-slate-400 hover:text-white hover:bg-bgHover';
-        }
-      });
     }
 
     function setStockFilter(filterKey) {
       currentFilter = filterKey;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.filter === filterKey) {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900 transition';
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900';
         } else if (btn.dataset.filter === 'accumulation') {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-amber-300 hover:bg-bgHover border border-amber-500/30 transition';
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-amber-300 hover:bg-bgHover border border-amber-500/30';
         } else {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition';
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle';
         }
       });
       renderStocks();
     }
 
-    function toggleCheck(id) {
-      checklistState[id] = !checklistState[id];
-      localStorage.setItem('checklist_state_v1', JSON.stringify(checklistState));
-      renderWatchlistAndChecklist();
-    }
-
-    function resetChecklist() {
-      checklistState = {};
-      localStorage.setItem('checklist_state_v1', JSON.stringify(checklistState));
-      renderWatchlistAndChecklist();
-      showToast('체크리스트가 초기화되었습니다.');
-    }
-
     function openStockByName(name) {
       const found = getAllStocks().find(s => s.name === name);
-      if (found) {
-        openStockModal(found.id);
-      } else {
-        showToast(`${name} 상세 카드 정보가 목록에 없습니다.`);
-      }
+      if (found) openStockModal(found.id);
+      else showToast(`${name} 상세 카드 정보가 없습니다.`);
     }
 
     function openStockModal(stockId) {
@@ -779,67 +458,29 @@
       const pctLabel = stock.pct && String(stock.pct).trim()
         ? String(stock.pct).trim()
         : `${numChange >= 0 ? '+' : ''}${numChange.toFixed(2)}%`;
-      const isLimit = Boolean(stock.isLimitUp) || numChange >= 29.5;
 
       document.getElementById('modalMarketBadge').textContent = stock.market || 'KRX';
       document.getElementById('modalTitle').textContent = stock.name;
 
       const badge = document.getElementById('modalChangeBadge');
-      badge.textContent = `${isLimit ? '▲ 상한가 ' : ''}${pctLabel}`;
-      badge.className = `px-2.5 py-0.5 rounded-lg text-sm font-extrabold font-mono ${
+      badge.textContent = pctLabel;
+      badge.className = `px-2 py-0.5 rounded-lg text-xs font-extrabold font-mono ${
         isUp ? 'bg-krUp/20 text-krUp' : 'bg-krDown/20 text-krDown'
       }`;
 
-      document.getElementById('modalSector').textContent = `${stock.sector || '주요 종목'} · ${stock.priceZone || '수급 구간'}`;
-      document.getElementById('modalSupply').textContent = stock.accumulationClue || '수급 동향 반영';
-      document.getElementById('modalCandleTag').textContent = isLimit ? '상한가 안착' : isUp ? '상승 마감' : '눌림·약보합';
-      document.getElementById('modalCandleTag').className = `font-bold ${isUp ? 'text-krUp' : 'text-krDown'}`;
+      document.getElementById('modalSector').textContent = `${stock.sector || '주요 종목'} · ${stock.priceZone || ''}`;
+      document.getElementById('modalSupply').textContent = stock.accumulationClue || '';
 
-      const pts = isUp ? [25, 42, 58, 72, 84, 90] : [72, 62, 54, 48, 44, 42];
-      const width = 220;
-      const height = 70;
-      const stepX = width / (pts.length - 1);
-      const polylinePoints = pts.map((val, i) => {
-        const x = (i * stepX).toFixed(1);
-        const y = (height - (val / 100) * (height - 10) - 5).toFixed(1);
-        return `${x},${y}`;
-      }).join(' ');
-      const strokeColor = isUp ? '#f04452' : '#3182f6';
-
-      document.getElementById('modalChartSvg').innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
-          <line x1="0" y1="${height * 0.5}" x2="${width}" y2="${height * 0.5}" stroke="#232a3b" stroke-dasharray="3 3" stroke-width="1" />
-          <polyline fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />
-        </svg>
-      `;
-
-      const catalysts = [];
-      if (stock.playPlan) catalysts.push(`공략 기준: ${stock.playPlan}`);
-      if (Array.isArray(stock.catalyst) && stock.catalyst.length > 0) {
-        stock.catalyst.forEach(c => catalysts.push(c));
-      } else if (stock.news) {
-        catalysts.push(stock.news);
-      }
-
-      document.getElementById('modalCatalyst').innerHTML = catalysts
-        .map(c => `<p>• ${c}</p>`)
-        .join('');
-
-      document.getElementById('modalChartFlow').textContent = stock.chartFlow || stock.chart || '차트 및 수급 흐름 확인 필요';
+      const lines = [];
+      if (stock.playPlan) lines.push(`공략: ${stock.playPlan}`);
+      if (Array.isArray(stock.catalyst)) stock.catalyst.forEach(c => lines.push(c));
+      document.getElementById('modalCatalyst').innerHTML = lines.map(l => `<p>• ${l}</p>`).join('');
+      document.getElementById('modalChartFlow').textContent = stock.chartFlow || stock.chart || '-';
 
       const peersBox = document.getElementById('modalPeers');
-      if (Array.isArray(stock.peers) && stock.peers.length > 0) {
-        peersBox.innerHTML = stock.peers.map(peer => `
-          <button
-            onclick="openStockByName('${String(peer).replace(/'/g, "\\'")}')"
-            class="px-3 py-1 rounded-xl text-xs font-bold bg-[#181e2c] hover:bg-rose-600/20 hover:text-rose-300 text-slate-200 border border-slate-700 transition"
-          >
-            ${peer} →
-          </button>
-        `).join('');
-      } else {
-        peersBox.innerHTML = `<span class="text-xs text-slate-500">연관 동반 종목 정보가 없습니다.</span>`;
-      }
+      peersBox.innerHTML = Array.isArray(stock.peers) && stock.peers.length
+        ? stock.peers.map(p => `<button onclick="openStockByName('${String(p).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#181e2c] hover:bg-rose-600/20 text-slate-200 border border-slate-700">${p} →</button>`).join('')
+        : `<span class="text-xs text-slate-500">연관 종목 없음</span>`;
 
       const modal = document.getElementById('stockModal');
       modal.classList.remove('hidden');
@@ -861,104 +502,74 @@
       renderStocks();
     });
 
-    document.getElementById('dateSelect').addEventListener('change', () => {
-      renderStocks();
-    });
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
-    }
-
     function handleManualAdd(e) {
       e.preventDefault();
       const name = document.getElementById('mName').value.trim();
-      const market = document.getElementById('mMarket').value;
       const change = parseFloat(document.getElementById('mChange').value);
       const sector = document.getElementById('mSector').value.trim();
-      const catalystText = document.getElementById('mCatalyst').value.trim();
-      const chartFlow = document.getElementById('mChartFlow').value.trim() || '지지 확인 후 분할 접근';
-      const isVolumeTop = document.getElementById('mIsVolumeTop').checked;
+      const clue = document.getElementById('mCatalyst').value.trim();
 
-      const newStock = {
+      customStocks.unshift({
         id: 'custom_' + Date.now(),
         name,
-        market,
+        market: 'KRX',
         change,
         isUp: change >= 0,
         isLimitUp: change >= 29.5,
-        isVolumeTop,
-        signalTag: isVolumeTop ? '눌림·매집 선점' : '관심 등록',
-        priceZone: '사용자 지정 구간',
-        accumulationClue: catalystText,
-        playPlan: chartFlow,
-        categories: isVolumeTop ? ['accumulation', 'turnover'] : ['accumulation'],
-        volumeText: isVolumeTop ? '선점·거래대금' : '사용자 등록',
+        isVolumeTop: true,
+        signalTag: '눌림·매집 선점',
+        priceZone: '관심 구간',
+        accumulationClue: clue,
+        playPlan: '지지 확인 후 분할 접근',
+        categories: ['accumulation', 'turnover'],
+        volumeText: '직접 추가',
         sector,
-        catalyst: [catalystText],
-        chartFlow,
+        catalyst: [clue],
+        chartFlow: clue,
         peers: [],
         isCustom: true
-      };
-
-      customStocks.unshift(newStock);
+      });
       localStorage.setItem('custom_stocks_v1', JSON.stringify(customStocks));
-      document.getElementById('manualStockForm').reset();
-      switchTab('top-stocks');
+      e.target.reset();
       renderStocks();
-      showToast(`'${name}' 종목 카드가 대시보드에 추가되었습니다!`);
+      showToast(`'${name}' 추가 완료`);
     }
 
     function parseMemoToStocks() {
-      const rawText = document.getElementById('rawMarketInput').value.trim();
-      const statusBox = document.getElementById('aiStatusBox');
-      statusBox.classList.remove('hidden');
-
-      if (!rawText) {
-        statusBox.innerHTML = `<span class="text-rose-400 font-bold">⚠️ 입력된 메모가 없습니다.</span>`;
-        return;
-      }
-
-      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-
-      lines.forEach((line, idx) => {
-        const pctMatch = line.match(/([+-]?\d+(?:\.\d+)?)\s*%/);
-        const change = pctMatch ? parseFloat(pctMatch[1]) : 0;
-        const firstToken = line.replace(/([+-]?\d+(?:\.\d+)?)\s*%/, '').trim().split(/\s+/)[0] || `종목${idx + 1}`;
-        parsed.push({
+      const raw = document.getElementById('rawMarketInput').value.trim();
+      if (!raw) return;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = lines.map((line, idx) => {
+        const m = line.match(/([+-]?\d+(?:\.\d+)?)\s*%/);
+        const chg = m ? parseFloat(m[1]) : 0;
+        const nm = line.replace(/([+-]?\d+(?:\.\d+)?)\s*%/, '').trim().split(/\s+/)[0] || `종목${idx + 1}`;
+        return {
           id: `memo_${Date.now()}_${idx}`,
-          name: firstToken,
+          name: nm,
           market: 'KRX',
-          change,
-          isUp: change >= 0,
-          isLimitUp: change >= 29.5,
+          change: chg,
+          isUp: chg >= 0,
+          isLimitUp: chg >= 29.5,
           isVolumeTop: false,
-          signalTag: '메모·매집 체크',
+          signalTag: '눌림·매집 선점',
           priceZone: '메모 지정 구간',
           accumulationClue: line,
-          playPlan: '거래대금·체결강도 확인 후 대응',
+          playPlan: '수급·체결강도 확인 후 접근',
           categories: ['accumulation'],
           volumeText: '메모 추가',
           sector: '관심 테마',
           catalyst: [line],
-          chartFlow: '메모 기반 등록 종목',
+          chartFlow: line,
           peers: [],
           isCustom: true
-        });
+        };
       });
-
       customStocks = [...parsed, ...customStocks];
       localStorage.setItem('custom_stocks_v1', JSON.stringify(customStocks));
       document.getElementById('rawMarketInput').value = '';
+      document.getElementById('aiStatusBox').textContent = `${parsed.length}개 추가됨`;
       renderStocks();
-      statusBox.innerHTML = `<span class="text-emerald-400 font-bold">✅ 추가 완료!</span> ${parsed.length}개 종목 카드가 반영되었습니다.`;
-      showToast(`${parsed.length}개 종목 카드가 추가되었습니다!`);
+      showToast(`${parsed.length}개 종목 추가 완료`);
     }
 
     function formatIndexChangeDisplay(changeText) {
@@ -973,141 +584,105 @@
     function applyIndexColorClass(el, changeText) {
       el.classList.remove('text-krUp', 'text-krDown', 'text-slate-300');
       const raw = String(changeText || '');
-      if (raw.includes('+') || raw.includes('▲') || raw.includes('상승')) {
-        el.classList.add('text-krUp');
-      } else if (raw.includes('-') || raw.includes('▼') || raw.includes('하락')) {
-        el.classList.add('text-krDown');
-      } else {
-        el.classList.add('text-slate-300');
-      }
+      if (raw.includes('+') || raw.includes('▲') || raw.includes('상승')) el.classList.add('text-krUp');
+      else if (raw.includes('-') || raw.includes('▼') || raw.includes('하락')) el.classList.add('text-krDown');
+      else el.classList.add('text-slate-300');
     }
 
-    async function loadExternalData() {
+    async function loadExternalData(notify = false) {
       try {
         const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
         if (!data || typeof data !== 'object') return;
 
-        if (data.dateLabel && String(data.dateLabel).trim()) {
-          const cleanDate = String(data.dateLabel).trim();
-          const opt = document.getElementById('latestDateOption');
-          if (opt) opt.textContent = cleanDate;
-          const badge = document.getElementById('headerSessionBadge');
-          if (badge) {
-            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-krUp live-dot"></span> ${cleanDate}`;
-          }
+        if (data.dateLabel) {
+          document.getElementById('headerSessionBadge').textContent = String(data.dateLabel).trim();
         }
+        if (data.kospiClose && data.kospiClose !== '-') {
+          document.getElementById('kospiCloseVal').textContent = data.kospiClose;
+        }
+        if (data.kospiChange) {
+          const el = document.getElementById('kospiChangeVal');
+          el.textContent = formatIndexChangeDisplay(data.kospiChange);
+          applyIndexColorClass(el, data.kospiChange);
+        }
+        if (data.kosdaqClose && data.kosdaqClose !== '-') {
+          document.getElementById('kosdaqCloseVal').textContent = data.kosdaqClose;
+        }
+        if (data.kosdaqChange) {
+          const el = document.getElementById('kosdaqChangeVal');
+          el.textContent = formatIndexChangeDisplay(data.kosdaqChange);
+          applyIndexColorClass(el, data.kosdaqChange);
+        }
+        if (data.topTheme) document.getElementById('topThemeVal').textContent = data.topTheme;
+        if (data.moneyFlowSummary) document.getElementById('moneyFlowVal').textContent = data.moneyFlowSummary;
+        if (data.supplyNote) document.getElementById('supplyNoteText').textContent = data.supplyNote;
 
-        const kClose = String(data.kospiClose || '').trim();
-        if (kClose && kClose !== '-' && kClose !== '0' && kClose !== '0.00') {
-          document.getElementById('kospiCloseVal').textContent = kClose;
-        }
-        if (data.kospiChange && String(data.kospiChange).trim()) {
-          const kChgEl = document.getElementById('kospiChangeVal');
-          kChgEl.textContent = formatIndexChangeDisplay(data.kospiChange);
-          applyIndexColorClass(kChgEl, data.kospiChange);
-        }
-
-        const qClose = String(data.kosdaqClose || '').trim();
-        if (qClose && qClose !== '-' && qClose !== '0' && qClose !== '0.00') {
-          document.getElementById('kosdaqCloseVal').textContent = qClose;
-        }
-        if (data.kosdaqChange && String(data.kosdaqChange).trim()) {
-          const qChgEl = document.getElementById('kosdaqChangeVal');
-          qChgEl.textContent = formatIndexChangeDisplay(data.kosdaqChange);
-          applyIndexColorClass(qChgEl, data.kosdaqChange);
-        }
-
-        if (data.topTheme && String(data.topTheme).trim()) {
-          document.getElementById('topThemeVal').textContent = String(data.topTheme).trim();
-        }
-        if (data.moneyFlowSummary && String(data.moneyFlowSummary).trim()) {
-          document.getElementById('moneyFlowVal').textContent = String(data.moneyFlowSummary).trim();
-        }
-        if (data.supplyNote && String(data.supplyNote).trim()) {
-          document.getElementById('supplyNoteText').textContent = String(data.supplyNote).trim();
-        }
-
-        if (Array.isArray(data.foreignTop)) {
-          FOREIGN_TOP = data.foreignTop.filter(Boolean);
-        }
-        if (Array.isArray(data.instTop)) {
-          INST_TOP = data.instTop.filter(Boolean);
-        }
+        FOREIGN_TOP = Array.isArray(data.foreignTop) ? data.foreignTop.filter(Boolean) : [];
+        INST_TOP = Array.isArray(data.instTop) ? data.instTop.filter(Boolean) : [];
         renderInvestorChips();
 
         if (Array.isArray(data.stocks) && data.stocks.length > 0) {
-          const mappedStocks = data.stocks
-            .filter(st => st && st.name && String(st.name).trim())
+          const mapped = data.stocks
+            .filter(st => st && st.name)
             .map((st, idx) => {
               const cats = Array.isArray(st.categories) ? st.categories : [];
               const pctStr = st.pct ? String(st.pct).trim() : '';
               const numChg = parseChangeNumber(pctStr);
               const isUp = st.isUp !== undefined ? Boolean(st.isUp) : numChg >= 0;
               const tagsArr = Array.isArray(st.tags) ? st.tags.filter(Boolean) : [];
-              const catalystList = [];
-              if (st.reason) catalystList.push(String(st.reason).trim());
-              if (st.news) catalystList.push(String(st.news).trim());
-              if (!catalystList.length && st.summary) catalystList.push(String(st.summary).trim());
+              const catList = [];
+              if (st.reason) catList.push(String(st.reason).trim());
+              if (st.news) catList.push(String(st.news).trim());
+              if (!catList.length && st.summary) catList.push(String(st.summary).trim());
 
               return {
                 id: `ext_${idx}_${String(st.name).trim()}`,
                 name: String(st.name).trim(),
-                market: st.market ? String(st.market).trim() : 'KRX',
+                market: st.market || 'KRX',
                 pct: pctStr,
                 change: numChg,
                 isUp,
                 isLimitUp: cats.includes('limit') || numChg >= 29.5,
                 isVolumeTop: cats.includes('turnover') || idx < 4,
-                signalTag: st.signalTag ? String(st.signalTag).trim() : '',
-                priceZone: st.priceZone ? String(st.priceZone).trim() : '',
-                accumulationClue: st.accumulationClue ? String(st.accumulationClue).trim() : '',
-                playPlan: st.playPlan ? String(st.playPlan).trim() : '',
+                signalTag: st.signalTag || '',
+                priceZone: st.priceZone || '',
+                accumulationClue: st.accumulationClue || '',
+                playPlan: st.playPlan || '',
                 categories: cats,
                 volumeText: tagsArr.join(' · ') || st.summary || '',
-                sector: tagsArr[0] || '거래대금·상승률 종목',
-                supply: st.chart || '수급 동향 반영',
-                catalyst: catalystList.length ? catalystList : ['최신 시세 반영'],
+                sector: tagsArr[0] || '주도 종목',
+                catalyst: catList.length ? catList : ['최신 시세 반영'],
                 chartFlow: st.chart || '',
                 peers: Array.isArray(st.peers) ? st.peers.filter(Boolean) : [],
                 isCustom: false
               };
             });
-
-          if (mappedStocks.length > 0) {
-            INITIAL_STOCKS.splice(0, INITIAL_STOCKS.length, ...mappedStocks);
+          if (mapped.length) {
+            INITIAL_STOCKS.splice(0, INITIAL_STOCKS.length, ...mapped);
             renderStocks();
           }
         }
 
         if (Array.isArray(data.sectors) && data.sectors.length > 0) {
-          const validSectors = data.sectors
-            .filter(sec => sec && sec.title && Array.isArray(sec.items) && sec.items.length > 0)
-            .map(sec => ({
-              title: String(sec.title).trim(),
-              badge: sec.badge ? String(sec.badge).trim() : '대장주 → 후발주',
-              summary: sec.summary ? String(sec.summary).trim() : '섹터별 대장주 및 후발주 수급 서열입니다.',
-              tiers: [
-                {
-                  label: '종목 서열',
-                  stocks: sec.items.map(it => String(it).trim()).filter(Boolean)
-                }
-              ]
-            }));
-          if (validSectors.length > 0) {
-            SECTORS_DATA = validSectors;
-            renderSectors();
-          }
+          SECTORS_DATA = data.sectors.filter(s => s && s.title && Array.isArray(s.items) && s.items.length);
+          renderSectors();
         }
 
         if (Array.isArray(data.news) && data.news.length > 0) {
-          NEWS_DATA = data.news.filter(n => n && n.title && String(n.title).trim());
+          NEWS_DATA = data.news.filter(n => n && n.title);
           renderNews();
         }
-      } catch (err) {
-        console.log('데이터 로드 안내:', err);
+
+        if (notify) showToast('최신 데이터 반영 완료');
+      } catch (e) {
+        console.log(e);
       }
+    }
+
+    function manualRefresh() {
+      loadExternalData(true);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1115,8 +690,7 @@
       renderStocks();
       renderSectors();
       renderNews();
-      renderWatchlistAndChecklist();
-      loadExternalData();
+      loadExternalData(false);
     });
   </script>
 </body>
