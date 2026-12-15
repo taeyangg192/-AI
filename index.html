@@ -164,6 +164,22 @@
       </div>
     </section>
 
+    <!-- 외국인·기관 수급 요약 바 (어디서 보는지 바로 확인 가능) -->
+    <section class="glass-panel rounded-2xl p-4 border border-amber-500/25 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300">🌐 외국인 주목</span>
+        <div id="foreignTopChips" class="flex flex-wrap gap-1.5">
+          <span class="text-xs text-slate-400">데이터 확인 중</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">🏦 기관 주목</span>
+        <div id="instTopChips" class="flex flex-wrap gap-1.5">
+          <span class="text-xs text-slate-400">데이터 확인 중</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 탭 메뉴 -->
     <nav class="flex overflow-x-auto gap-2 pb-1 border-b border-borderSubtle">
       <button
@@ -237,11 +253,11 @@
         <div class="space-y-4">
           <div class="glass-panel rounded-2xl p-5 border border-rose-500/30">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-base font-extrabold text-white">📱 토스증권 실전 수급 체크법</h3>
+              <h3 class="text-base font-extrabold text-white">📱 외국인·기관 수급 확인 안내</h3>
               <button onclick="resetChecklist()" class="text-[11px] text-slate-400 hover:text-white underline">초기화</button>
             </div>
             <p id="supplyNoteText" class="text-xs text-slate-400 mb-4 leading-relaxed">
-              장중 <strong class="text-rose-400">09:30~35분</strong>부터 첫 실시간 잠정치가 찍히므로 호가창과 수급 강도를 함께 확인합니다.
+              실시간 초단위 외인·기관 순매수는 증권사(토스증권/HTS) 장중 잠정치(09:35 이후 순차 집계)로 확인하세요.
             </p>
             <div id="checklistItems" class="space-y-2.5"></div>
           </div>
@@ -410,6 +426,8 @@
     const INITIAL_STOCKS = [];
     let SECTORS_DATA = [];
     let NEWS_DATA = [];
+    let FOREIGN_TOP = [];
+    let INST_TOP = [];
 
     const WATCHLIST_DATA = [
       {
@@ -460,16 +478,41 @@
       return [...customStocks, ...INITIAL_STOCKS];
     }
 
+    function renderInvestorChips() {
+      const fBox = document.getElementById('foreignTopChips');
+      const iBox = document.getElementById('instTopChips');
+      if (!fBox || !iBox) return;
+
+      const fList = Array.isArray(FOREIGN_TOP) && FOREIGN_TOP.length > 0 ? FOREIGN_TOP : [];
+      const iList = Array.isArray(INST_TOP) && INST_TOP.length > 0 ? INST_TOP : [];
+
+      fBox.innerHTML = fList.length
+        ? fList.map(nm => `<button onclick="openStockByName('${String(nm).replace(/'/g, "\\'")}')" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#181e2c] hover:bg-amber-500/20 text-amber-200 border border-amber-500/30 transition">${nm}</button>`).join('')
+        : `<span class="text-xs text-slate-400">장중 토스증권/HTS 잠정치 참고</span>`;
+
+      iBox.innerHTML = iList.length
+        ? iList.map(nm => `<button onclick="openStockByName('${String(nm).replace(/'/g, "\\'")}')" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#181e2c] hover:bg-emerald-500/20 text-emerald-200 border border-emerald-500/30 transition">${nm}</button>`).join('')
+        : `<span class="text-xs text-slate-400">장중 토스증권/HTS 잠정치 참고</span>`;
+    }
+
     function renderStocks() {
       const grid = document.getElementById('stockGrid');
-      let stocks = getAllStocks();
+      const allStocks = getAllStocks();
+      let stocks = [...allStocks];
 
       if (currentFilter === 'volume') {
-        stocks = stocks.filter(s => s.isVolumeTop || (Array.isArray(s.categories) && s.categories.includes('turnover')));
+        const filtered = stocks.filter(
+          s => s.isVolumeTop || (Array.isArray(s.categories) && s.categories.includes('turnover'))
+        );
+        stocks = filtered.length > 0 ? filtered : allStocks.slice(0, 6);
       } else if (currentFilter === 'gainer') {
-        stocks = stocks.filter(s => parseChangeNumber(s.change) >= 20 || (Array.isArray(s.categories) && s.categories.includes('gainer')));
+        stocks = stocks.filter(
+          s => parseChangeNumber(s.change) >= 10 || (Array.isArray(s.categories) && s.categories.includes('gainer'))
+        );
       } else if (currentFilter === 'limit') {
-        stocks = stocks.filter(s => s.isLimitUp || parseChangeNumber(s.change) >= 29.5 || (Array.isArray(s.categories) && s.categories.includes('limit')));
+        stocks = stocks.filter(
+          s => s.isLimitUp || parseChangeNumber(s.change) >= 29.5 || (Array.isArray(s.categories) && s.categories.includes('limit'))
+        );
       }
 
       if (searchQuery.trim() !== '') {
@@ -483,14 +526,14 @@
 
       const allBtn = document.getElementById('allFilterBtn');
       if (allBtn) {
-        allBtn.textContent = `전체 종목 (${getAllStocks().length})`;
+        allBtn.textContent = `전체 종목 (${allStocks.length})`;
       }
 
       if (stocks.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-2">
             <div class="text-slate-400 text-sm font-semibold">표시할 종목 데이터가 없습니다.</div>
-            <p class="text-xs text-slate-500">필터를 변경하거나 워크플로 실행 후 새로고침해 주세요.</p>
+            <p class="text-xs text-slate-500">다른 필터를 선택하거나 검색어를 지워 보세요.</p>
           </div>
         `;
         return;
@@ -954,6 +997,14 @@
           document.getElementById('supplyNoteText').textContent = String(data.supplyNote).trim();
         }
 
+        if (Array.isArray(data.foreignTop)) {
+          FOREIGN_TOP = data.foreignTop.filter(Boolean);
+        }
+        if (Array.isArray(data.instTop)) {
+          INST_TOP = data.instTop.filter(Boolean);
+        }
+        renderInvestorChips();
+
         if (Array.isArray(data.stocks) && data.stocks.length > 0) {
           const mappedStocks = data.stocks
             .filter(st => st && st.name && String(st.name).trim())
@@ -976,7 +1027,7 @@
                 change: numChg,
                 isUp,
                 isLimitUp: cats.includes('limit') || numChg >= 29.5,
-                isVolumeTop: cats.includes('turnover'),
+                isVolumeTop: cats.includes('turnover') || idx < 4,
                 categories: cats,
                 volumeText: tagsArr.join(' · ') || st.summary || '',
                 sector: tagsArr[0] || '거래대금·상승률 종목',
@@ -1025,6 +1076,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      renderInvestorChips();
       renderStocks();
       renderSectors();
       renderNews();
