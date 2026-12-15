@@ -263,4 +263,260 @@ def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
     seen: set[str] = set()
     cat = "주말이슈" if is_weekend else "마감뉴스"
 
-    for
+    for name, feed_url in RSS_FEEDS:
+        try:
+            resp = requests.get(feed_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+            ch = root.find("channel")
+            if ch is None:
+                continue
+            cnt = 0
+            for it in ch.findall("item"):
+                title = _clean_html(it.findtext("title") or "")
+                if not title or title in seen:
+                    continue
+                seen.add(title)
+                desc = _clean_html(it.findtext("description") or "")[:140]
+                items.append({
+                    "source": name,
+                    "category": cat,
+                    "title": title,
+                    "summary": desc,
+                })
+                cnt += 1
+                if cnt >= 6:
+                    break
+        except Exception as e:
+            print(f"[{name}] RSS 오류: {e}")
+
+    return items[:15]
+
+
+def load_prev() -> dict[str, Any]:
+    if os.path.exists("data.json"):
+        try:
+            with open("data.json", "r", encoding="utf-8") as f:
+                d = json.load(f)
+                if isinstance(d, dict):
+                    return d
+        except Exception:
+            pass
+    return {}
+
+
+def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
+    now = datetime.now(KST)
+    wk = ["월", "화", "수", "목", "금", "토", "일"][now.weekday()]
+    is_wknd = now.weekday() >= 5
+    hhmm = now.strftime("%H:%M")
+    label = (
+        f"{now.year}년 {now.month}월 {now.day}일 ({wk}) "
+        f"{'주말 이슈 브리핑' if is_wknd else f'장마감·시황 ({hhmm} 기준)'}"
+    )
+
+    prev_k_close = prev.get("kospiClose")
+    prev_q_close = prev.get("kosdaqClose")
+    fb_k = (
+        str(prev_k_close)
+        if prev_k_close and str(prev_k_close) not in ("0", "0.00", "-", "조회 대기")
+        else "-"
+    )
+    fb_q = (
+        str(prev_q_close)
+        if prev_q_close and str(prev_q_close) not in ("0", "0.00", "-", "조회 대기")
+        else "-"
+    )
+
+    k_info = fetch_index_info("KOSPI", fb_k, str(prev.get("kospiChange") or ""))
+    q_info = fetch_index_info("KOSDAQ", fb_q, str(prev.get("kosdaqChange") or ""))
+
+    top_turnover, top_gainers, investor_top = fetch_market_stocks()
+    news_list = fetch_news_items(is_wknd)
+
+    return {
+        "dateLabel": label,
+        "collectedAt": hhmm,
+        "isWeekend": is_wknd,
+        "kospiClose": k_info["close"],
+        "kospiChange": k_info["change"],
+        "kosdaqClose": q_info["close"],
+        "kosdaqChange": q_info["change"],
+        "top_turnover": top_turnover,
+        "top_gainers": top_gainers,
+        "investor_top": investor_top,
+        "news_candidates": news_list,
+    }
+
+
+def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
+    stocks: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+
+    for item in raw.get("top_turnover", [])[:6]:
+        nm = item.get("name", "")
+        if not nm or nm in seen_names:
+            continue
+        seen_names.add(nm)
+        pct_s = item.get("chg_rate", "+0.00%")
+        num_c = _parse_num(pct_s) or 0.0
+        cats = ["turnover"]
+        if num_c >= 20.0:
+            cats.append("gainer")
+        if num_c >= 29.5:
+            cats.append("limit")
+        stocks.append({
+            "name": nm,
+            "market": item.get("market", "KRX"),
+            "pct": pct_s,
+            "isUp": num_c >= 0,
+            "categories": cats,
+            "tags": ["거래대금 상위", f"거래대금 {item.get('turnover', '-')}"],
+            "summary": f"종가 {item.get('close', '-')}원 · 거래대금 {item.get('turnover', '-')}",
+            "reason": f"거래대금 상위권({item.get('turnover', '-')}) 수급 집중",
+            "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
+            "news": "당일 거래대금 상위 종목",
+            "peers": [],
+        })
+
+    for item in raw.get("top_gainers", [])[:8]:
+        nm = item.get("name", "")
+        if not nm or nm in seen_names:
+            continue
+        seen_names.add(nm)
+        pct_s = item.get("chg_rate", "+0.00%")
+        num_c = _parse_num(pct_s) or 0.0
+        cats = ["gainer"]
+        if num_c >= 29.5:
+            cats.append("limit")
+        stocks.append({
+            "name": nm,
+            "market": item.get("market", "KRX"),
+            "pct": pct_s,
+            "isUp": num_c >= 0,
+            "categories": cats,
+            "tags": ["상승률 상위", item.get("market", "KRX")],
+            "summary": f"종가 {item.get('close', '-')}원 · 거래대금 {item.get('turnover', '-')}",
+            "reason": f"당일 상승률 상위({pct_s}) 강세",
+            "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
+            "news": "당일 상승률 상위 종목",
+            "peers": [],
+        })
+
+    news_out = [
+        {
+            "title": n.get("title", ""),
+            "source": n.get("source", "뉴스"),
+            "category": n.get("category", "마감뉴스"),
+            "summary": n.get("summary", ""),
+            "relatedStocks": [],
+        }
+        for n in raw.get("news_candidates", [])[:8]
+    ]
+
+    return {
+        "dateLabel": raw["dateLabel"],
+        "kospiClose": raw["kospiClose"],
+        "kospiChange": raw["kospiChange"],
+        "kosdaqClose": raw["kosdaqClose"],
+        "kosdaqChange": raw["kosdaqChange"],
+        "topTheme": prev.get("topTheme") or "거래대금·상승률 상위 주도 수급",
+        "moneyFlowSummary": prev.get("moneyFlowSummary") or "거래대금 및 상승률 상위 종목군 중심 수급 이동",
+        "supplyNote": "장중 수급 잠정치는 집계 시간대(09:35 이후 순차 반영) 및 당일 수급 기준을 함께 참고하세요.",
+        "stocks": stocks if stocks else (prev.get("stocks") or []),
+        "sectors": prev.get("sectors") or [],
+        "news": news_out if news_out else (prev.get("news") or []),
+    }
+
+
+def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
+    client = genai.Client()
+    prompt = f"""
+한국 증시 데이터({raw['dateLabel']})를 바탕으로 대시보드용 JSON을 작성하세요.
+규칙:
+1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
+2. stocks 배열에는 반드시 top_turnover와 top_gainers 목록에 있는 실제 종목만 넣고, 각 종목의 실제 chg_rate(등락률 %)를 정확히 pct에 넣으세요.
+3. 거래대금 상위는 categories에 'turnover', 상승률 상위는 'gainer', +29.5% 이상 상한가는 'limit', investor_top의 foreign에 있으면 'foreign', institution에 있으면 'inst'를 포함하세요.
+4. 각 stock의 peers 배열에 함께 움직인 연관 종목명 2~4개를 넣으세요.
+5. 뉴스 기사에서만 언급된 종목은 stocks에 넣지 말고 news의 relatedStocks 배열에 넣으세요.
+6. sectors에는 주요 테마·섹터별 대장주 -> 후발주 서열을 items에 정리하세요.
+7. supplyNote에는 수급 잠정치 확인 시 유의사항을 짧고 명확히 작성하세요.
+
+원본 데이터:
+{json.dumps(raw, ensure_ascii=False, indent=2)}
+"""
+
+    parsed: dict[str, Any] | None = None
+
+    for model in MODEL_CANDIDATES:
+        for attempt in range(1, 3):
+            try:
+                res = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                    config={
+                        "response_mime_type": "application/json",
+                        "response_schema": MarketReport,
+                    },
+                )
+                parsed = json.loads(res.text)
+                break
+            except Exception as e:
+                print(f"[{model}] 시도 {attempt}/2 실패: {e}")
+                time.sleep(2 * attempt)
+        if parsed is not None:
+            break
+
+    fb = _fallback_report(raw, prev)
+    if parsed is None:
+        print("Gemini 호출 실패로 시세·뉴스 기반 데이터로 저장합니다.")
+        return fb
+
+    if raw["kospiClose"] and raw["kospiClose"] != "-":
+        parsed["kospiClose"] = raw["kospiClose"]
+        parsed["kospiChange"] = raw["kospiChange"]
+    elif prev.get("kospiClose") and prev.get("kospiClose") not in ("-", "조회 대기"):
+        parsed["kospiClose"] = prev["kospiClose"]
+        parsed["kospiChange"] = prev.get("kospiChange") or ""
+
+    if raw["kosdaqClose"] and raw["kosdaqClose"] != "-":
+        parsed["kosdaqClose"] = raw["kosdaqClose"]
+        parsed["kosdaqChange"] = raw["kosdaqChange"]
+    elif prev.get("kosdaqClose") and prev.get("kosdaqClose") not in ("-", "조회 대기"):
+        parsed["kosdaqClose"] = prev["kosdaqClose"]
+        parsed["kosdaqChange"] = prev.get("kosdaqChange") or ""
+
+    parsed["dateLabel"] = raw["dateLabel"]
+
+    valid_ai_stocks = [
+        s for s in parsed.get("stocks", [])
+        if s.get("name") and s.get("pct") not in ("0.00%", "+0.00%", "-0.00%", "")
+    ]
+    if len(valid_ai_stocks) < 4 and fb.get("stocks"):
+        parsed["stocks"] = fb["stocks"]
+
+    if not parsed.get("news") and fb.get("news"):
+        parsed["news"] = fb["news"]
+
+    if not parsed.get("sectors") and prev.get("sectors"):
+        parsed["sectors"] = prev["sectors"]
+
+    return parsed
+
+
+def main() -> None:
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise RuntimeError("GEMINI_API_KEY 환경변수가 없습니다.")
+
+    prev = load_prev()
+    raw = build_raw_bundle(prev)
+    report = summarize(raw, prev)
+
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+
+    print("data.json 저장 완료:", report.get("dateLabel"))
+
+
+if __name__ == "__main__":
+    main()
