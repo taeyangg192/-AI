@@ -80,7 +80,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-krUp live-dot"></span> 장마감 리포트
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">거래대금 · 상승률 · 주도 테마 · 섹터 서열 & 마감뉴스 관련 종목</p>
+          <p class="text-xs text-slate-400 mt-0.5">거래대금 · 상승률 · 눌림·매집 선점 · 섹터 서열 & 마감뉴스 관련 종목</p>
         </div>
       </div>
 
@@ -89,7 +89,7 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="종목명·테마·재료 검색..."
+            placeholder="종목명·테마·매집단서 검색..."
             class="w-full sm:w-56 pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500 transition"
           />
           <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,13 +158,13 @@
         </div>
         <div id="themeTagsContainer" class="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
           <span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30">#거래대금 상위</span>
-          <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">#상승률 상위</span>
+          <span class="px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">#눌림·매집 선점</span>
           <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">#대장주·후발주 서열</span>
         </div>
       </div>
     </section>
 
-    <!-- 외국인·기관 수급 요약 바 (어디서 보는지 바로 확인 가능) -->
+    <!-- 외국인·기관 수급 요약 바 -->
     <section class="glass-panel rounded-2xl p-4 border border-amber-500/25 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300">🌐 외국인 주목</span>
@@ -212,16 +212,17 @@
       </button>
     </nav>
 
-    <!-- 위쪽 섹션 1: 거래대금 & 상승률 상위종목 -->
+    <!-- 위쪽 섹션 1: 거래대금 & 상승률 상위종목 + 눌림·매집 선점 -->
     <section id="tab-top-stocks" class="tab-content space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="setStockFilter('all')" data-filter="all" id="allFilterBtn" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900 transition">전체 종목</button>
+          <button onclick="setStockFilter('accumulation')" data-filter="accumulation" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-amber-300 hover:bg-bgHover border border-amber-500/30 transition">🎯 눌림·매집 선점</button>
           <button onclick="setStockFilter('volume')" data-filter="volume" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">💰 거래대금 상위</button>
           <button onclick="setStockFilter('gainer')" data-filter="gainer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🚀 상승률 상위 (+20%↑)</button>
           <button onclick="setStockFilter('limit')" data-filter="limit" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🔺 상한가 달성</button>
         </div>
-        <span class="text-xs text-slate-400">💡 카드를 클릭하면 <strong class="text-slate-200">수급·재료·연관 종목</strong> 상세창이 열립니다.</span>
+        <span class="text-xs text-slate-400">💡 <strong class="text-amber-300">눌림·매집 선점</strong>은 과열 전 구간에서 거래대금·수급 단서가 붙은 후보입니다.</span>
       </div>
 
       <div id="stockGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -245,7 +246,7 @@
         <div class="lg:col-span-2 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-base sm:text-lg font-extrabold text-white">🎯 장 초반 공략 핵심 후보군</h2>
-            <span class="text-xs text-slate-400">시초가 갭 및 눌림목 시나리오</span>
+            <span class="text-xs text-slate-400">눌림목 선점 및 돌파 시나리오</span>
           </div>
           <div id="watchlistContainer" class="space-y-3"></div>
         </div>
@@ -253,11 +254,11 @@
         <div class="space-y-4">
           <div class="glass-panel rounded-2xl p-5 border border-rose-500/30">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-base font-extrabold text-white">📱 외국인·기관 수급 확인 안내</h3>
+              <h3 class="text-base font-extrabold text-white">📱 기관 매집·수급 체크 루틴</h3>
               <button onclick="resetChecklist()" class="text-[11px] text-slate-400 hover:text-white underline">초기화</button>
             </div>
             <p id="supplyNoteText" class="text-xs text-slate-400 mb-4 leading-relaxed">
-              실시간 초단위 외인·기관 순매수는 증권사(토스증권/HTS) 장중 잠정치(09:35 이후 순차 집계)로 확인하세요.
+              가격 횡보·눌림 중 거래대금·체결강도 증가, 프로그램 순매수 유입, 연속 순매수 반전 여부를 실전 호가·수급 잠정치로 함께 확인하세요.
             </p>
             <div id="checklistItems" class="space-y-2.5"></div>
           </div>
@@ -322,7 +323,7 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-400 mb-1">등락률 (%) *</label>
-                <input required id="mChange" type="number" step="0.01" placeholder="예: 29.95" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
+                <input required id="mChange" type="number" step="0.01" placeholder="예: 2.45" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-400 mb-1">테마 / 섹터 *</label>
@@ -331,19 +332,19 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1">핵심 상승 재료 및 뉴스 *</label>
-              <input required id="mCatalyst" type="text" placeholder="예: 거래대금·수급 유입" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
+              <label class="block text-xs font-semibold text-slate-400 mb-1">매집·수급 단서 및 재료 *</label>
+              <input required id="mCatalyst" type="text" placeholder="예: 눌림 구간 거래대금·체결강도 증가, 프로그램 순매수 유입" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-400 mb-1">차트 및 수급 흐름 요약</label>
-              <input id="mChartFlow" type="text" placeholder="예: 거래량 동반 장대양봉 마감" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
+              <label class="block text-xs font-semibold text-slate-400 mb-1">가격 위치 및 공략 기준</label>
+              <input id="mChartFlow" type="text" placeholder="예: 박스 지지 확인 후 분할 접근" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
             </div>
 
             <div class="flex items-center justify-between pt-1">
               <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
                 <input id="mIsVolumeTop" type="checkbox" class="rounded bg-slate-800 border-slate-600 text-rose-500 focus:ring-0" />
-                <span>거래대금 상위 종목으로 표시</span>
+                <span>거래대금 상위 / 눌림 선점 표시</span>
               </label>
 
               <button type="submit" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-white text-slate-900 text-xs font-extrabold transition">
@@ -388,10 +389,10 @@
       <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-[#0d111a] p-4 rounded-xl border border-borderSubtle">
           <div class="space-y-2">
-            <div class="text-xs text-slate-400">소속 섹터 · 태그</div>
+            <div class="text-xs text-slate-400">소속 섹터 · 가격 위치</div>
             <div id="modalSector" class="text-sm font-bold text-rose-400">주요 종목</div>
-            <div class="text-xs text-slate-400 pt-1">수급 주체 및 특징</div>
-            <div id="modalSupply" class="text-xs font-semibold text-slate-200">수급 동향 반영</div>
+            <div class="text-xs text-slate-400 pt-1">매집·수급 단서</div>
+            <div id="modalSupply" class="text-xs font-semibold text-amber-200">수급 동향 반영</div>
           </div>
           <div>
             <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
@@ -403,7 +404,7 @@
         </div>
 
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">📰 핵심 재료 및 요약</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">🎯 트레이더 공략 기준 및 핵심 재료</h4>
           <div id="modalCatalyst" class="p-3.5 rounded-xl bg-[#161b29] border border-borderSubtle text-xs sm:text-sm text-slate-200 leading-relaxed space-y-1.5"></div>
         </div>
 
@@ -432,31 +433,31 @@
     const WATCHLIST_DATA = [
       {
         rank: '1순위',
+        tag: '횡보·눌림 매집 선점',
+        name: '가격 변동 제한 속 거래대금·체결강도 유입 종목',
+        sector: '눌림·매집 선점',
+        strategy: '급등 추격보다 횡보·눌림 구간에서 거래대금과 체결강도가 살아나고 프로그램·연속 순매수가 반전되는 종목을 우선 체크합니다.'
+      },
+      {
+        rank: '2순위',
         tag: '거래대금·상승률 주도주',
         name: '당일 거래대금·상승률 최상위 종목',
         sector: '주도 테마',
         strategy: '장 초반 시초가 지지 여부와 분봉 고점 돌파 및 거래대금 유지력을 중심으로 확인합니다.'
       },
       {
-        rank: '2순위',
-        tag: '동반 급등 후발주',
-        name: '섹터 내 20%대 급등·상한가 동반 종목',
-        sector: '동반 강세 섹터',
-        strategy: '대장주 수급이 흔들릴 때 가장 먼저 따라붙거나 버티는 후발주를 체크합니다.'
-      },
-      {
         rank: '3순위',
         tag: '뉴스·수급 순환매',
-        name: '마감뉴스 언급 종목 및 순환매 후보',
-        sector: '이슈·수급 업종',
-        strategy: '아래 마감뉴스 칸에서 언급된 종목과 당일 수급 유입 업종의 지지 구간을 확인합니다.'
+        name: '마감뉴스 언급 종목 및 동반 후발주',
+        sector: '이슈·후발주',
+        strategy: '아래 마감뉴스 칸에서 언급된 종목과 대장주 강세 시 따라붙는 후발주의 지지 구간을 확인합니다.'
       }
     ];
 
     const DEFAULT_CHECKLIST = [
-      { id: 'c1', text: '09:00~09:20 | 당일 거래대금·상승률 상위 종목 중 최고 갭·거래대금 종목 선별' },
-      { id: 'c2', text: '09:30~09:35 | 토스증권 [투자자] → [오늘] 탭 첫 잠정치에서 외국인·기관 순매수 확인' },
-      { id: 'c3', text: '10:30 업데이트 | 장중 수급 강도가 유지되는지, 개인 수급만 쏠리는지 점검' }
+      { id: 'c1', text: '횡보·눌림 구간 체크 | 주가 등락폭이 크지 않은데 거래대금과 체결강도가 살아나는지 확인' },
+      { id: 'c2', text: '프로그램·연속 순매수 반전 | 하락·횡보 흐름에서 프로그램 및 외인·기관 순매수가 돌아서는지 점검' },
+      { id: 'c3', text: '09:30~09:35 수급 잠정치 | 토스증권·HTS에서 첫 잠정치와 호가창 매수 잔량 유지력 대조' }
     ];
 
     let customStocks = JSON.parse(localStorage.getItem('custom_stocks_v1') || '[]');
@@ -500,14 +501,20 @@
       const allStocks = getAllStocks();
       let stocks = [...allStocks];
 
-      if (currentFilter === 'volume') {
+      if (currentFilter === 'accumulation') {
+        const filtered = stocks.filter(
+          s => (Array.isArray(s.categories) && s.categories.includes('accumulation')) ||
+               (Math.abs(parseChangeNumber(s.change)) <= 12 && (s.isVolumeTop || (Array.isArray(s.categories) && s.categories.includes('turnover'))))
+        );
+        stocks = filtered.length > 0 ? filtered : allStocks.filter(s => Math.abs(parseChangeNumber(s.change)) <= 15);
+      } else if (currentFilter === 'volume') {
         const filtered = stocks.filter(
           s => s.isVolumeTop || (Array.isArray(s.categories) && s.categories.includes('turnover'))
         );
         stocks = filtered.length > 0 ? filtered : allStocks.slice(0, 6);
       } else if (currentFilter === 'gainer') {
         stocks = stocks.filter(
-          s => parseChangeNumber(s.change) >= 10 || (Array.isArray(s.categories) && s.categories.includes('gainer'))
+          s => parseChangeNumber(s.change) >= 15 || (Array.isArray(s.categories) && s.categories.includes('gainer'))
         );
       } else if (currentFilter === 'limit') {
         stocks = stocks.filter(
@@ -520,6 +527,8 @@
         stocks = stocks.filter(s =>
           String(s.name || '').toLowerCase().includes(q) ||
           String(s.sector || '').toLowerCase().includes(q) ||
+          String(s.accumulationClue || '').toLowerCase().includes(q) ||
+          String(s.priceZone || '').toLowerCase().includes(q) ||
           (Array.isArray(s.catalyst) && s.catalyst.some(c => String(c).toLowerCase().includes(q)))
         );
       }
@@ -546,15 +555,22 @@
           ? String(stock.pct).trim()
           : `${numChange >= 0 ? '+' : ''}${numChange.toFixed(2)}%`;
         const isLimit = Boolean(stock.isLimitUp) || numChange >= 29.5;
+        const isAcc = Array.isArray(stock.categories) && stock.categories.includes('accumulation');
+
         const badgeBg = isLimit
           ? 'bg-krUp text-white shadow-sm shadow-krUp/40'
           : isUp
             ? 'bg-krUp/15 text-krUp border border-krUp/30'
             : 'bg-krDown/15 text-krDown border border-krDown/30';
 
-        const catalysts = Array.isArray(stock.catalyst) && stock.catalyst.length > 0
-          ? stock.catalyst
-          : ['시세 및 수급 데이터 반영'];
+        const sigLabel = stock.signalTag || (isAcc ? '눌림·매집 선점' : isLimit ? '상한가 안착' : '수급·시세 포착');
+        const sigStyle = isAcc
+          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/35'
+          : 'bg-rose-500/15 text-rose-300 border border-rose-500/30';
+
+        const zoneText = stock.priceZone || '횡보·눌림 및 수급 구간';
+        const clueText = stock.accumulationClue || (Array.isArray(stock.catalyst) && stock.catalyst[0]) || '거래대금·체결강도 확인';
+        const planText = stock.playPlan || '지지 확인 후 분할 접근';
 
         return `
           <article
@@ -564,28 +580,32 @@
             <div>
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
                     <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${stock.market || 'KRX'}</span>
-                    <span class="text-[11px] font-semibold text-rose-400">${stock.sector || '주요 종목'}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded ${sigStyle}">${sigLabel}</span>
+                    ${stock.isCustom ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">추가됨</span>' : ''}
                   </div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-white mt-1 group-hover:text-rose-300 transition flex items-center gap-1.5">
+                  <h3 class="text-base sm:text-lg font-extrabold text-white mt-1.5 group-hover:text-rose-300 transition">
                     ${stock.name}
-                    ${stock.isCustom ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">추가됨</span>' : ''}
                   </h3>
+                  <div class="text-[11px] text-rose-400 font-semibold">${stock.sector || '주요 테마'} · ${zoneText}</div>
                 </div>
+
                 <div class="text-right shrink-0">
                   <span class="inline-block px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold font-mono ${badgeBg}">
                     ${isLimit ? '▲ 상한가 ' : ''}${pctLabel}
                   </span>
-                  <div class="text-[11px] text-slate-400 mt-1">${stock.volumeText || stock.role || ''}</div>
+                  <div class="text-[11px] text-slate-400 mt-1">${stock.volumeText || ''}</div>
                 </div>
               </div>
 
-              <div class="mt-3 pt-3 border-t border-borderSubtle/80 space-y-1.5">
-                <div class="text-[11px] font-bold text-slate-400">핵심 요약 · 재료</div>
-                <p class="text-xs text-slate-200 line-clamp-2 leading-relaxed">
-                  • ${catalysts[0]}
-                </p>
+              <div class="mt-3 pt-3 border-t border-borderSubtle/80 space-y-1.5 text-xs">
+                <div class="text-amber-200/95 leading-relaxed">
+                  <span class="font-bold text-amber-300">단서:</span> ${clueText}
+                </div>
+                <div class="text-slate-300 leading-relaxed">
+                  <span class="font-bold text-slate-400">공략:</span> ${planText}
+                </div>
               </div>
             </div>
 
@@ -719,6 +739,8 @@
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.filter === filterKey) {
           btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-900 transition';
+        } else if (btn.dataset.filter === 'accumulation') {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-amber-300 hover:bg-bgHover border border-amber-500/30 transition';
         } else {
           btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition';
         }
@@ -768,9 +790,9 @@
         isUp ? 'bg-krUp/20 text-krUp' : 'bg-krDown/20 text-krDown'
       }`;
 
-      document.getElementById('modalSector').textContent = `${stock.sector || '주요 종목'} ${stock.role ? `(${stock.role})` : ''}`;
-      document.getElementById('modalSupply').textContent = stock.supply || '수급 동향 반영';
-      document.getElementById('modalCandleTag').textContent = isLimit ? '상한가 안착' : isUp ? '상승 마감' : '하락/약보합';
+      document.getElementById('modalSector').textContent = `${stock.sector || '주요 종목'} · ${stock.priceZone || '수급 구간'}`;
+      document.getElementById('modalSupply').textContent = stock.accumulationClue || '수급 동향 반영';
+      document.getElementById('modalCandleTag').textContent = isLimit ? '상한가 안착' : isUp ? '상승 마감' : '눌림·약보합';
       document.getElementById('modalCandleTag').className = `font-bold ${isUp ? 'text-krUp' : 'text-krDown'}`;
 
       const pts = isUp ? [25, 42, 58, 72, 84, 90] : [72, 62, 54, 48, 44, 42];
@@ -791,9 +813,13 @@
         </svg>
       `;
 
-      const catalysts = Array.isArray(stock.catalyst) && stock.catalyst.length > 0
-        ? stock.catalyst
-        : [stock.news || '관련 재료 확인 중'];
+      const catalysts = [];
+      if (stock.playPlan) catalysts.push(`공략 기준: ${stock.playPlan}`);
+      if (Array.isArray(stock.catalyst) && stock.catalyst.length > 0) {
+        stock.catalyst.forEach(c => catalysts.push(c));
+      } else if (stock.news) {
+        catalysts.push(stock.news);
+      }
 
       document.getElementById('modalCatalyst').innerHTML = catalysts
         .map(c => `<p>• ${c}</p>`)
@@ -856,7 +882,7 @@
       const change = parseFloat(document.getElementById('mChange').value);
       const sector = document.getElementById('mSector').value.trim();
       const catalystText = document.getElementById('mCatalyst').value.trim();
-      const chartFlow = document.getElementById('mChartFlow').value.trim() || '거래량 동반 상승 흐름 기록';
+      const chartFlow = document.getElementById('mChartFlow').value.trim() || '지지 확인 후 분할 접근';
       const isVolumeTop = document.getElementById('mIsVolumeTop').checked;
 
       const newStock = {
@@ -867,10 +893,13 @@
         isUp: change >= 0,
         isLimitUp: change >= 29.5,
         isVolumeTop,
-        volumeText: isVolumeTop ? '거래대금 상위 등록' : '사용자 등록 종목',
+        signalTag: isVolumeTop ? '눌림·매집 선점' : '관심 등록',
+        priceZone: '사용자 지정 구간',
+        accumulationClue: catalystText,
+        playPlan: chartFlow,
+        categories: isVolumeTop ? ['accumulation', 'turnover'] : ['accumulation'],
+        volumeText: isVolumeTop ? '선점·거래대금' : '사용자 등록',
         sector,
-        role: change >= 29.5 ? '상한가 주도주' : '주요 급등주',
-        supply: '사용자 추가 시황 데이터',
         catalyst: [catalystText],
         chartFlow,
         peers: [],
@@ -910,10 +939,13 @@
           isUp: change >= 0,
           isLimitUp: change >= 29.5,
           isVolumeTop: false,
-          volumeText: '메모 추가 종목',
+          signalTag: '메모·매집 체크',
+          priceZone: '메모 지정 구간',
+          accumulationClue: line,
+          playPlan: '거래대금·체결강도 확인 후 대응',
+          categories: ['accumulation'],
+          volumeText: '메모 추가',
           sector: '관심 테마',
-          role: '메모 등록',
-          supply: '사용자 메모 반영',
           catalyst: [line],
           chartFlow: '메모 기반 등록 종목',
           peers: [],
@@ -1028,10 +1060,13 @@
                 isUp,
                 isLimitUp: cats.includes('limit') || numChg >= 29.5,
                 isVolumeTop: cats.includes('turnover') || idx < 4,
+                signalTag: st.signalTag ? String(st.signalTag).trim() : '',
+                priceZone: st.priceZone ? String(st.priceZone).trim() : '',
+                accumulationClue: st.accumulationClue ? String(st.accumulationClue).trim() : '',
+                playPlan: st.playPlan ? String(st.playPlan).trim() : '',
                 categories: cats,
                 volumeText: tagsArr.join(' · ') || st.summary || '',
                 sector: tagsArr[0] || '거래대금·상승률 종목',
-                role: tagsArr.slice(1).join(', ') || '',
                 supply: st.chart || '수급 동향 반영',
                 catalyst: catalystList.length ? catalystList : ['최신 시세 반영'],
                 chartFlow: st.chart || '',
