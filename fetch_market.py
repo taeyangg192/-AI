@@ -140,7 +140,7 @@ def fetch_index_info(
     return {"close": fallback_close, "change": fallback_change}
 
 
-def _fetch_naver_mobile_rank(rank_type: str, market: str, page_size: int = 20) -> list[dict[str, Any]]:
+def _fetch_naver_mobile_rank(rank_type: str, market: str, page_size: int = 30) -> list[dict[str, Any]]:
     url = f"https://m.stock.naver.com/api/stocks/{rank_type}/{market}?page=1&pageSize={page_size}"
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -199,8 +199,8 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
     gainer_pool: list[dict[str, Any]] = []
 
     for mkt in ("KOSPI", "KOSDAQ"):
-        turnover_pool.extend(_fetch_naver_mobile_rank("quant", mkt, 20))
-        gainer_pool.extend(_fetch_naver_mobile_rank("up", mkt, 20))
+        turnover_pool.extend(_fetch_naver_mobile_rank("quant", mkt, 30))
+        gainer_pool.extend(_fetch_naver_mobile_rank("up", mkt, 30))
 
     combined_for_turn = turnover_pool if turnover_pool else gainer_pool
     turnover_dedup: dict[tuple[str, str], dict[str, Any]] = {}
@@ -220,8 +220,13 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
     all_pool = list({(r["name"], r["market"]): r for r in (turnover_pool + gainer_pool)}.values())
     acc_candidates = [
         r for r in all_pool
-        if -3.5 <= float(r["chg_rate"]) <= 4.5 and float(r["turnover"]) > 0
+        if -3.5 <= float(r["chg_rate"]) <= 4.5
     ]
+    if len(acc_candidates) < 3:
+        acc_candidates = [
+            r for r in all_pool
+            if -5.0 <= float(r["chg_rate"]) <= 6.0
+        ]
     acc_sorted = sorted(acc_candidates, key=lambda x: x["turnover"], reverse=True)[:6]
 
     foreign_names: list[str] = []
@@ -267,6 +272,9 @@ def _extract_kst_date(raw_pub: str) -> str:
         dt = parsedate_to_datetime(s).astimezone(KST)
         return dt.strftime("%m/%d")
     except Exception:
+        m = re.search(r"(\d{1,2})/(\d{1,2})", s)
+        if m:
+            return f"{int(m.group(1)):02d}/{int(m.group(2)):02d}"
         return ""
 
 
@@ -373,7 +381,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
     stocks: list[dict[str, Any]] = []
     seen_names: set[str] = set()
 
-    for item in raw.get("accumulation_candidates", [])[:5]:
+    for item in raw.get("accumulation_candidates", [])[:6]:
         nm = item.get("name", "")
         if not nm or nm in seen_names:
             continue
@@ -392,13 +400,13 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "categories": ["accumulation", "turnover"],
             "tags": ["선점 1차 후보", item.get("turnover", "거래대금")],
             "summary": f"종가 {item.get('close', '-')}원 · {item.get('turnover', '')}",
-            "reason": f"등락률 {pct_s} 내 거래대금 상위권 포착",
+            "reason": f"등락률 {pct_s} 내 거래대금 포착",
             "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
             "news": "1차 후보군",
             "peers": [],
         })
 
-    for item in raw.get("top_turnover", [])[:5]:
+    for item in raw.get("top_turnover", [])[:6]:
         nm = item.get("name", "")
         if not nm or nm in seen_names:
             continue
@@ -406,7 +414,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         pct_s = item.get("chg_rate", "+0.00%")
         num_c = _parse_num(pct_s) or 0.0
         cats = ["turnover"]
-        if -3.5 <= num_c <= 4.5:
+        if -5.0 <= num_c <= 6.0:
             cats.append("accumulation")
         if num_c >= 20.0:
             cats.append("gainer")
@@ -498,8 +506,8 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 한국 증시 데이터({raw['dateLabel']})를 바탕으로 1차 후보 선별용 대시보드 JSON을 작성하세요.
 규칙:
 1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
-2. stocks 배열에는 accumulation_candidates, top_turnover, top_gainers의 실제 종목을 포함하고, 실제 chg_rate를 pct에 넣으세요.
-3. 'accumulation' 카테고리는 반드시 등락률이 -3.5% ~ +4.5% 범위인 종목에만 넣으세요. +8% 이상 종목에는 절대 'accumulation'을 넣지 말고 priceZone을 '단기 급등 구간'으로 적으세요.
+2. stocks 배열에는 accumulation_candidates, top_turnover, top_gainers의 실제 종목을 모두 포함하고, 실제 chg_rate를 pct에 넣으세요.
+3. accumulation_candidates에 있는 종목들은 반드시 'accumulation' 카테고리를 포함하세요. 단, 등락률이 +8% 이상인 종목에는 'accumulation'을 넣지 말고 priceZone을 '단기 급등 구간'으로 적으세요.
 4. 거래대금 상위는 'turnover', 상승률 상위는 'gainer', +29.5% 이상은 'limit'를 넣으세요.
 5. "기관 매집 확정"이나 "수급 반전 확정"처럼 확인되지 않은 단정 표현은 피하세요. 대신 실제 등락률·거래대금·랭킹 팩트와 "차트·체결강도·수급 확인 필요"처럼 담백하게 작성하세요.
 6. 뉴스 기사에서만 나온 종목은 stocks가 아니라 news의 relatedStocks에 넣으세요.
@@ -572,7 +580,7 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
                 st["priceZone"] = "단기 급등 구간"
             if "선점" in str(st.get("signalTag") or ""):
                 st["signalTag"] = "상한가" if num_pct >= 29.5 else "상승률 상위"
-        elif nm in acc_names and -3.5 <= num_pct <= 4.5 and "accumulation" not in cats:
+        elif nm in acc_names and "accumulation" not in cats:
             cats.append("accumulation")
 
         st["categories"] = cats
@@ -585,12 +593,31 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
         if not st.get("playPlan"):
             st["playPlan"] = "지지선·체결강도·수급 확인 후 접근 여부 판단"
 
-    if not any("turnover" in (s.get("categories") or []) for s in stocks_list) and fb.get("stocks"):
-        existing_names = {s.get("name") for s in stocks_list}
-        for fb_st in fb["stocks"]:
-            if fb_st.get("name") not in existing_names:
-                stocks_list.insert(0, fb_st)
-                existing_names.add(fb_st.get("name"))
+    # accumulation_candidates가 AI 응답에서 누락되었을 때 보충
+    existing_names = {s.get("name") for s in stocks_list}
+    for item in raw.get("accumulation_candidates", []):
+        nm = item.get("name", "")
+        if nm and nm not in existing_names:
+            pct_s = item.get("chg_rate", "+0.00%")
+            num_c = _parse_num(pct_s) or 0.0
+            stocks_list.insert(0, {
+                "name": nm,
+                "market": item.get("market", "KRX"),
+                "pct": pct_s,
+                "isUp": num_c >= 0,
+                "signalTag": "선점 1차 후보",
+                "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+                "accumulationClue": f"등락 {pct_s} · 거래대금 {item.get('turnover', '-')} 관측",
+                "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
+                "categories": ["accumulation", "turnover"],
+                "tags": ["선점 1차 후보", item.get("turnover", "거래대금")],
+                "summary": f"종가 {item.get('close', '-')}원 · {item.get('turnover', '')}",
+                "reason": f"등락률 {pct_s} 내 거래대금 포착",
+                "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
+                "news": "1차 후보군",
+                "peers": [],
+            })
+            existing_names.add(nm)
 
     parsed["stocks"] = stocks_list if stocks_list else fb.get("stocks", [])
 
