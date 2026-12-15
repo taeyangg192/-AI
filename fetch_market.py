@@ -131,7 +131,6 @@ def fetch_index_info(
             else:
                 change_str = pct_str
 
-            print(f"[{code}] 지수 조회 성공: {close_val} / {change_str}")
             return {"close": close_val, "change": change_str}
     except Exception as e:
         print(f"[{code}] 지수 조회 오류: {e}")
@@ -216,7 +215,6 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
         gainer_dedup[(r["name"], r["market"])] = r
     gain_sorted = sorted(gainer_dedup.values(), key=lambda x: x["chg_rate"], reverse=True)[:10]
 
-    # 가격 변동이 과열되지 않은(-3% ~ +12% 구간) 거래대금/관심 종목을 눌림·매집 선점 후보로 우선 분류
     all_pool = list({(r["name"], r["market"]): r for r in (turnover_pool + gainer_pool)}.values())
     acc_candidates = [
         r for r in all_pool
@@ -313,7 +311,7 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
     hhmm = now.strftime("%H:%M")
     label = (
         f"{now.year}년 {now.month}월 {now.day}일 ({wk}) "
-        f"{'주말 이슈 브리핑' if is_wknd else f'장마감·시황 ({hhmm} 기준)'}"
+        f"{'주말 이슈 브리핑' if is_wknd else f'시황 업데이트 ({hhmm} KST)'}"
     )
 
     prev_k_close = prev.get("kospiClose")
@@ -356,7 +354,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
     stocks: list[dict[str, Any]] = []
     seen_names: set[str] = set()
 
-    for item in raw.get("accumulation_candidates", [])[:4]:
+    for item in raw.get("accumulation_candidates", [])[:5]:
         nm = item.get("name", "")
         if not nm or nm in seen_names:
             continue
@@ -458,7 +456,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         "kosdaqChange": raw["kosdaqChange"],
         "topTheme": prev.get("topTheme") or "거래대금·눌림 매집 및 주도 테마",
         "moneyFlowSummary": prev.get("moneyFlowSummary") or "횡보·눌림 수급 선점 및 상위 종목 순환매",
-        "supplyNote": "가격 횡보·눌림 중 거래대금·체결강도 증가, 프로그램 순매수 유입, 연속 순매수 반전 여부를 실전 호가·수급 잠정치로 함께 확인하세요.",
+        "supplyNote": "무료 자동 수집은 약 15분 주기이며 초단위 수급·체결강도는 증권사 앱·HTS와 함께 보세요.",
         "foreignTop": raw.get("foreign_top") or prev.get("foreignTop") or [],
         "instTop": raw.get("inst_top") or prev.get("instTop") or [],
         "stocks": stocks if stocks else (prev.get("stocks") or []),
@@ -473,9 +471,9 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 한국 증시 데이터({raw['dateLabel']})를 바탕으로 단기 트레이더용 대시보드 JSON을 작성하세요.
 규칙:
 1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
-2. stocks 배열에는 accumulation_candidates(눌림·매집 선점 후보), top_turnover(거래대금 상위), top_gainers(상승률 상위)의 실제 종목을 포함하고, 각 종목의 실제 chg_rate를 pct에 넣으세요.
+2. stocks 배열에는 accumulation_candidates, top_turnover, top_gainers의 실제 종목을 포함하고, 실제 chg_rate를 pct에 넣으세요.
 3. categories에는 거래대금 상위는 'turnover', 상승률 상위는 'gainer', +29.5% 이상은 'limit', accumulation_candidates는 'accumulation'을 넣으세요.
-4. 각 종목마다 signalTag(눌림·매집 선점/수급 반전/거래대금 주도/급등·상한가), priceZone(가격 위치), accumulationClue(거래대금·체결강도·프로그램·연속 순매수 반전 관점 단서), playPlan(진입·관망 기준)을 간결하고 실전적으로 작성하세요.
+4. 각 종목마다 signalTag, priceZone, accumulationClue, playPlan을 간결하고 명확하게 작성하세요.
 5. 뉴스 기사에서만 나온 종목은 stocks가 아니라 news의 relatedStocks에 넣으세요.
 6. sectors에는 주요 테마·섹터별 대장주 -> 후발주 서열을 items에 정리하세요.
 
@@ -506,7 +504,6 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 
     fb = _fallback_report(raw, prev)
     if parsed is None:
-        print("Gemini 호출 실패로 시세·뉴스 기반 데이터로 저장합니다.")
         return fb
 
     if raw["kospiClose"] and raw["kospiClose"] != "-":
