@@ -1,12 +1,12 @@
 {
-  "dateLabel": "2026년 12월 15일 (화) 시황 업데이트 (13:10 KST)",
-  "kospiClose": "4,927.14",
-  "kospiChange": "-3.98% (-204.10pt)",
-  "kosdaqClose": "722.05",
-  "kosdaqChange": "-1.65% (-12.12pt)",
-  "topTheme": "지수 급락 속 인버스 및 개별 강세 테마",
-  "moneyFlowSummary": "코스피 급락세 속 인버스 상품군으로 대규모 자금이 집중되었으며, 일부 개별 종목이 상한가 및 급등세를 기록함.",
-  "supplyNote": "기관 및 외국인의 매도 우위 속 지수 하락 방어를 위한 인버스 종목 집중 매수 포착.",
+  "dateLabel": "2026년 12월 15일 (화) 시황 업데이트 (14:03 KST)",
+  "kospiClose": "4,938.76",
+  "kospiChange": "-3.75% (-192.48pt)",
+  "kosdaqClose": "727.49",
+  "kosdaqChange": "-0.91% (-6.68pt)",
+  "topTheme": "핀테크·AI·인버스",
+  "moneyFlowSummary": "코스피 급락세 속 인버스 및 방어·특수 테마로 수급 집중",
+  "supplyNote": "기관 및 외국인 매도 우세 속 양시장 지수 조정",
   "foreignTop": [
     "KODEX 200선물인버스2X",
     "매드업",
@@ -19,178 +19,188 @@
   ],
   "stocks": [
     {
-      "name": "KODEX 200선물인버스2X",
-      "market": "KOSPI",
-      "pct": "+8.04%",
-      "isUp": true,
-      "signalTag": "거래대금 주도",
-      "priceZone": "전고점 돌파 시도",
-      "accumulationClue": "지수 급락에 따른 막대한 거래대금 유입 및 헷지 수요 집중",
-      "playPlan": "지수 방향성과 연동하여 단기 분할 매매 대응",
-      "categories": [
-        "turnover",
-        "accumulation"
-      ],
-      "tags": [
-        "인버스",
-        "ETEF"
-      ],
-      "summary": "코스피 급락에 따른 최고 수준의 거래대금 기록",
-      "reason": "지수 하락 베팅 수요 급증",
-      "chart": "상승 랠리 지속",
-      "news": "코스피 약세장 연동"
-    },
-    {
       "name": "매드업",
       "market": "KOSDAQ",
-      "pct": "+21.71%",
+      "pct": "+20.99%",
       "isUp": true,
       "signalTag": "거래대금 주도",
-      "priceZone": "고점 안착",
-      "accumulationClue": "강한 체결강도와 함께 대규모 거래대금 형성",
-      "playPlan": "눌림목 형성 시 분할 접근",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 집중되며 강한 매수세 유입",
+      "playPlan": "분할 매도 및 단기 변동성 대응",
       "categories": [
         "turnover"
       ],
       "tags": [
-        "코스닥",
-        "급등"
+        "거래대금"
       ],
-      "summary": "코스닥 거래대금 상위권 기록하며 강세",
-      "reason": "개별 매수세 유입",
-      "chart": "장중 고점권 유지",
-      "news": "시장 주도주 부각"
+      "summary": "거래대금 상위 종목",
+      "reason": "풍부한 거래대금과 함께 주가 급등",
+      "chart": "단기 상방 확장",
+      "news": "시장 주도 거래대금 유입"
     },
     {
       "name": "SOL SK하이닉스선물단일종목인버스2X",
       "market": "KOSPI",
-      "pct": "+10.48%",
+      "pct": "+10.11%",
       "isUp": true,
-      "signalTag": "수급 반전",
-      "priceZone": "전고점 돌파 시도",
-      "accumulationClue": "특정 종목 약세 베팅 자금 유입",
-      "playPlan": "단기 변동성 활용 매매",
+      "signalTag": "급등·상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "지수 하락에 따른 인버스 상품 수급 집중",
+      "playPlan": "지수 하락 추세 연동 트레이딩",
       "categories": [
-        "turnover",
-        "accumulation"
+        "turnover"
       ],
       "tags": [
-        "인버스",
-        "반도체헷지"
+        "인버스"
       ],
-      "summary": "SK하이닉스 관련 헷지성 자금 유입",
-      "reason": "종목 하락세 연동",
-      "chart": "상승세 확대",
-      "news": "지수 및 종목 약세 반영"
+      "summary": "SK하이닉스 인버스 2X",
+      "reason": "증시 급락에 따른 헷지 수요 증가",
+      "chart": "우상향 급등",
+      "news": "코스피 지수 하락 헷지"
     },
     {
       "name": "인텔리빅스",
       "market": "KOSDAQ",
-      "pct": "+21.88%",
+      "pct": "+21.60%",
       "isUp": true,
       "signalTag": "거래대금 주도",
-      "priceZone": "고점 안착",
-      "accumulationClue": "거래대금 수반된 급등세",
-      "playPlan": "후속 뉴스 및 수급 확인 후 진입",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 유입을 동반한 상승",
+      "playPlan": "전고점 돌파 여부 확인 후 대응",
       "categories": [
-        "turnover",
-        "gainer"
+        "turnover"
       ],
       "tags": [
-        "AI",
-        "보안"
+        "AI"
       ],
-      "summary": "높은 거래대금과 함께 두 자리수 상승",
-      "reason": "매수세 집중",
-      "chart": "우상향 패턴",
+      "summary": "AI 관련주 강세",
+      "reason": "매수세 유입으로 인한 급등",
+      "chart": "상승세 유지",
       "news": "테마 순환매"
     },
     {
       "name": "쿠콘",
       "market": "KOSDAQ",
-      "pct": "+22.06%",
+      "pct": "+25.37%",
       "isUp": true,
       "signalTag": "거래대금 주도",
-      "priceZone": "전고점 돌파 시도",
-      "accumulationClue": "거래대금 상위 진입 및 매수 우위",
-      "playPlan": "단기 저항선 돌파 여부 모니터링",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "기관 및 개인 수급 유입 흔적",
+      "playPlan": "단기 과열 주의 및 이익 실현",
       "categories": [
         "turnover",
         "gainer"
       ],
       "tags": [
-        "핀테크",
-        "데이터"
+        "핀테크"
       ],
-      "summary": "급등세 연출하며 거래대금 상위 기록",
-      "reason": "섹터 내 수급 집중",
-      "chart": "강한 양봉 형성",
-      "news": "관련 산업 모멘텀"
+      "summary": "핀테크 및 전자금융 관련주 급등",
+      "reason": "거래대금 상위 및 상승률 상위 동시 진입",
+      "chart": "급등 패턴",
+      "news": "전자주총 등 금융 IT 이슈 연동"
     },
     {
       "name": "미래에셋 인버스 2X 코스피200 선물 ETN B",
       "market": "KOSPI",
-      "pct": "+8.18%",
+      "pct": "+7.92%",
       "isUp": true,
-      "signalTag": "수급 반전",
-      "priceZone": "횡보·눌림 구간",
-      "accumulationClue": "코스피 헷지 목적의 지속적 자금 유입",
-      "playPlan": "지수 추세에 따른 대응",
-      "categories": [
-        "turnover",
-        "accumulation"
-      ],
-      "tags": [
-        "ETN",
-        "인버스"
-      ],
-      "summary": "코스피 하락에 따른 안정적 상승",
-      "reason": "지수 약세",
-      "chart": "완만한 우상향",
-      "news": "증시 하방 압력"
-    },
-    {
-      "name": "폴라리스AI",
-      "market": "KOSDAQ",
-      "pct": "+14.35%",
-      "isUp": true,
-      "signalTag": "거래대금 주도",
-      "priceZone": "횡보·눌림 구간",
-      "accumulationClue": "거래대금 유입되며 반등 시도",
-      "playPlan": "박스권 돌파 매매",
+      "signalTag": "급등·상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "코스피 하락 베팅 물량 유입",
+      "playPlan": "지수 방향성 추종",
       "categories": [
         "turnover"
       ],
       "tags": [
-        "AI",
-        "소프트웨어"
+        "ETN"
       ],
-      "summary": "중위권 거래대금 및 두 자릿수 상승",
-      "reason": "AI 테마 순환",
-      "chart": "변동성 확대",
-      "news": "AI 관련 이슈"
+      "summary": "코스피200 선물 인버스 2X",
+      "reason": "코스피 지수 약세로 인한 상승",
+      "chart": "상향 돌파",
+      "news": "코스피 4%대 급락 반영"
+    },
+    {
+      "name": "갤럭시아머니트리",
+      "market": "KOSDAQ",
+      "pct": "+17.86%",
+      "isUp": true,
+      "signalTag": "거래대금 주도",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 상위 진입",
+      "playPlan": "눌림목 형성 시 공략",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "결제"
+      ],
+      "summary": "결제 및 핀테크 테마",
+      "reason": "거래대금 집중",
+      "chart": "상승 랠리",
+      "news": "관련 테마 순환매"
     },
     {
       "name": "더즌",
       "market": "KOSDAQ",
-      "pct": "+26.34%",
+      "pct": "+29.91%",
       "isUp": true,
       "signalTag": "급등·상한가",
-      "priceZone": "전고점 돌파 시도",
-      "accumulationClue": "상한가 부근 강력한 매수세 유입",
-      "playPlan": "상한가 안착 여부 확인",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 진입 거래량 동반",
+      "playPlan": "종가 상한가 안착 여부 모니터링",
       "categories": [
         "turnover",
-        "gainer"
+        "gainer",
+        "limit"
       ],
       "tags": [
-        "급등주",
-        "코스닥"
+        "상한가"
       ],
-      "summary": "26% 넘는 급등세로 시장 주목",
-      "reason": "개별 호재 및 매수 집중",
-      "chart": "급격한 우상향",
-      "news": "특징주 부각"
+      "summary": "상한가 기록 종목",
+      "reason": "강한 매수세로 상한가 달성",
+      "chart": "상한가 직행",
+      "news": "초강세 테마 주도"
+    },
+    {
+      "name": "폴라리스AI",
+      "market": "KOSDAQ",
+      "pct": "+12.63%",
+      "isUp": true,
+      "signalTag": "거래대금 주도",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 유입에 따른 반등",
+      "playPlan": "단기 트레이딩 관점 접근",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "AI"
+      ],
+      "summary": "AI 관련 거래대금 상위",
+      "reason": "매수세 유입",
+      "chart": "우상향",
+      "news": "AI 섹터 관심"
+    },
+    {
+      "name": "뉴온",
+      "market": "KOSDAQ",
+      "pct": "+29.99%",
+      "isUp": true,
+      "signalTag": "급등·상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 매수 잔고 유입",
+      "playPlan": "오버나잇 및 시가 대응",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상한가"
+      ],
+      "summary": "상승률 1위 종목",
+      "reason": "강력한 매수세 집중",
+      "chart": "상한가 안착",
+      "news": "개별 호재 및 테마 급등"
     },
     {
       "name": "웹케시",
@@ -198,21 +208,21 @@
       "pct": "+29.95%",
       "isUp": true,
       "signalTag": "급등·상한가",
-      "priceZone": "고점 안착",
-      "accumulationClue": "상한가 직행하며 매수 잔량 유입",
-      "playPlan": "오버나잇 또는 다음날 시가 대응",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 달성 및 거래량 증가",
+      "playPlan": "상한가 유지 여부 확인",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
         "상한가",
-        "핀테크"
+        "B2B"
       ],
-      "summary": "상한가 기록하며 상승률 최상단 위치",
-      "reason": "강력한 매수세 유입",
-      "chart": "상한가 안착",
-      "news": "테마 주도"
+      "summary": "웹케시 상한가 기록",
+      "reason": "상승률 상위 종목",
+      "chart": "상한가",
+      "news": "핀테크 및 전자주총 수혜 기대"
     },
     {
       "name": "유수홀딩스",
@@ -220,21 +230,20 @@
       "pct": "+29.91%",
       "isUp": true,
       "signalTag": "급등·상한가",
-      "priceZone": "고점 안착",
-      "accumulationClue": "코스피 상승률 상위권 상한가 달성",
-      "playPlan": "상한가 유지 여부 모니터링",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "강한 상한가 매수세",
+      "playPlan": "추세 추종 매매",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "상한가",
-        "물류"
+        "상한가"
       ],
-      "summary": "유가증권시장 상한가 기록",
-      "reason": "개별 재료 반영",
-      "chart": "상한가 락",
-      "news": "특징주 강세"
+      "summary": "코스피 상한가 종목",
+      "reason": "급등세 연출",
+      "chart": "상한가",
+      "news": "개별 재료 반영"
     },
     {
       "name": "네오사피엔스",
@@ -242,21 +251,20 @@
       "pct": "+29.90%",
       "isUp": true,
       "signalTag": "급등·상한가",
-      "priceZone": "고점 안착",
-      "accumulationClue": "저거래량 동반한 상한가 진입",
-      "playPlan": "추세 추종 또는 관망",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "저거래량 동반 상한가",
+      "playPlan": "변동성 주의",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "상한가",
-        "AI"
+        "상한가"
       ],
-      "summary": "코스닥 상한가 기록",
-      "reason": "AI 보이스 관련 모멘텀",
-      "chart": "상한가 마감 국면",
-      "news": "신기술 부각"
+      "summary": "상승률 상위 종목",
+      "reason": "급등세",
+      "chart": "상한가",
+      "news": "신규 AI 및 콘텐츠 관련 이슈"
     },
     {
       "name": "깨끗한나라우",
@@ -264,9 +272,9 @@
       "pct": "+29.89%",
       "isUp": true,
       "signalTag": "급등·상한가",
-      "priceZone": "고점 안착",
-      "accumulationClue": "우선주 테마성 매수세 유입",
-      "playPlan": "변동성 주의 단기 트레이딩",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "우선주 테마 급등",
+      "playPlan": "단기 변동성 주의",
       "categories": [
         "gainer",
         "limit"
@@ -275,32 +283,10 @@
         "상한가",
         "우선주"
       ],
-      "summary": "우선주 급등 속 상한가 달성",
-      "reason": "테마 순환",
-      "chart": "상한가 달성",
-      "news": "우선주 강세"
-    },
-    {
-      "name": "크라운해태홀딩스우",
-      "market": "KOSPI",
-      "pct": "+29.84%",
-      "isUp": true,
-      "signalTag": "급등·상한가",
-      "priceZone": "고점 안착",
-      "accumulationClue": "우선주 중심의 급등세 연출",
-      "playPlan": "단기 과열 주의",
-      "categories": [
-        "gainer",
-        "limit"
-      ],
-      "tags": [
-        "상한가",
-        "우선주"
-      ],
-      "summary": "상한가 진입하며 강세",
-      "reason": "우선주 훈풍",
-      "chart": "상한가 안착",
-      "news": "특징주"
+      "summary": "우선주 급등",
+      "reason": "우선주 순환매",
+      "chart": "상한가",
+      "news": "테마성 급등"
     },
     {
       "name": "아이오케이이엔엠",
@@ -308,151 +294,133 @@
       "pct": "+29.83%",
       "isUp": true,
       "signalTag": "급등·상한가",
-      "priceZone": "고점 안착",
-      "accumulationClue": "상한가 진입 후 잔량 유지",
-      "playPlan": "익일 시가 분할 매도 관점",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 진입",
+      "playPlan": "종가 관리 체크",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "상한가",
-        "엔터"
+        "상한가"
       ],
-      "summary": "엔터·콘텐츠 관련 상한가 기록",
-      "reason": "개별 호재",
-      "chart": "상한가 락",
-      "news": "엔터주 반등"
+      "summary": "엔터/미디어 관련 상한가",
+      "reason": "상승률 상위",
+      "chart": "상한가",
+      "news": "개별 호재"
     },
     {
       "name": "오리엔트바이오",
       "market": "KOSPI",
-      "pct": "+28.03%",
+      "pct": "+27.53%",
       "isUp": true,
       "signalTag": "급등·상한가",
-      "priceZone": "전고점 돌파 시도",
-      "accumulationClue": "상한가 직전까지 강한 매수세 유입",
-      "playPlan": "눌림 시 매수 후 단기 대응",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "급등세 지속",
+      "playPlan": "단기 차익 실현",
       "categories": [
         "gainer"
       ],
       "tags": [
-        "바이오",
-        "급등"
+        "바이오"
       ],
-      "summary": "28%대 급등세 기록",
-      "reason": "바이오 섹터 순환매",
-      "chart": "상승 탄력 유지",
-      "news": "제약·바이오 이슈"
+      "summary": "상승률 상위 바이오주",
+      "reason": "매수세 집중",
+      "chart": "급등",
+      "news": "바이오 섹터 변동성"
     },
     {
-      "name": "삼성 인버스 2X 코스피200 선물 ETN B",
+      "name": "크라운해태홀딩스우",
       "market": "KOSPI",
-      "pct": "+8.26%",
+      "pct": "+26.21%",
       "isUp": true,
-      "signalTag": "수급 반전",
-      "priceZone": "횡보·눌림 구간",
-      "accumulationClue": "지수 하락에 대응하는 인버스 매수세",
-      "playPlan": "지수 추종 트레이딩",
+      "signalTag": "급등·상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "우선주 강세",
+      "playPlan": "단기 트레이딩",
       "categories": [
-        "accumulation"
+        "gainer"
       ],
       "tags": [
-        "ETN",
-        "인버스"
+        "우선주"
       ],
-      "summary": "삼성 인버스 ETN 상품 상승세",
-      "reason": "코스피 급락 반영",
-      "chart": "우상향 흐름",
-      "news": "증시 하방 압력"
-    },
-    {
-      "name": "TIGER 200선물인버스2X",
-      "market": "KOSPI",
-      "pct": "+8.20%",
-      "isUp": true,
-      "signalTag": "수급 반전",
-      "priceZone": "횡보·눌림 구간",
-      "accumulationClue": "기관 및 개인의 인버스 ETF 선점",
-      "playPlan": "지수 연동 단기 매매",
-      "categories": [
-        "accumulation"
-      ],
-      "tags": [
-        "ETF",
-        "인버스"
-      ],
-      "summary": "TIGER 인버스 상품 강세",
-      "reason": "코스피 지수 급락",
-      "chart": "상승세 유지",
-      "news": "지수 하락 헷지"
-    },
-    {
-      "name": "진양화학",
-      "market": "KOSPI",
-      "pct": "+10.41%",
-      "isUp": true,
-      "signalTag": "눌림·매집 선점",
-      "priceZone": "횡보·눌림 구간",
-      "accumulationClue": "저점 매수세 유입 및 거래량 증가",
-      "playPlan": "중기 이평선 지지 확인 후 접근",
-      "categories": [
-        "accumulation"
-      ],
-      "tags": [
-        "화학",
-        "반등"
-      ],
-      "summary": "두 자릿수 상승률 기록하며 매집 흔적 포착",
-      "reason": "개별 수급 유입",
-      "chart": "완만한 반등",
-      "news": "섹터별 순환"
+      "summary": "크라운해태홀딩스우 급등",
+      "reason": "우선주 순환매",
+      "chart": "급등",
+      "news": "음식료 및 우선주 테마"
     }
   ],
   "sectors": [
     {
-      "title": "인버스 및 헷지 테마",
-      "badge": "주도",
-      "summary": "코스피 폭락에 따른 지수 하방 베팅 자금 집중",
+      "title": "핀테크 및 전자결제",
+      "badge": "주도주",
+      "summary": "전자주총 도입 및 핀테크 관련주 강세",
       "items": [
-        "KODEX 200선물인버스2X",
-        "SOL SK하이닉스선물단일종목인버스2X",
-        "미래에셋 인버스 2X 코스피200 선물 ETN B",
-        "삼성 인버스 2X 코스피200 선물 ETN B",
-        "TIGER 200선물인버스2X"
-      ]
-    },
-    {
-      "title": "핀테크 및 소프트웨어 테마",
-      "badge": "강세",
-      "summary": "거래대금 상위 및 상한가 종목 다수 배출",
-      "items": [
+        "더즌",
         "웹케시",
-        "매드업",
         "쿠콘",
-        "인텔리빅스",
-        "더즌"
+        "갤럭시아머니트리"
       ]
     },
     {
-      "title": "우선주 및 개별 급등 테마",
-      "badge": "환기",
-      "summary": "증시 약세 속 우선주 중심의 쏠림 현상 심화",
+      "title": "인버스 및 헷지",
+      "badge": "강세",
+      "summary": "코스피 4%대 급락에 따른 인버스 상품 강세",
       "items": [
-        "유수홀딩스",
-        "네오사피엔스",
-        "깨끗한나라우",
-        "크라운해태홀딩스우",
-        "아이오케이이엔엠"
+        "SOL SK하이닉스선물단일종목인버스2X",
+        "미래에셋 인버스 2X 코스피200 선물 ETN B"
+      ]
+    },
+    {
+      "title": "AI 및 IT 서비스",
+      "badge": "순환매",
+      "summary": "개별 종목 중심의 거래대금 유입",
+      "items": [
+        "매드업",
+        "인텔리빅스",
+        "폴라리스AI"
       ]
     }
   ],
   "news": [
     {
+      "title": "\"어디서든 의결권 행사\" 전자주총 도입 앞두고 시연행사",
+      "source": "연합뉴스 증시",
+      "category": "마감뉴스",
+      "summary": "법무부와 한국상장회사협의회, 한국예탁결제원은 15일 서울 건설회관 대회의실에서 상장사 임직원들이 참석한 가운데 전자주총 시연행사를 개최함.",
+      "relatedStocks": [
+        "웹케시",
+        "쿠콘"
+      ]
+    },
+    {
+      "title": "고유가에 생필품 가격 더 자주 오른다…내년까지 인상 압력",
+      "source": "연합뉴스 증시",
+      "category": "마감뉴스",
+      "summary": "중동전쟁에 따른 고유가로 원가 부담이 커지면서 국내 생필품 가격이 예년보다 더 자주 오르는 것으로 나타남.",
+      "relatedStocks": []
+    },
+    {
+      "title": "맥쿼리 \"내년 코스피 5,000~10,000…매력적 진입 시점\"",
+      "source": "연합뉴스 증시",
+      "category": "마감뉴스",
+      "summary": "맥쿼리증권이 2027년 코스피가 5,000∼10,000포인트 범위에서 움직일 것이라고 전망하며 최근 조정을 매력적 진입 시점으로 평가함.",
+      "relatedStocks": []
+    },
+    {
+      "title": "코스피, 장중 4%대로 낙폭 확대…4,900선도 위태(종합)",
+      "source": "연합뉴스 증시",
+      "category": "마감뉴스",
+      "summary": "코스피가 15일 장중 하락 폭이 4%대로 확대되며 장중 5,000선 밑으로 미끄러지며 한때 4,900선마저 내줌.",
+      "relatedStocks": [
+        "SOL SK하이닉스선물단일종목인버스2X"
+      ]
+    },
+    {
       "title": "삼성전자 장중 2%대로 낙폭 확대…12거래일만 시총 1천조 하회(종합)",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "삼성전자가 장 중 낙폭을 2%대 중반으로 확대하면서 시가총액이 1천조원선 아래로 내려갔다.",
+      "summary": "삼성전자가 15일 장 중 낙폭을 2%대 중반으로 확대하면서 시가총액이 1천조원선 아래로 내려감.",
       "relatedStocks": [
         "삼성전자"
       ]
@@ -461,82 +429,49 @@
       "title": "JP모건, 유럽 에너지 의존에 \"지정학적 최대 약점\" 경고",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "투자은행 JP모건이 유럽의 에너지 의존을 최대 지정학적 취약점으로 경고했다.",
+      "summary": "투자은행 JP모건이 유럽의 에너지 의존을 최대 지정학적 취약점으로 경고함.",
       "relatedStocks": []
     },
     {
-      "title": "中당국 \"올해 경제성장률 4.6% 전망…당대회 앞두고 성장 유지\"",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "중국의 경제정책을 총괄하는 중국공산당 중앙재경위원회 판공실이 올해 경제성장률이 4.6% 안팎을 기록할 것으로 전망했다.",
-      "relatedStocks": []
-    },
-    {
-      "title": "금융소비자보호 농협은행 등 9곳 '미흡'…DB손보 등 4곳 '양호'",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "금융감독원의 올해 금융소비자보호 실태평가에서 농협은행·미래에셋증권 등 9곳이 '미흡' 등급을 받았다.",
-      "relatedStocks": [
-        "미래에셋증권"
-      ]
-    },
-    {
-      "title": "내 연금 얼마나 받을까…통합연금포털서 수령액·수익률 한눈에",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "통합연금포털에서 관심 있는 연금저축 상품의 수익률과 적립금 등을 한눈에 비교할 수 있게 된다.",
-      "relatedStocks": []
-    },
-    {
-      "title": "금감원, 보험사기 특별신고 155건 접수…포상금 15억8천만원",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "금융감독원이 10개월간 보험사기 특별 신고·포상 기간을 운영한 결과, 실손·자동차 보험사기 의심 사례 155건이 접수됐다.",
-      "relatedStocks": []
-    },
-    {
-      "title": "고양 K-컬처밸리 아레나 공사 내년 3월 재개…2032년 준공",
+      "title": "해외 온실가스 감축사업 행정간소화…저탄소철강 공공조달 추진",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "2023년 4월 업체의 자금난 등으로 중단된 고양 K-컬처밸리 아레나 공사가 4년 만에 재개된다.",
+      "summary": "해외 온실가스 감축사업 실적 인정 절차 간소화 및 저탄소 철강 제품 공공조달 추진.",
       "relatedStocks": []
     },
     {
-      "title": "농식품부, 익산미륵사지휴게소에 식품클러스터 판매장 개점",
+      "title": "울주군, 4060 중장년통계 분석…재취업·노후준비 맞춤형 정책",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "농림축산식품부는 전북 익산미륵사지휴게소에 국가식품클러스터 공식 판매장인 '푸드폴리스마켓'을 개점했다.",
+      "summary": "울산 울주군은 15일 2026년 울주군 중장년통계 결과설명회를 개최함.",
       "relatedStocks": []
     },
     {
-      "title": "송파구, 여성친화도시 3회 연속 지정…취업·창업지원 성과",
+      "title": "한은 \"물가상승률 상당 기간 2% 웃돌것…내년 수요압력 확대\"",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "서울 송파구가 여성의 경력 회복과 경제활동 참여를 지원하는 정책 성과를 인정받았다.",
+      "summary": "한국은행은 중동전쟁에 따른 비용 상승 압력과 반도체 경기 호조에 따른 수요 측 물가 상승 압력 지속을 전망함.",
       "relatedStocks": []
     },
     {
-      "title": "\"이동형TV, 영상품질은 삼성·LG, 음향은 더함·와이드뷰 우수\"",
+      "title": "11월 서울 주택가격 상승률 0.45%…4개월 연속 둔화",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "이동형 TV 가운데 영상 품질은 삼성전자와 LG전자 제품이, 음향은 더함과 와이드뷰 제품이 우수하다는 조사 결과가 나왔다.",
-      "relatedStocks": [
-        "삼성전자",
-        "LG전자"
-      ]
-    },
-    {
-      "title": "아파트값 위축 속 서울 주택 매매소비심리 4개월 연속 하락",
-      "source": "연합뉴스 경제",
-      "category": "마감뉴스",
-      "summary": "서울 아파트 매매시장이 최근 약세로 돌아선 가운데 지난달 소비심리지수도 4개월 연속 하락했다.",
+      "summary": "강남3구 약세 지속 영향으로 서울 주택가격 상승세가 4개월 연속 위축됨.",
       "relatedStocks": []
     },
     {
-      "title": "10월 통화량 4.4조원 늘어…은행채 발행·수출대금 유입 영향",
+      "title": "한은 \"내년 소비 회복에 고물가 장기화 가능성\"",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "지난 10월 통화량이 은행채 발행 확대와 대기업 수출대금 유입 등에 힘입어 4조4천억원 늘었다.",
+      "summary": "반도체 경기 호황에 힘입어 내년부터 소비 회복세가 강화되면 기업들이 비용 상승분을 소비자 가격에 더 쉽게 전가할 가능성 제기.",
+      "relatedStocks": []
+    },
+    {
+      "title": "[경제스냅] 우리금융 다문화장학재단, 연말 어울림 축제 '우리도커밍데이'",
+      "source": "연합뉴스 경제",
+      "category": "마감뉴스",
+      "summary": "우리금융그룹 우리금융다문화장학재단이 연말 어울림 축제를 개최함.",
       "relatedStocks": []
     }
   ]
