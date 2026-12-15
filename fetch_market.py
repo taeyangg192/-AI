@@ -37,10 +37,10 @@ class StockItem(BaseModel):
     market: str
     pct: str
     isUp: bool
-    signalTag: str = Field(description="눌림·매집 선점, 수급 반전, 거래대금 주도, 급등·상한가 중 하나")
-    priceZone: str = Field(description="횡보·눌림 구간, 전고점 돌파 시도, 단기 급등·과열 구간 등 실제 등락률에 맞는 위치")
-    accumulationClue: str = Field(description="횡보/눌림 중 거래대금·체결강도, 프로그램 또는 연속 순매수 반전 단서")
-    playPlan: str = Field(description="트레이더 관점 진입·관망 기준 한 줄")
+    signalTag: str = Field(description="약보합·소폭등락 후보, 거래대금 상위, 급등·상한가 중 하나")
+    priceZone: str = Field(description="등락폭 제한 구간(-3.5%~+4.5%), 중기 변동 구간, 단기 급등 구간 등 팩트 기반 위치")
+    accumulationClue: str = Field(description="등락률과 거래대금·랭킹 등 관측된 팩트 및 차트/호가 확인 포인트")
+    playPlan: str = Field(description="실전 차트·체결·수급 확인 기준 한 줄")
     categories: list[str] = Field(description="turnover, gainer, limit, accumulation, foreign, inst 중 해당 항목")
     tags: list[str]
     summary: str
@@ -215,7 +215,7 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
         gainer_dedup[(r["name"], r["market"])] = r
     gain_sorted = sorted(gainer_dedup.values(), key=lambda x: x["chg_rate"], reverse=True)[:10]
 
-    # 등락폭이 크지 않은(-3.5% ~ +4.5%) 구간에서 거래대금이 살아나는 종목을 눌림·매집 선점 후보로 분류
+    # 등락폭 -3.5% ~ +4.5% 구간 내 거래대금 상위 후보 (1차 필터)
     all_pool = list({(r["name"], r["market"]): r for r in (turnover_pool + gainer_pool)}.values())
     acc_candidates = [
         r for r in all_pool
@@ -367,16 +367,16 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "market": item.get("market", "KRX"),
             "pct": pct_s,
             "isUp": num_c >= 0,
-            "signalTag": "눌림·매집 선점",
-            "priceZone": "횡보·눌림 구간(-3.5%~+4.5%)",
-            "accumulationClue": f"등락률 {pct_s} 제한 속 거래대금({item.get('turnover', '-')}) 유입",
-            "playPlan": "하방 지지 확인 및 체결강도·수급 반전 시 분할 접근",
+            "signalTag": "선점 1차 후보",
+            "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+            "accumulationClue": f"등락 {pct_s} · 거래대금 {item.get('turnover', '-')} 관측",
+            "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
             "categories": ["accumulation", "turnover"],
-            "tags": ["눌림·매집 선점", item.get("turnover", "거래대금")],
+            "tags": ["선점 1차 후보", item.get("turnover", "거래대금")],
             "summary": f"종가 {item.get('close', '-')}원 · {item.get('turnover', '')}",
-            "reason": f"등락폭 제한({pct_s}) 구간에서 거래대금 포착",
+            "reason": f"등락률 {pct_s} 내 거래대금 상위권 포착",
             "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
-            "news": "횡보·눌림 매집 선점 후보군",
+            "news": "1차 후보군",
             "peers": [],
         })
 
@@ -394,22 +394,26 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             cats.append("gainer")
         if num_c >= 29.5:
             cats.append("limit")
-        zone = "횡보·눌림 구간" if -3.5 <= num_c <= 4.5 else ("단기 급등 구간" if num_c >= 10.0 else "중간 등락 구간")
+        zone = (
+            "등락폭 제한 구간(-3.5%~+4.5%)"
+            if -3.5 <= num_c <= 4.5
+            else ("단기 급등 구간" if num_c >= 10.0 else "중간 등락 구간")
+        )
         stocks.append({
             "name": nm,
             "market": item.get("market", "KRX"),
             "pct": pct_s,
             "isUp": num_c >= 0,
-            "signalTag": "눌림·매집 선점" if "accumulation" in cats else "거래대금 주도",
+            "signalTag": "선점 1차 후보" if "accumulation" in cats else "거래대금 상위",
             "priceZone": zone,
-            "accumulationClue": f"거래대금 {item.get('turnover', '-')} 집중 ({pct_s})",
-            "playPlan": "지지 확인 후 분할 접근 및 수급 유지력 체크",
+            "accumulationClue": f"등락 {pct_s} · 거래대금 {item.get('turnover', '-')} 관측",
+            "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
             "categories": cats,
             "tags": ["거래대금 상위", item.get("turnover", "거래대금")],
             "summary": f"종가 {item.get('close', '-')}원 · {item.get('turnover', '')}",
-            "reason": f"거래대금 상위권 수급 집중 ({pct_s})",
+            "reason": f"거래대금 상위권 ({pct_s})",
             "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
-            "news": "당일 거래대금 상위 종목",
+            "news": "거래대금 상위 종목",
             "peers": [],
         })
 
@@ -428,16 +432,16 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "market": item.get("market", "KRX"),
             "pct": pct_s,
             "isUp": num_c >= 0,
-            "signalTag": "급등·상한가" if num_c >= 29.5 else "상승률 상위",
-            "priceZone": "단기 급등·과열 구간",
-            "accumulationClue": f"상승률 {pct_s} 단기 급등 흐름",
-            "playPlan": "추격 매수 자제, 눌림 지지 확인 후 접근",
+            "signalTag": "상한가" if num_c >= 29.5 else "상승률 상위",
+            "priceZone": "단기 급등 구간",
+            "accumulationClue": f"등락 {pct_s} 상승률 상위권",
+            "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
             "categories": cats,
             "tags": ["상승률 상위", item.get("market", "KRX")],
             "summary": f"종가 {item.get('close', '-')}원 · {pct_s}",
-            "reason": f"당일 상승률 상위 ({pct_s}) 강세",
+            "reason": f"상승률 상위 ({pct_s})",
             "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
-            "news": "당일 상승률 상위 종목",
+            "news": "상승률 상위 종목",
             "peers": [],
         })
 
@@ -458,9 +462,9 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         "kospiChange": raw["kospiChange"],
         "kosdaqClose": raw["kosdaqClose"],
         "kosdaqChange": raw["kosdaqChange"],
-        "topTheme": prev.get("topTheme") or "횡보·눌림 매집 선점 및 주도 테마",
-        "moneyFlowSummary": prev.get("moneyFlowSummary") or "과열 전 눌림·횡보 수급 선점 중심",
-        "supplyNote": "눌림·매집 선점은 -3.5%~+4.5% 구간 중심이며, 초단위 체결·수급은 증권사 앱·HTS와 함께 보세요.",
+        "topTheme": prev.get("topTheme") or "1차 후보 필터 & 주요 테마",
+        "moneyFlowSummary": prev.get("moneyFlowSummary") or "등락폭 제한 구간 거래대금 및 랭킹 팩트 요약",
+        "supplyNote": "무료 공개 데이터 기반 1차 필터입니다. 실제 체결강도·수급 반전은 증권사 앱·HTS에서 확인하세요.",
         "foreignTop": raw.get("foreign_top") or prev.get("foreignTop") or [],
         "instTop": raw.get("inst_top") or prev.get("instTop") or [],
         "stocks": stocks if stocks else (prev.get("stocks") or []),
@@ -472,13 +476,13 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
 def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     client = genai.Client()
     prompt = f"""
-한국 증시 데이터({raw['dateLabel']})를 바탕으로 단기 트레이더용 대시보드 JSON을 작성하세요.
+한국 증시 데이터({raw['dateLabel']})를 바탕으로 1차 후보 선별용 대시보드 JSON을 작성하세요.
 규칙:
 1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
 2. stocks 배열에는 accumulation_candidates, top_turnover, top_gainers의 실제 종목을 포함하고, 실제 chg_rate를 pct에 넣으세요.
-3. 'accumulation'(눌림·매집 선점) 카테고리는 반드시 등락률이 -3.5% ~ +4.5% 범위인 종목에만 넣으세요. 등락률이 +8% 이상인 종목에는 절대 'accumulation'이나 '횡보·눌림 구간'을 붙이지 말고 '단기 급등 구간'으로 적으세요.
+3. 'accumulation' 카테고리는 반드시 등락률이 -3.5% ~ +4.5% 범위인 종목에만 넣으세요. +8% 이상 종목에는 절대 'accumulation'을 넣지 말고 priceZone을 '단기 급등 구간'으로 적으세요.
 4. 거래대금 상위는 'turnover', 상승률 상위는 'gainer', +29.5% 이상은 'limit'를 넣으세요.
-5. 각 종목마다 signalTag, priceZone, accumulationClue, playPlan을 실제 등락률과 맞게 간결하게 작성하세요.
+5. "기관 매집 확정"이나 "수급 반전 확정"처럼 확인되지 않은 단정 표현은 피하세요. 대신 실제 등락률·거래대금·랭킹 팩트와 "차트·체결강도·수급 확인 필요"처럼 담백하게 작성하세요.
 6. 뉴스 기사에서만 나온 종목은 stocks가 아니라 news의 relatedStocks에 넣으세요.
 7. sectors에는 주요 테마·섹터별 대장주 -> 후발주 서열을 items에 정리하세요.
 
@@ -539,25 +543,24 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
         if nm in turn_names and "turnover" not in cats:
             cats.append("turnover")
 
-        # +8% 이상 급등 종목은 accumulation 및 횡보·눌림 표현에서 제외
         if num_pct >= 8.0:
             cats = [c for c in cats if c != "accumulation"]
             if "횡보" in str(st.get("priceZone") or "") or "눌림" in str(st.get("priceZone") or ""):
                 st["priceZone"] = "단기 급등 구간"
-            if st.get("signalTag") == "눌림·매집 선점":
-                st["signalTag"] = "상한가·급등" if num_pct >= 29.5 else "상승률 상위"
+            if "선점" in str(st.get("signalTag") or ""):
+                st["signalTag"] = "상한가" if num_pct >= 29.5 else "상승률 상위"
         elif nm in acc_names and -3.5 <= num_pct <= 4.5 and "accumulation" not in cats:
             cats.append("accumulation")
 
         st["categories"] = cats
         if not st.get("signalTag"):
-            st["signalTag"] = "눌림·매집 선점" if "accumulation" in cats else "거래대금 주도"
+            st["signalTag"] = "선점 1차 후보" if "accumulation" in cats else "거래대금 상위"
         if not st.get("priceZone"):
-            st["priceZone"] = "횡보·눌림 구간" if "accumulation" in cats else "상위 수급 구간"
+            st["priceZone"] = "등락폭 제한 구간(-3.5%~+4.5%)" if "accumulation" in cats else "주요 시세 구간"
         if not st.get("accumulationClue"):
-            st["accumulationClue"] = "거래대금·체결강도 및 수급 전환 여부 확인"
+            st["accumulationClue"] = "등락률·거래대금 데이터 기준 1차 포착 (차트·체결 별도 확인)"
         if not st.get("playPlan"):
-            st["playPlan"] = "지지 확인 후 분할 진입 및 호가·수급 체크"
+            st["playPlan"] = "지지선·체결강도·수급 확인 후 접근 여부 판단"
 
     if not any("turnover" in (s.get("categories") or []) for s in stocks_list) and fb.get("stocks"):
         existing_names = {s.get("name") for s in stocks_list}
