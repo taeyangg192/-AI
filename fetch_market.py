@@ -4,6 +4,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -37,7 +38,7 @@ class StockItem(BaseModel):
     market: str
     pct: str
     isUp: bool
-    signalTag: str = Field(description="약보합·소폭등락 후보, 거래대금 상위, 급등·상한가 중 하나")
+    signalTag: str = Field(description="선점 1차 후보, 거래대금 상위, 상승률 상위, 상한가 중 하나")
     priceZone: str = Field(description="등락폭 제한 구간(-3.5%~+4.5%), 중기 변동 구간, 단기 급등 구간 등 팩트 기반 위치")
     accumulationClue: str = Field(description="등락률과 거래대금·랭킹 등 관측된 팩트 및 차트/호가 확인 포인트")
     playPlan: str = Field(description="실전 차트·체결·수급 확인 기준 한 줄")
@@ -67,6 +68,7 @@ class NewsItem(BaseModel):
 
 class MarketReport(BaseModel):
     dateLabel: str
+    newsDateLabel: str = Field(default="", description="뉴스 묶음 기준 날짜(예: 12/15 기준)")
     kospiClose: str
     kospiChange: str
     kosdaqClose: str
@@ -215,7 +217,6 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
         gainer_dedup[(r["name"], r["market"])] = r
     gain_sorted = sorted(gainer_dedup.values(), key=lambda x: x["chg_rate"], reverse=True)[:10]
 
-    # 등락폭 -3.5% ~ +4.5% 구간 내 거래대금 상위 후보 (1차 필터)
     all_pool = list({(r["name"], r["market"]): r for r in (turnover_pool + gainer_pool)}.values())
     acc_candidates = [
         r for r in all_pool
@@ -258,10 +259,22 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
     )
 
 
-def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
+def _extract_kst_date(raw_pub: str) -> str:
+    s = (raw_pub or "").strip()
+    if not s:
+        return ""
+    try:
+        dt = parsedate_to_datetime(s).astimezone(KST)
+        return dt.strftime("%m/%d")
+    except Exception:
+        return ""
+
+
+def fetch_news_items(is_weekend: bool) -> tuple[list[dict[str, str]], str]:
     items: list[dict[str, str]] = []
     seen: set[str] = set()
     cat = "주말이슈" if is_weekend else "마감뉴스"
+    first_date = ""
 
     for name, feed_url in RSS_FEEDS:
         try:
@@ -277,6 +290,8 @@ def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
                 if not title or title in seen:
                     continue
                 seen.add(title)
+                if not first_date:
+                    first_date = _extract_kst_date(it.findtext("pubDate") or "")
                 desc = _clean_html(it.findtext("description") or "")[:140]
                 items.append({
                     "source": name,
@@ -290,7 +305,9 @@ def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
         except Exception as e:
             print(f"[{name}] RSS 오류: {e}")
 
-    return items[:15]
+    now_kst = datetime.now(KST)
+    label = f"{first_date or now_kst.strftime('%m/%d')} 기준"
+    return items[:15], label
 
 
 def load_prev() -> dict[str, Any]:
@@ -332,10 +349,11 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
     q_info = fetch_index_info("KOSDAQ", fb_q, str(prev.get("kosdaqChange") or ""))
 
     top_turnover, top_gainers, acc_candidates, foreign_top, inst_top = fetch_market_stocks()
-    news_list = fetch_news_items(is_wknd)
+    news_list, news_date_label = fetch_news_items(is_wknd)
 
     return {
         "dateLabel": label,
+        "newsDateLabel": news_date_label,
         "collectedAt": hhmm,
         "isWeekend": is_wknd,
         "kospiClose": k_info["close"],
@@ -458,6 +476,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
 
     return {
         "dateLabel": raw["dateLabel"],
+        "newsDateLabel": raw.get("newsDateLabel") or prev.get("newsDateLabel") or "",
         "kospiClose": raw["kospiClose"],
         "kospiChange": raw["kospiChange"],
         "kosdaqClose": raw["kosdaqClose"],
@@ -530,6 +549,10 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
         parsed["kosdaqChange"] = prev.get("kosdaqChange") or ""
 
     parsed["dateLabel"] = raw["dateLabel"]
+    if raw.get("newsDateLabel"):
+        parsed["newsDateLabel"] = raw["newsDateLabel"]
+    elif prev.get("newsDateLabel"):
+        parsed["newsDateLabel"] = prev["newsDateLabel"]
 
     turn_names = {x["name"] for x in raw.get("top_turnover", [])}
     acc_names = {x["name"] for x in raw.get("accumulation_candidates", [])}
