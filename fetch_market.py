@@ -14,10 +14,11 @@ from pydantic import BaseModel, Field
 KST = ZoneInfo("Asia/Seoul")
 HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+        "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
     ),
-    "Referer": "https://finance.naver.com/",
+    "Referer": "https://m.stock.naver.com/",
+    "Accept": "application/json, text/plain, */*",
 }
 
 RSS_FEEDS = [
@@ -89,160 +90,112 @@ def _parse_num(val: Any) -> float | None:
 def fetch_index_info(
     code: str, fallback_close: str, fallback_change: str
 ) -> dict[str, str]:
-    url = f"https://finance.naver.com/sise/sise_index.naver?code={code}"
+    api_url = f"https://m.stock.naver.com/api/index/{code}/basic"
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp = requests.get(api_url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
-        resp.encoding = resp.apparent_encoding or "euc-kr"
-        html = resp.text
+        data = resp.json()
 
-        now_m = re.search(
-            r'(?:id=["\']now_value["\']|class=["\'][^"\']*now_value[^"\']*["\'])[^>]*>([^<]+)<',
-            html,
-        )
-        chg_m = re.search(
-            r'(?:id=["\']change_value_and_rate["\']|id=["\']change_sample["\'])[^>]*>([\s\S]*?)</span>',
-            html,
-        )
-
-        close_val = now_m.group(1).strip() if now_m else ""
-        chg_raw = _clean_html(chg_m.group(1)) if chg_m else ""
-
-        pct_m = re.search(r"([+-]?\d+(?:\.\d+)?%)", chg_raw)
-        pt_m = re.search(r"([+-]?\d[\d,]*(?:\.\d+)?)", chg_raw.split("%")[0])
+        close_val = str(data.get("closePrice") or data.get("nowVal") or "").strip()
+        ratio_raw = str(data.get("fluctuationsRatio") or "").strip()
+        diff_raw = str(data.get("compareToPreviousClosePrice") or "").strip()
+        code_name = str(data.get("compareToPreviousPrice", {}).get("name") or "")
 
         if close_val and close_val not in ("0", "0.00", "-"):
-            pct = pct_m.group(1) if pct_m else ""
-            if pct and not pct.startswith(("+", "-")):
-                pct = ("-" if ("하락" in chg_raw or "-" in chg_raw) else "+") + pct
-            pt = pt_m.group(1) if pt_m else ""
-            if pct and pt:
-                change_str = f"{pct} ({pt}pt)"
-            elif pct:
-                change_str = pct
-            elif pt:
-                change_str = f"{pt}pt"
+            ratio_num = _parse_num(ratio_raw)
+            if ratio_num is not None:
+                if code_name in ("FALLING", "LOWER_LIMIT") and ratio_num > 0:
+                    ratio_num = -ratio_num
+                pct_str = f"{ratio_num:+.2f}%"
             else:
-                change_str = fallback_change
+                pct_str = ratio_raw
 
-            print(f"[{code}] 지수 조회 성공: {close_val} / {change_str}")
+            if diff_raw:
+                diff_num = _parse_num(diff_raw)
+                if diff_num is not None:
+                    if code_name in ("FALLING", "LOWER_LIMIT") and diff_num > 0:
+                        diff_num = -diff_num
+                    change_str = f"{pct_str} ({diff_num:+.2f}pt)"
+                else:
+                    change_str = f"{pct_str} ({diff_raw}pt)"
+            else:
+                change_str = pct_str
+
+            print(f"[{code}] 모바일 API 지수 성공: {close_val} / {change_str}")
             return {"close": close_val, "change": change_str}
     except Exception as e:
-        print(f"[{code}] 지수 조회 오류: {e}")
+        print(f"[{code}] 모바일 API 지수 오류: {e}")
 
     return {"close": fallback_close, "change": fallback_change}
 
 
-def _extract_table_rows(html: str, market_label: str) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    table_matches = re.findall(
-        r"<table[^>]*class=[\"'][^\"']*type_2[^\"']*[\"'][^>]*>([\s\S]*?)</table>",
-        html,
-    )
-    if not table_matches:
-        table_matches = re.findall(r"<table[^>]*>([\s\S]*?)</table>", html)
-
-    for tbl_html in table_matches:
-        headers_raw = re.findall(r"<th[^>]*>([\s\S]*?)</th>", tbl_html)
-        headers = [_clean_html(h) for h in headers_raw]
-        if "종목명" not in headers:
-            continue
-
-        name_idx = headers.index("종목명")
-        prc_idx = next(
-            (i for i, h in enumerate(headers) if h in ("현재가", "체결가")), None
-        )
-        chg_idx = next(
-            (i for i, h in enumerate(headers) if h in ("등락률", "전일비")), None
-        )
-        amt_idx = next(
-            (i for i, h in enumerate(headers) if h in ("거래대금", "거래량")), None
-        )
-
-        tr_list = re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", tbl_html)
-        for tr in tr_list:
-            td_list = re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr)
-            if len(td_list) <= name_idx:
+def _fetch_naver_mobile_rank(rank_type: str, market: str, page_size: int = 20) -> list[dict[str, Any]]:
+    # rank_type: "quant" (거래상위) 또는 "up" (상승률상위)
+    # market: "KOSPI" 또는 "KOSDAQ"
+    url = f"https://m.stock.naver.com/api/stocks/{rank_type}/{market}?page=1&pageSize={page_size}"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp.raise_for_status()
+        data = resp.json()
+        items = data.get("stocks") if isinstance(data, dict) else []
+        results: list[dict[str, Any]] = []
+        for it in items or []:
+            name = str(it.get("stockName") or "").strip()
+            if not name:
                 continue
-
-            cells = [_clean_html(td) for td in td_list]
-            name = cells[name_idx]
-            if not name or name in ("N", "합계", "종목명", "None"):
-                continue
-
-            prc = (
-                _parse_num(cells[prc_idx])
-                if prc_idx is not None and prc_idx < len(cells)
-                else None
-            )
-            chg = (
-                _parse_num(cells[chg_idx])
-                if chg_idx is not None and chg_idx < len(cells)
-                else 0.0
-            )
-            amt = (
-                _parse_num(cells[amt_idx])
-                if amt_idx is not None and amt_idx < len(cells)
-                else 0.0
-            )
-
-            rows.append({
+            close_p = str(it.get("closePrice") or "").strip()
+            ratio = _parse_num(it.get("fluctuationsRatio"))
+            code_name = str(it.get("compareToPreviousPrice", {}).get("name") or "")
+            if ratio is not None and code_name in ("FALLING", "LOWER_LIMIT") and ratio > 0:
+                ratio = -ratio
+            amt = _parse_num(it.get("accumulatedTradingValue")) or 0.0
+            results.append({
                 "name": name,
-                "market": market_label,
-                "close": "" if prc is None else str(int(prc)),
-                "chg_rate": 0.0 if chg is None else chg,
-                "turnover": 0.0 if amt is None else amt,
+                "market": market,
+                "close": close_p,
+                "chg_rate": 0.0 if ratio is None else ratio,
+                "turnover": amt,
             })
-
-        if rows:
-            break
-
-    return rows
+        return results
+    except Exception as e:
+        print(f"[{market}/{rank_type}] 모바일 API 랭킹 오류: {e}")
+        return []
 
 
 def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
-    all_rows: list[dict[str, Any]] = []
-    for sosok, label in [(0, "KOSPI"), (1, "KOSDAQ")]:
-        for page in range(1, 5):
-            url = (
-                f"https://finance.naver.com/sise/sise_market_sum.naver"
-                f"?sosok={sosok}&page={page}"
-            )
-            try:
-                resp = requests.get(url, headers=HEADERS, timeout=15)
-                resp.raise_for_status()
-                resp.encoding = resp.apparent_encoding or "euc-kr"
-                part = _extract_table_rows(resp.text, label)
-                if not part:
-                    break
-                all_rows.extend(part)
-            except Exception as e:
-                print(f"[{label} p.{page}] 시세 수집 오류: {e}")
-                break
+    turnover_pool: list[dict[str, Any]] = []
+    gainer_pool: list[dict[str, Any]] = []
 
-    if not all_rows:
-        print("경고: 네이버 시세 목록이 비어 있습니다.")
-        return [], []
+    for mkt in ("KOSPI", "KOSDAQ"):
+        turnover_pool.extend(_fetch_naver_mobile_rank("quant", mkt, 20))
+        gainer_pool.extend(_fetch_naver_mobile_rank("up", mkt, 20))
 
-    dedup: dict[tuple[str, str], dict[str, Any]] = {}
-    for r in all_rows:
-        dedup[(r["name"], r["market"])] = r
-    rows_sorted = list(dedup.values())
-    print(f"총 시세 종목 수집 수: {len(rows_sorted)}개")
+    # 거래대금(백만 원 단위 등) 내림차순 정렬
+    turnover_dedup: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in turnover_pool:
+        turnover_dedup[(r["name"], r["market"])] = r
+    turn_sorted = sorted(turnover_dedup.values(), key=lambda x: x["turnover"], reverse=True)[:10]
 
-    turn_sorted = sorted(rows_sorted, key=lambda x: x["turnover"], reverse=True)[:10]
-    gain_sorted = sorted(rows_sorted, key=lambda x: x["chg_rate"], reverse=True)[:12]
+    # 등락률 내림차순 정렬 (ETF/ETN 단순 파생 제외하려면 기본 필터링 가능)
+    gainer_dedup: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in gainer_pool:
+        gainer_dedup[(r["name"], r["market"])] = r
+    gain_sorted = sorted(gainer_dedup.values(), key=lambda x: x["chg_rate"], reverse=True)[:12]
+
+    print(f"수집 완료 -> 거래대금 상위 {len(turn_sorted)}개, 상승률 상위 {len(gain_sorted)}개")
 
     def fmt(sub: list[dict[str, Any]]) -> list[dict[str, str]]:
         out: list[dict[str, str]] = []
         for r in sub:
             c = float(r["chg_rate"])
+            amt_num = float(r["turnover"])
+            amt_str = f"{int(amt_num):,}백만" if amt_num > 0 else "-"
             out.append({
                 "name": str(r["name"]),
                 "market": str(r["market"]),
                 "close": str(r["close"]),
                 "chg_rate": f"{c:+.2f}%",
-                "turnover": str(r["turnover"]),
+                "turnover": amt_str,
             })
         return out
 
@@ -256,7 +209,7 @@ def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
 
     for name, feed_url in RSS_FEEDS:
         try:
-            resp = requests.get(feed_url, headers=HEADERS, timeout=12)
+            resp = requests.get(feed_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
             resp.raise_for_status()
             root = ET.fromstring(resp.content)
             ch = root.find("channel")
@@ -309,12 +262,12 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
     prev_q_close = prev.get("kosdaqClose")
     fb_k = (
         str(prev_k_close)
-        if prev_k_close and str(prev_k_close) not in ("0", "0.00", "-")
+        if prev_k_close and str(prev_k_close) not in ("0", "0.00", "-", "조회 대기")
         else "-"
     )
     fb_q = (
         str(prev_q_close)
-        if prev_q_close and str(prev_q_close) not in ("0", "0.00", "-")
+        if prev_q_close and str(prev_q_close) not in ("0", "0.00", "-", "조회 대기")
         else "-"
     )
 
@@ -348,20 +301,25 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         seen_names.add(nm)
         pct_s = item.get("chg_rate", "+0.00%")
         num_c = _parse_num(pct_s) or 0.0
+        cats = ["turnover"]
+        if num_c >= 20.0:
+            cats.append("gainer")
+        if num_c >= 29.5:
+            cats.append("limit")
         stocks.append({
             "name": nm,
             "market": item.get("market", "KRX"),
             "pct": pct_s,
             "isUp": num_c >= 0,
-            "categories": ["turnover"],
-            "tags": ["거래대금 상위", item.get("market", "KRX")],
-            "summary": f"종가 {item.get('close', '-')} / 등락률 {pct_s}",
-            "reason": "거래대금 상위 종목군 포착",
-            "chart": "거래대금 상위 수급 유입",
-            "news": "장마감 시세 데이터 반영",
+            "categories": cats,
+            "tags": ["거래대금 상위", f"거래대금 {item.get('turnover', '-')}"],
+            "summary": f"종가 {item.get('close', '-')}원 · 거래대금 {item.get('turnover', '-')}",
+            "reason": f"거래대금 상위권({item.get('turnover', '-')}) 수급 집중",
+            "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
+            "news": "당일 거래대금 상위 종목",
         })
 
-    for item in raw.get("top_gainers", [])[:6]:
+    for item in raw.get("top_gainers", [])[:8]:
         nm = item.get("name", "")
         if not nm or nm in seen_names:
             continue
@@ -378,10 +336,10 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "isUp": num_c >= 0,
             "categories": cats,
             "tags": ["상승률 상위", item.get("market", "KRX")],
-            "summary": f"종가 {item.get('close', '-')} / 등락률 {pct_s}",
-            "reason": "당일 상승률 상위 종목군 포착",
-            "chart": "강세 흐름 지속 여부 확인",
-            "news": "장마감 시세 데이터 반영",
+            "summary": f"종가 {item.get('close', '-')}원 · 거래대금 {item.get('turnover', '-')}",
+            "reason": f"당일 상승률 상위({pct_s}) 강세",
+            "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
+            "news": "당일 상승률 상위 종목",
         })
 
     news_out = [
@@ -401,8 +359,8 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         "kospiChange": raw["kospiChange"],
         "kosdaqClose": raw["kosdaqClose"],
         "kosdaqChange": raw["kosdaqChange"],
-        "topTheme": prev.get("topTheme") or "거래대금·상승률 상위 수급 추적",
-        "moneyFlowSummary": prev.get("moneyFlowSummary") or "시세 및 마감뉴스 기준 수급 확인",
+        "topTheme": prev.get("topTheme") or "거래대금·상승률 상위 주도 수급",
+        "moneyFlowSummary": prev.get("moneyFlowSummary") or "거래대금 및 상승률 상위 종목군 중심 수급 이동",
         "stocks": stocks,
         "sectors": prev.get("sectors") or [],
         "news": news_out,
@@ -413,21 +371,15 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     client = genai.Client()
     prompt = f"""
 한국 증시 데이터({raw['dateLabel']})를 바탕으로 대시보드용 JSON을 작성하세요.
-규칙:
+중요 규칙:
 1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
-2. topTheme에는 핵심 주도 테마를 짧게 적고, moneyFlowSummary에는 자금 이동 경로를 간결히 적으세요.
-3. stocks에는 반드시 top_turnover(거래대금 상위)와 top_gainers(상승률 상위)에 있는 실제 종목들을 중심으로 8~15개 작성하세요. 거래대금 상위는 categories에 'turnover', 상승률 상위는 'gainer', 상한가(약 +29.5% 이상)는 'limit'를 포함하세요. 뉴스 기사에서만 나온 종목은 stocks가 아니라 news의 relatedStocks에 넣으세요.
-4. sectors에는 대장주 -> 후발주 흐름을 섹터별로 정리하세요.
-5. news에는 news_candidates 중 핵심 5~8개를 고르고, 각 뉴스에서 언급된 종목들을 relatedStocks 배열에 담으세요.
+2. stocks 배열에는 반드시 top_turnover와 top_gainers 목록에 있는 실제 종목만 넣고, 각 종목의 실제 chg_rate(등락률 %)를 정확히 pct에 넣으세요. 절대 0.00%로 임의 생성하지 마세요.
+3. 거래대금 상위 목록에 있으면 categories에 'turnover', 상승률 상위 목록에 있으면 'gainer', 등락률 +29.5% 이상이면 'limit'를 넣으세요.
+4. 뉴스 기사에서만 언급된 종목은 stocks에 넣지 말고 news의 relatedStocks 배열에 넣으세요.
+5. sectors에는 top_turnover와 top_gainers 종목들을 테마별로 묶어 대장주 -> 후발주 서열을 만드세요.
 
 원본 데이터:
 {json.dumps(raw, ensure_ascii=False, indent=2)}
-
-이전 참고:
-{json.dumps({
-    "topTheme": prev.get("topTheme", ""),
-    "moneyFlowSummary": prev.get("moneyFlowSummary", ""),
-}, ensure_ascii=False)}
 """
 
     parsed: dict[str, Any] | None = None
@@ -452,7 +404,7 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
             break
 
     if parsed is None:
-        print("Gemini 호출이 불안정하여 원본 시세·뉴스 기반 데이터로 저장합니다.")
+        print("Gemini 호출 실패로 원본 시세 데이터 기반 리포트를 저장합니다.")
         return _fallback_report(raw, prev)
 
     if raw["kospiClose"] and raw["kospiClose"] != "-":
@@ -462,6 +414,15 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
         parsed["kosdaqClose"] = raw["kosdaqClose"]
         parsed["kosdaqChange"] = raw["kosdaqChange"]
     parsed["dateLabel"] = raw["dateLabel"]
+
+    # 만약 AI가 stocks를 비웠거나 등락률이 전부 0이면 원본 시세 리스트로 안전하게 보강
+    valid_ai_stocks = [
+        s for s in parsed.get("stocks", [])
+        if s.get("name") and s.get("pct") not in ("0.00%", "+0.00%", "-0.00%", "")
+    ]
+    if len(valid_ai_stocks) < 4 and (raw.get("top_turnover") or raw.get("top_gainers")):
+        parsed["stocks"] = _fallback_report(raw, prev)["stocks"]
+
     return parsed
 
 
