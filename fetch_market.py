@@ -37,7 +37,11 @@ class StockItem(BaseModel):
     market: str
     pct: str
     isUp: bool
-    categories: list[str] = Field(description="turnover, gainer, limit, foreign, inst 중 해당 항목")
+    signalTag: str = Field(description="눌림·매집 선점, 수급 반전, 거래대금 주도, 급등·상한가 중 하나")
+    priceZone: str = Field(description="횡보·눌림 구간, 전고점 돌파 시도, 고점 안착 등 위치")
+    accumulationClue: str = Field(description="횡보/눌림 중 거래대금·체결강도, 프로그램 또는 연속 순매수 반전 단서")
+    playPlan: str = Field(description="트레이더 관점 진입·관망 기준 한 줄")
+    categories: list[str] = Field(description="turnover, gainer, limit, accumulation, foreign, inst 중 해당 항목")
     tags: list[str]
     summary: str
     reason: str
@@ -127,10 +131,10 @@ def fetch_index_info(
             else:
                 change_str = pct_str
 
-            print(f"[{code}] 모바일 API 지수 성공: {close_val} / {change_str}")
+            print(f"[{code}] 지수 조회 성공: {close_val} / {change_str}")
             return {"close": close_val, "change": change_str}
     except Exception as e:
-        print(f"[{code}] 모바일 API 지수 오류: {e}")
+        print(f"[{code}] 지수 조회 오류: {e}")
 
     return {"close": fallback_close, "change": fallback_change}
 
@@ -189,7 +193,7 @@ def _fetch_investor_top(investor_type: str, market: str, limit: int = 6) -> list
         return []
 
 
-def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], list[str], list[str]]:
+def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], list[dict[str, str]], list[str], list[str]]:
     turnover_pool: list[dict[str, Any]] = []
     gainer_pool: list[dict[str, Any]] = []
 
@@ -197,7 +201,6 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
         turnover_pool.extend(_fetch_naver_mobile_rank("quant", mkt, 20))
         gainer_pool.extend(_fetch_naver_mobile_rank("up", mkt, 20))
 
-    # quant가 비어 있으면 gainer_pool에서도 거래대금/거래량 상위 종목을 보완 추출
     combined_for_turn = turnover_pool if turnover_pool else gainer_pool
     turnover_dedup: dict[tuple[str, str], dict[str, Any]] = {}
     for idx, r in enumerate(combined_for_turn):
@@ -213,6 +216,14 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
         gainer_dedup[(r["name"], r["market"])] = r
     gain_sorted = sorted(gainer_dedup.values(), key=lambda x: x["chg_rate"], reverse=True)[:10]
 
+    # 가격 변동이 과열되지 않은(-3% ~ +12% 구간) 거래대금/관심 종목을 눌림·매집 선점 후보로 우선 분류
+    all_pool = list({(r["name"], r["market"]): r for r in (turnover_pool + gainer_pool)}.values())
+    acc_candidates = [
+        r for r in all_pool
+        if -3.5 <= float(r["chg_rate"]) <= 12.0 and float(r["turnover"]) > 0
+    ]
+    acc_sorted = sorted(acc_candidates, key=lambda x: x["turnover"], reverse=True)[:6]
+
     foreign_names: list[str] = []
     inst_names: list[str] = []
     for mkt in ("KOSPI", "KOSDAQ"):
@@ -223,27 +234,29 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
             if nm not in inst_names:
                 inst_names.append(nm)
 
-    print(
-        f"수집 완료 -> 거래대금 {len(turn_sorted)}개, 상승률 {len(gain_sorted)}개, "
-        f"외인 {len(foreign_names)}개, 기관 {len(inst_names)}개"
-    )
-
-    def fmt(sub: list[dict[str, Any]], is_turn: bool = False) -> list[dict[str, str]]:
+    def fmt_list(sub: list[dict[str, Any]], mode: str) -> list[dict[str, str]]:
         out: list[dict[str, str]] = []
         for idx, r in enumerate(sub):
             c = float(r["chg_rate"])
             amt_num = float(r["turnover"])
-            amt_str = f"{int(amt_num):,}백만" if amt_num >= 1000 else f"거래대금 상위 #{idx + 1}"
+            amt_str = f"{int(amt_num):,}백만" if amt_num >= 1000 else f"순위 #{idx + 1}"
             out.append({
                 "name": str(r["name"]),
                 "market": str(r["market"]),
                 "close": str(r["close"]),
                 "chg_rate": f"{c:+.2f}%",
-                "turnover": amt_str if is_turn else f"{c:+.2f}%",
+                "turnover": amt_str,
+                "pool": mode,
             })
         return out
 
-    return fmt(turn_sorted, is_turn=True), fmt(gain_sorted, is_turn=False), foreign_names[:6], inst_names[:6]
+    return (
+        fmt_list(turn_sorted, "turnover"),
+        fmt_list(gain_sorted, "gainer"),
+        fmt_list(acc_sorted, "accumulation"),
+        foreign_names[:6],
+        inst_names[:6],
+    )
 
 
 def fetch_news_items(is_weekend: bool) -> list[dict[str, str]]:
@@ -319,7 +332,7 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
     k_info = fetch_index_info("KOSPI", fb_k, str(prev.get("kospiChange") or ""))
     q_info = fetch_index_info("KOSDAQ", fb_q, str(prev.get("kosdaqChange") or ""))
 
-    top_turnover, top_gainers, foreign_top, inst_top = fetch_market_stocks()
+    top_turnover, top_gainers, acc_candidates, foreign_top, inst_top = fetch_market_stocks()
     news_list = fetch_news_items(is_wknd)
 
     return {
@@ -332,6 +345,7 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
         "kosdaqChange": q_info["change"],
         "top_turnover": top_turnover,
         "top_gainers": top_gainers,
+        "accumulation_candidates": acc_candidates,
         "foreign_top": foreign_top,
         "inst_top": inst_top,
         "news_candidates": news_list,
@@ -342,7 +356,32 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
     stocks: list[dict[str, Any]] = []
     seen_names: set[str] = set()
 
-    for item in raw.get("top_turnover", [])[:6]:
+    for item in raw.get("accumulation_candidates", [])[:4]:
+        nm = item.get("name", "")
+        if not nm or nm in seen_names:
+            continue
+        seen_names.add(nm)
+        pct_s = item.get("chg_rate", "+0.00%")
+        num_c = _parse_num(pct_s) or 0.0
+        stocks.append({
+            "name": nm,
+            "market": item.get("market", "KRX"),
+            "pct": pct_s,
+            "isUp": num_c >= 0,
+            "signalTag": "눌림·매집 선점",
+            "priceZone": "횡보·눌림 구간 수급 포착",
+            "accumulationClue": f"등락률 {pct_s} 대비 거래대금({item.get('turnover', '-')}) 유입",
+            "playPlan": "하방 지지 확인 및 체결강도·프로그램 동반 시 분할 접근",
+            "categories": ["accumulation", "turnover"],
+            "tags": ["매집·선점 후보", item.get("turnover", "거래대금")],
+            "summary": f"종가 {item.get('close', '-')}원 · {item.get('turnover', '')}",
+            "reason": f"과열 전 구간({pct_s})에서 거래대금 포착",
+            "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
+            "news": "눌림·매집 선점 후보군",
+            "peers": [],
+        })
+
+    for item in raw.get("top_turnover", [])[:5]:
         nm = item.get("name", "")
         if not nm or nm in seen_names:
             continue
@@ -359,8 +398,12 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "market": item.get("market", "KRX"),
             "pct": pct_s,
             "isUp": num_c >= 0,
+            "signalTag": "거래대금 주도",
+            "priceZone": "거래대금 상위 수급 구간",
+            "accumulationClue": f"거래대금 {item.get('turnover', '-')} 집중",
+            "playPlan": "분봉 고점·눌림 지지 구간 거래대금 유지력 체크",
             "categories": cats,
-            "tags": ["거래대금 상위", item.get("turnover", "거래대금 상위")],
+            "tags": ["거래대금 상위", item.get("turnover", "거래대금")],
             "summary": f"종가 {item.get('close', '-')}원 · {item.get('turnover', '')}",
             "reason": f"거래대금 상위권 수급 집중 ({pct_s})",
             "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
@@ -368,7 +411,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "peers": [],
         })
 
-    for item in raw.get("top_gainers", [])[:8]:
+    for item in raw.get("top_gainers", [])[:6]:
         nm = item.get("name", "")
         if not nm or nm in seen_names:
             continue
@@ -383,9 +426,13 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
             "market": item.get("market", "KRX"),
             "pct": pct_s,
             "isUp": num_c >= 0,
+            "signalTag": "급등·상한가" if num_c >= 29.5 else "상승률 상위",
+            "priceZone": "단기 강세·급등 구간",
+            "accumulationClue": f"상승률 {pct_s} 돌파 및 수급 유입",
+            "playPlan": "추격 매수보다 눌림목 반등·종가 안착 여부 확인",
             "categories": cats,
             "tags": ["상승률 상위", item.get("market", "KRX")],
-            "summary": f"종가 {item.get('close', '-')}원 · 등락률 {pct_s}",
+            "summary": f"종가 {item.get('close', '-')}원 · {pct_s}",
             "reason": f"당일 상승률 상위 ({pct_s}) 강세",
             "chart": f"종가 {item.get('close', '-')}원 ({pct_s})",
             "news": "당일 상승률 상위 종목",
@@ -409,9 +456,9 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         "kospiChange": raw["kospiChange"],
         "kosdaqClose": raw["kosdaqClose"],
         "kosdaqChange": raw["kosdaqChange"],
-        "topTheme": prev.get("topTheme") or "거래대금·상승률 상위 주도 수급",
-        "moneyFlowSummary": prev.get("moneyFlowSummary") or "거래대금 및 상승률 상위 종목군 중심 수급 이동",
-        "supplyNote": "실시간 초단위 외인·기관 순매수는 증권사(토스증권/HTS) 장중 잠정치(09:35 이후 순차 집계)로 확인하세요.",
+        "topTheme": prev.get("topTheme") or "거래대금·눌림 매집 및 주도 테마",
+        "moneyFlowSummary": prev.get("moneyFlowSummary") or "횡보·눌림 수급 선점 및 상위 종목 순환매",
+        "supplyNote": "가격 횡보·눌림 중 거래대금·체결강도 증가, 프로그램 순매수 유입, 연속 순매수 반전 여부를 실전 호가·수급 잠정치로 함께 확인하세요.",
         "foreignTop": raw.get("foreign_top") or prev.get("foreignTop") or [],
         "instTop": raw.get("inst_top") or prev.get("instTop") or [],
         "stocks": stocks if stocks else (prev.get("stocks") or []),
@@ -423,13 +470,13 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
 def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     client = genai.Client()
     prompt = f"""
-한국 증시 데이터({raw['dateLabel']})를 바탕으로 대시보드용 JSON을 작성하세요.
+한국 증시 데이터({raw['dateLabel']})를 바탕으로 단기 트레이더용 대시보드 JSON을 작성하세요.
 규칙:
 1. kospiClose, kospiChange, kosdaqClose, kosdaqChange는 제공된 원본 값을 그대로 유지하세요.
-2. stocks 배열에는 반드시 top_turnover와 top_gainers 목록에 있는 실제 종목을 포함하고, top_turnover 종목은 반드시 categories에 'turnover'를 넣으세요. top_gainers는 'gainer', +29.5% 이상은 'limit'를 넣으세요.
-3. 각 종목의 실제 chg_rate를 pct에 그대로 넣으세요.
-4. foreignTop과 instTop은 제공된 foreign_top, inst_top 목록을 우선 반영하고, 비어 있으면 수급·거래대금 상위 종목 중 주요 종목을 3~5개 적어주세요.
-5. 뉴스 기사에서만 나온 종목은 stocks에 넣지 말고 news의 relatedStocks에 넣으세요.
+2. stocks 배열에는 accumulation_candidates(눌림·매집 선점 후보), top_turnover(거래대금 상위), top_gainers(상승률 상위)의 실제 종목을 포함하고, 각 종목의 실제 chg_rate를 pct에 넣으세요.
+3. categories에는 거래대금 상위는 'turnover', 상승률 상위는 'gainer', +29.5% 이상은 'limit', accumulation_candidates는 'accumulation'을 넣으세요.
+4. 각 종목마다 signalTag(눌림·매집 선점/수급 반전/거래대금 주도/급등·상한가), priceZone(가격 위치), accumulationClue(거래대금·체결강도·프로그램·연속 순매수 반전 관점 단서), playPlan(진입·관망 기준)을 간결하고 실전적으로 작성하세요.
+5. 뉴스 기사에서만 나온 종목은 stocks가 아니라 news의 relatedStocks에 넣으세요.
 6. sectors에는 주요 테마·섹터별 대장주 -> 후발주 서열을 items에 정리하세요.
 
 원본 데이터:
@@ -478,28 +525,40 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 
     parsed["dateLabel"] = raw["dateLabel"]
 
-    # 거래대금 상위 종목이 최소 3개 이상 'turnover' 카테고리를 갖도록 보장
     turn_names = {x["name"] for x in raw.get("top_turnover", [])}
+    acc_names = {x["name"] for x in raw.get("accumulation_candidates", [])}
     stocks_list = parsed.get("stocks") or []
-    for st in stocks_list:
-        cats = st.get("categories") or []
-        if st.get("name") in turn_names and "turnover" not in cats:
-            cats.append("turnover")
-            st["categories"] = cats
 
-    has_turnover = any("turnover" in (s.get("categories") or []) for s in stocks_list)
-    if not has_turnover and fb.get("stocks"):
+    for st in stocks_list:
+        cats = list(st.get("categories") or [])
+        nm = st.get("name")
+        if nm in turn_names and "turnover" not in cats:
+            cats.append("turnover")
+        if nm in acc_names and "accumulation" not in cats:
+            cats.append("accumulation")
+        st["categories"] = cats
+        if not st.get("signalTag"):
+            st["signalTag"] = "눌림·매집 선점" if "accumulation" in cats else "거래대금 주도"
+        if not st.get("priceZone"):
+            st["priceZone"] = "횡보·눌림 구간" if "accumulation" in cats else "상위 수급 구간"
+        if not st.get("accumulationClue"):
+            st["accumulationClue"] = "거래대금·체결강도 및 수급 전환 여부 확인"
+        if not st.get("playPlan"):
+            st["playPlan"] = "지지 확인 후 분할 진입 및 호가·수급 체크"
+
+    if not any("turnover" in (s.get("categories") or []) for s in stocks_list) and fb.get("stocks"):
         existing_names = {s.get("name") for s in stocks_list}
         for fb_st in fb["stocks"]:
-            if "turnover" in (fb_st.get("categories") or []) and fb_st.get("name") not in existing_names:
+            if fb_st.get("name") not in existing_names:
                 stocks_list.insert(0, fb_st)
                 existing_names.add(fb_st.get("name"))
+
     parsed["stocks"] = stocks_list if stocks_list else fb.get("stocks", [])
 
     if not parsed.get("foreignTop"):
-        parsed["foreignTop"] = fb.get("foreignTop") or [s.get("name") for s in parsed["stocks"][:4]]
+        parsed["foreignTop"] = fb.get("foreignTop") or []
     if not parsed.get("instTop"):
-        parsed["instTop"] = fb.get("instTop") or [s.get("name") for s in parsed["stocks"][1:5]]
+        parsed["instTop"] = fb.get("instTop") or []
     if not parsed.get("supplyNote"):
         parsed["supplyNote"] = fb["supplyNote"]
     if not parsed.get("news") and fb.get("news"):
