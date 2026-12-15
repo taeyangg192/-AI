@@ -283,4 +283,409 @@
 
     function renderStocks() {
       const grid = document.getElementById('stockGrid');
-      const allStocks = get
+      const allStocks = getAllStocks();
+      let stocks = [...allStocks];
+
+      if (currentFilter === 'accumulation') {
+        const filtered = stocks.filter(
+          s => (Array.isArray(s.categories) && s.categories.includes('accumulation')) ||
+               (Math.abs(parseChangeNumber(s.change)) <= 12 && (s.isVolumeTop || (Array.isArray(s.categories) && s.categories.includes('turnover'))))
+        );
+        stocks = filtered.length > 0 ? filtered : allStocks.filter(s => Math.abs(parseChangeNumber(s.change)) <= 15);
+      } else if (currentFilter === 'volume') {
+        const filtered = stocks.filter(
+          s => s.isVolumeTop || (Array.isArray(s.categories) && s.categories.includes('turnover'))
+        );
+        stocks = filtered.length > 0 ? filtered : allStocks.slice(0, 6);
+      } else if (currentFilter === 'gainer') {
+        stocks = stocks.filter(
+          s => parseChangeNumber(s.change) >= 15 || (Array.isArray(s.categories) && s.categories.includes('gainer'))
+        );
+      } else if (currentFilter === 'limit') {
+        stocks = stocks.filter(
+          s => s.isLimitUp || parseChangeNumber(s.change) >= 29.5 || (Array.isArray(s.categories) && s.categories.includes('limit'))
+        );
+      }
+
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        stocks = stocks.filter(s =>
+          String(s.name || '').toLowerCase().includes(q) ||
+          String(s.sector || '').toLowerCase().includes(q) ||
+          String(s.accumulationClue || '').toLowerCase().includes(q) ||
+          String(s.priceZone || '').toLowerCase().includes(q)
+        );
+      }
+
+      const allBtn = document.getElementById('allFilterBtn');
+      if (allBtn) allBtn.textContent = `전체 (${allStocks.length})`;
+
+      if (stocks.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-slate-300">표시할 종목이 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = stocks.map(stock => {
+        const numChange = parseChangeNumber(stock.change);
+        const isUp = stock.isUp !== undefined ? Boolean(stock.isUp) : numChange >= 0;
+        const pctLabel = stock.pct && String(stock.pct).trim()
+          ? String(stock.pct).trim()
+          : `${numChange >= 0 ? '+' : ''}${numChange.toFixed(2)}%`;
+        const isLimit = Boolean(stock.isLimitUp) || numChange >= 29.5;
+        const isAcc = Array.isArray(stock.categories) && stock.categories.includes('accumulation');
+
+        const badgeBg = isLimit
+          ? 'bg-krUp text-white'
+          : isUp
+            ? 'bg-krUp/20 text-krUp border border-krUp/40'
+            : 'bg-krDown/20 text-krDown border border-krDown/40';
+
+        const sigLabel = stock.signalTag || (isAcc ? '눌림·매집 선점' : isLimit ? '상한가' : '수급·시세');
+        const sigStyle = isAcc
+          ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
+          : 'bg-rose-500/20 text-rose-200 border border-rose-500/40';
+
+        return `
+          <article
+            onclick="openStockModal('${stock.id}')"
+            class="glass-panel rounded-2xl p-4 hover:bg-bgHover hover:border-slate-500 transition cursor-pointer flex flex-col justify-between gap-2.5"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200">${stock.market || 'KRX'}</span>
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded ${sigStyle}">${sigLabel}</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mt-1.5 truncate">${stock.name}</h3>
+                <div class="text-xs sm:text-sm text-rose-300 font-bold truncate">${stock.sector || ''} · ${stock.priceZone || ''}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="inline-block px-2.5 py-1 rounded-xl text-sm font-extrabold font-mono ${badgeBg}">${pctLabel}</span>
+                <div class="text-xs text-slate-300 mt-1 font-medium">${stock.volumeText || ''}</div>
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-borderSubtle space-y-1 text-xs sm:text-sm">
+              <div class="text-amber-100 line-clamp-1"><span class="font-extrabold text-amber-300">단서:</span> ${stock.accumulationClue || '-'}</div>
+              <div class="text-slate-200 line-clamp-1"><span class="font-extrabold text-slate-300">공략:</span> ${stock.playPlan || '-'}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSectors() {
+      const container = document.getElementById('sectorContainer');
+      if (!Array.isArray(SECTORS_DATA) || SECTORS_DATA.length === 0) {
+        container.innerHTML = `<div class="text-sm text-slate-300">섹터 서열 데이터 대기 중</div>`;
+        return;
+      }
+
+      container.innerHTML = SECTORS_DATA.slice(0, 4).map(sec => `
+        <div class="p-3.5 rounded-xl bg-[#0e1320] border border-borderSubtle space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-white truncate">${sec.title}</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 shrink-0">${sec.badge || '서열'}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${(sec.items || []).map(stName => {
+              const pureName = String(stName).split(' ')[0];
+              return `<button onclick="openStockByName('${pureName.replace(/'/g, "\\'")}')" class="text-xs font-bold px-2.5 py-1 rounded bg-[#182032] hover:bg-rose-600/25 hover:text-rose-200 text-white border border-slate-600">${stName}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNews() {
+      const container = document.getElementById('newsContainer');
+      if (!Array.isArray(NEWS_DATA) || NEWS_DATA.length === 0) {
+        container.innerHTML = `<div class="text-sm text-slate-300">마감뉴스 대기 중</div>`;
+        return;
+      }
+
+      container.innerHTML = NEWS_DATA.slice(0, 6).map(item => {
+        const mentioned = Array.isArray(item.relatedStocks) ? item.relatedStocks.filter(Boolean) : [];
+        return `
+          <div class="p-3.5 rounded-xl bg-[#0e1320] border border-borderSubtle space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 font-bold">${item.category || '마감뉴스'}</span>
+              <span>${item.source || ''}</span>
+            </div>
+            <div class="text-sm font-extrabold text-white leading-snug">${item.title}</div>
+            ${mentioned.length ? `
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${mentioned.map(st => `<span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">${st}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setStockFilter(filterKey) {
+      currentFilter = filterKey;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filterKey) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900';
+        } else if (btn.dataset.filter === 'accumulation') {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-bgCard text-amber-300 hover:bg-bgHover border border-amber-500/40';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-bgCard text-slate-200 hover:bg-bgHover border border-borderSubtle';
+        }
+      });
+      renderStocks();
+    }
+
+    function openStockByName(name) {
+      const found = getAllStocks().find(s => s.name === name);
+      if (found) openStockModal(found.id);
+      else showToast(`${name} 상세 카드 정보가 없습니다.`);
+    }
+
+    function openStockModal(stockId) {
+      const stock = getAllStocks().find(s => s.id === stockId);
+      if (!stock) return;
+
+      const numChange = parseChangeNumber(stock.change);
+      const isUp = stock.isUp !== undefined ? Boolean(stock.isUp) : numChange >= 0;
+      const pctLabel = stock.pct && String(stock.pct).trim()
+        ? String(stock.pct).trim()
+        : `${numChange >= 0 ? '+' : ''}${numChange.toFixed(2)}%`;
+
+      document.getElementById('modalMarketBadge').textContent = stock.market || 'KRX';
+      document.getElementById('modalTitle').textContent = stock.name;
+
+      const badge = document.getElementById('modalChangeBadge');
+      badge.textContent = pctLabel;
+      badge.className = `px-2.5 py-0.5 rounded-lg text-sm font-extrabold font-mono ${
+        isUp ? 'bg-krUp/20 text-krUp' : 'bg-krDown/20 text-krDown'
+      }`;
+
+      document.getElementById('modalSector').textContent = `${stock.sector || '주요 종목'} · ${stock.priceZone || ''}`;
+      document.getElementById('modalSupply').textContent = stock.accumulationClue || '';
+
+      const lines = [];
+      if (stock.playPlan) lines.push(`공략: ${stock.playPlan}`);
+      if (Array.isArray(stock.catalyst)) stock.catalyst.forEach(c => lines.push(c));
+      document.getElementById('modalCatalyst').innerHTML = lines.map(l => `<p>• ${l}</p>`).join('');
+      document.getElementById('modalChartFlow').textContent = stock.chartFlow || stock.chart || '-';
+
+      const peersBox = document.getElementById('modalPeers');
+      peersBox.innerHTML = Array.isArray(stock.peers) && stock.peers.length
+        ? stock.peers.map(p => `<button onclick="openStockByName('${String(p).replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#182032] hover:bg-rose-600/25 text-white border border-slate-600">${p} →</button>`).join('')
+        : `<span class="text-xs text-slate-400">연관 종목 없음</span>`;
+
+      const modal = document.getElementById('stockModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStockModal() {
+      const modal = document.getElementById('stockModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('stockModal').addEventListener('click', (e) => {
+      if (e.target.id === 'stockModal') closeStockModal();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderStocks();
+    });
+
+    function handleManualAdd(e) {
+      e.preventDefault();
+      const name = document.getElementById('mName').value.trim();
+      const change = parseFloat(document.getElementById('mChange').value);
+      const sector = document.getElementById('mSector').value.trim();
+      const clue = document.getElementById('mCatalyst').value.trim();
+
+      customStocks.unshift({
+        id: 'custom_' + Date.now(),
+        name,
+        market: 'KRX',
+        change,
+        isUp: change >= 0,
+        isLimitUp: change >= 29.5,
+        isVolumeTop: true,
+        signalTag: '눌림·매집 선점',
+        priceZone: '관심 구간',
+        accumulationClue: clue,
+        playPlan: '지지 확인 후 분할 접근',
+        categories: ['accumulation', 'turnover'],
+        volumeText: '직접 추가',
+        sector,
+        catalyst: [clue],
+        chartFlow: clue,
+        peers: [],
+        isCustom: true
+      });
+      localStorage.setItem('custom_stocks_v1', JSON.stringify(customStocks));
+      e.target.reset();
+      renderStocks();
+      showToast(`'${name}' 추가 완료`);
+    }
+
+    function parseMemoToStocks() {
+      const raw = document.getElementById('rawMarketInput').value.trim();
+      if (!raw) return;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = lines.map((line, idx) => {
+        const m = line.match(/([+-]?\d+(?:\.\d+)?)\s*%/);
+        const chg = m ? parseFloat(m[1]) : 0;
+        const nm = line.replace(/([+-]?\d+(?:\.\d+)?)\s*%/, '').trim().split(/\s+/)[0] || `종목${idx + 1}`;
+        return {
+          id: `memo_${Date.now()}_${idx}`,
+          name: nm,
+          market: 'KRX',
+          change: chg,
+          isUp: chg >= 0,
+          isLimitUp: chg >= 29.5,
+          isVolumeTop: false,
+          signalTag: '눌림·매집 선점',
+          priceZone: '메모 지정 구간',
+          accumulationClue: line,
+          playPlan: '수급·체결강도 확인 후 접근',
+          categories: ['accumulation'],
+          volumeText: '메모 추가',
+          sector: '관심 테마',
+          catalyst: [line],
+          chartFlow: line,
+          peers: [],
+          isCustom: true
+        };
+      });
+      customStocks = [...parsed, ...customStocks];
+      localStorage.setItem('custom_stocks_v1', JSON.stringify(customStocks));
+      document.getElementById('rawMarketInput').value = '';
+      document.getElementById('aiStatusBox').textContent = `${parsed.length}개 추가됨`;
+      renderStocks();
+      showToast(`${parsed.length}개 종목 추가 완료`);
+    }
+
+    function formatIndexChangeDisplay(changeText) {
+      const raw = String(changeText || '').trim();
+      if (!raw) return '-';
+      if (raw.includes('▲') || raw.includes('▼')) return raw;
+      if (raw.startsWith('+') || raw.includes('상승')) return `▲ ${raw}`;
+      if (raw.startsWith('-') || raw.includes('하락')) return `▼ ${raw}`;
+      return raw;
+    }
+
+    function applyIndexColorClass(el, changeText) {
+      el.classList.remove('text-krUp', 'text-krDown', 'text-slate-200');
+      const raw = String(changeText || '');
+      if (raw.includes('+') || raw.includes('▲') || raw.includes('상승')) el.classList.add('text-krUp');
+      else if (raw.includes('-') || raw.includes('▼') || raw.includes('하락')) el.classList.add('text-krDown');
+      else el.classList.add('text-slate-200');
+    }
+
+    async function loadExternalData(notify = false) {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return;
+
+        if (data.dateLabel) {
+          document.getElementById('headerSessionBadge').textContent = String(data.dateLabel).trim();
+        }
+        if (data.kospiClose && data.kospiClose !== '-') {
+          document.getElementById('kospiCloseVal').textContent = data.kospiClose;
+        }
+        if (data.kospiChange) {
+          const el = document.getElementById('kospiChangeVal');
+          el.textContent = formatIndexChangeDisplay(data.kospiChange);
+          applyIndexColorClass(el, data.kospiChange);
+        }
+        if (data.kosdaqClose && data.kosdaqClose !== '-') {
+          document.getElementById('kosdaqCloseVal').textContent = data.kosdaqClose;
+        }
+        if (data.kosdaqChange) {
+          const el = document.getElementById('kosdaqChangeVal');
+          el.textContent = formatIndexChangeDisplay(data.kosdaqChange);
+          applyIndexColorClass(el, data.kosdaqChange);
+        }
+        if (data.topTheme) document.getElementById('topThemeVal').textContent = data.topTheme;
+        if (data.moneyFlowSummary) document.getElementById('moneyFlowVal').textContent = data.moneyFlowSummary;
+        if (data.supplyNote) document.getElementById('supplyNoteText').textContent = data.supplyNote;
+
+        FOREIGN_TOP = Array.isArray(data.foreignTop) ? data.foreignTop.filter(Boolean) : [];
+        INST_TOP = Array.isArray(data.instTop) ? data.instTop.filter(Boolean) : [];
+        renderInvestorChips();
+
+        if (Array.isArray(data.stocks) && data.stocks.length > 0) {
+          const mapped = data.stocks
+            .filter(st => st && st.name)
+            .map((st, idx) => {
+              const cats = Array.isArray(st.categories) ? st.categories : [];
+              const pctStr = st.pct ? String(st.pct).trim() : '';
+              const numChg = parseChangeNumber(pctStr);
+              const isUp = st.isUp !== undefined ? Boolean(st.isUp) : numChg >= 0;
+              const tagsArr = Array.isArray(st.tags) ? st.tags.filter(Boolean) : [];
+              const catList = [];
+              if (st.reason) catList.push(String(st.reason).trim());
+              if (st.news) catList.push(String(st.news).trim());
+              if (!catList.length && st.summary) catList.push(String(st.summary).trim());
+
+              return {
+                id: `ext_${idx}_${String(st.name).trim()}`,
+                name: String(st.name).trim(),
+                market: st.market || 'KRX',
+                pct: pctStr,
+                change: numChg,
+                isUp,
+                isLimitUp: cats.includes('limit') || numChg >= 29.5,
+                isVolumeTop: cats.includes('turnover') || idx < 4,
+                signalTag: st.signalTag || '',
+                priceZone: st.priceZone || '',
+                accumulationClue: st.accumulationClue || '',
+                playPlan: st.playPlan || '',
+                categories: cats,
+                volumeText: tagsArr.join(' · ') || st.summary || '',
+                sector: tagsArr[0] || '주도 종목',
+                catalyst: catList.length ? catList : ['최신 시세 반영'],
+                chartFlow: st.chart || '',
+                peers: Array.isArray(st.peers) ? st.peers.filter(Boolean) : [],
+                isCustom: false
+              };
+            });
+          if (mapped.length) {
+            INITIAL_STOCKS.splice(0, INITIAL_STOCKS.length, ...mapped);
+            renderStocks();
+          }
+        }
+
+        if (Array.isArray(data.sectors) && data.sectors.length > 0) {
+          SECTORS_DATA = data.sectors.filter(s => s && s.title && Array.isArray(s.items) && s.items.length);
+          renderSectors();
+        }
+
+        if (Array.isArray(data.news) && data.news.length > 0) {
+          NEWS_DATA = data.news.filter(n => n && n.title);
+          renderNews();
+        }
+
+        if (notify) showToast('최신 데이터 반영 완료');
+      } catch (e) {
+        console.log(e);
+      }
+    }
+
+    function manualRefresh() {
+      loadExternalData(true);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderInvestorChips();
+      renderStocks();
+      renderSectors();
+      renderNews();
+      loadExternalData(false);
+    });
+  </script>
+</body>
+</html>
