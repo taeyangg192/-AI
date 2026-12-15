@@ -101,7 +101,7 @@
           id="dateSelect"
           class="px-3 py-1.5 text-xs sm:text-sm font-semibold bg-[#181e2c] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500 cursor-pointer"
         >
-          <option id="latestDateOption" value="2026-12-15">2026년 12월 15일 (화) 장마감</option>
+          <option id="latestDateOption" value="latest">최신 장마감 리포트</option>
           <option value="custom">사용자 추가 리포트 (누적)</option>
         </select>
 
@@ -117,7 +117,7 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- 상단: 코스피 · 코스닥 지수 & 핵심 주도 테마 -->
+    <!-- 상단 지수 & 핵심 주도 테마 -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="glass-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
         <div class="flex items-center justify-between">
@@ -125,11 +125,11 @@
           <span id="kospiTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-mono">코스피 지수</span>
         </div>
         <div class="mt-2 flex items-baseline gap-2.5">
-          <span id="kospiCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">조회 대기</span>
+          <span id="kospiCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">확인 중</span>
           <span id="kospiChangeVal" class="text-sm font-bold font-mono text-slate-300 flex items-center">-</span>
         </div>
         <p id="kospiSummaryText" class="mt-2.5 text-xs text-slate-400 leading-relaxed">
-          거래대금·수급 흐름과 지수 추이를 확인합니다.
+          거래대금 상위 대형주와 지수 수급 흐름을 확인합니다.
         </p>
       </div>
 
@@ -139,11 +139,11 @@
           <span id="kosdaqTurnoverBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-krUp/15 text-krUp font-mono font-semibold">코스닥 지수</span>
         </div>
         <div class="mt-2 flex items-baseline gap-2.5">
-          <span id="kosdaqCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">조회 대기</span>
+          <span id="kosdaqCloseVal" class="text-2xl sm:text-3xl font-extrabold font-mono text-white">확인 중</span>
           <span id="kosdaqChangeVal" class="text-sm font-bold font-mono text-slate-300 flex items-center">-</span>
         </div>
         <p id="kosdaqSummaryText" class="mt-2.5 text-xs text-slate-400 leading-relaxed">
-          중소형 테마 및 성장주 수급 강도를 확인합니다.
+          상승률 상위 주도 테마 및 중소형주 수급 강도를 확인합니다.
         </p>
       </div>
 
@@ -153,8 +153,8 @@
           <span id="flowCountBadge" class="text-[11px] px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-semibold">주도 테마 & 수급</span>
         </div>
         <div class="mt-2">
-          <div id="topThemeVal" class="text-lg sm:text-xl font-extrabold text-white">AI·사이버보안 & 제약·바이오</div>
-          <div id="moneyFlowVal" class="text-xs text-slate-300 mt-1">대형주 → 주도 테마·순환매 수급 이동</div>
+          <div id="topThemeVal" class="text-lg sm:text-xl font-extrabold text-white">거래대금·상승률 주도 테마</div>
+          <div id="moneyFlowVal" class="text-xs text-slate-300 mt-1">대장주 → 후발주 순환매 수급 흐름</div>
         </div>
         <div id="themeTagsContainer" class="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
           <span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30">#거래대금 상위</span>
@@ -164,7 +164,7 @@
       </div>
     </section>
 
-    <!-- 탭 네비게이션 -->
+    <!-- 탭 메뉴 -->
     <nav class="flex overflow-x-auto gap-2 pb-1 border-b border-borderSubtle">
       <button
         data-tab="top-stocks"
@@ -196,7 +196,7 @@
       </button>
     </nav>
 
-    <!-- TAB 1 (위쪽): 거래대금 & 상승률 상위종목 중심 -->
+    <!-- 위쪽 섹션 1: 거래대금 & 상승률 상위종목 -->
     <section id="tab-top-stocks" class="tab-content space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-1.5">
@@ -205,25 +205,25 @@
           <button onclick="setStockFilter('gainer')" data-filter="gainer" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🚀 상승률 상위 (+20%↑)</button>
           <button onclick="setStockFilter('limit')" data-filter="limit" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-bgCard text-slate-300 hover:bg-bgHover border border-borderSubtle transition">🔺 상한가 달성</button>
         </div>
-        <span class="text-xs text-slate-400">💡 거래대금·상승률 상위 종목 카드를 클릭하면 <strong class="text-slate-200">차트 흐름 · 뉴스 · 연관 종목</strong> 상세창이 열립니다.</span>
+        <span class="text-xs text-slate-400">💡 카드를 클릭하면 <strong class="text-slate-200">수급·재료·연관 종목</strong> 상세창이 열립니다.</span>
       </div>
 
       <div id="stockGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- TAB 2: 섹터별 동반 급등주 (대장주 vs 후발주) -->
+    <!-- 섹션 2: 섹터별 동반 급등주 (대장주 vs 후발주) -->
     <section id="tab-sector-map" class="tab-content hidden space-y-5">
       <div class="glass-panel rounded-2xl p-4 sm:p-5 border-l-4 border-l-krUp">
         <h2 class="text-base sm:text-lg font-extrabold text-white">오늘 돈의 이동 경로 (Sector Money Flow)</h2>
         <p id="sectorBannerDesc" class="text-xs sm:text-sm text-slate-400 mt-1">
-          주도 테마·섹터별 대장주와 동반 강세·후발주 서열을 한눈에 확인합니다.
+          주도 테마·섹터별 대장주와 동반 강세·후발주 서열을 확인합니다.
         </p>
       </div>
 
       <div id="sectorContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
     </section>
 
-    <!-- TAB 3: 핵심 공략 후보군 & 체크리스트 -->
+    <!-- 섹션 3: 공략 후보군 & 수급 체크리스트 -->
     <section id="tab-tomorrow-plan" class="tab-content hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-4">
@@ -240,7 +240,7 @@
               <h3 class="text-base font-extrabold text-white">📱 토스증권 실전 수급 체크법</h3>
               <button onclick="resetChecklist()" class="text-[11px] text-slate-400 hover:text-white underline">초기화</button>
             </div>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+            <p id="supplyNoteText" class="text-xs text-slate-400 mb-4 leading-relaxed">
               장중 <strong class="text-rose-400">09:30~35분</strong>부터 첫 실시간 잠정치가 찍히므로 호가창과 수급 강도를 함께 확인합니다.
             </p>
             <div id="checklistItems" class="space-y-2.5"></div>
@@ -249,7 +249,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: 새 시황 추가 / 메모 등록 -->
+    <!-- 섹션 4: 새 시황 추가 / 메모 등록 -->
     <section id="tab-ai-analyzer" class="tab-content hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="glass-panel rounded-2xl p-5 space-y-4 border border-rose-500/30">
@@ -266,7 +266,7 @@
             <textarea
               id="rawMarketInput"
               rows="6"
-              placeholder="예시:&#10;한화에어로스페이스 +8.5% 폴란드 K9 추가 계약 기대감&#10;알테오젠 +8.42% 바이오 순환매 수급 유입"
+              placeholder="예시:&#10;한화에어로스페이스 +8.5% 방산 수주 모멘텀&#10;알테오젠 +8.42% 바이오 순환매 수급 유입"
               class="w-full p-3 text-xs sm:text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-rose-500"
             ></textarea>
           </div>
@@ -297,8 +297,8 @@
               <div>
                 <label class="block text-xs font-semibold text-slate-400 mb-1">시장 구분</label>
                 <select id="mMarket" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500">
-                  <option value="코스닥">코스닥</option>
-                  <option value="코스피">코스피</option>
+                  <option value="KOSDAQ">KOSDAQ</option>
+                  <option value="KOSPI">KOSPI</option>
                 </select>
               </div>
             </div>
@@ -310,13 +310,13 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-400 mb-1">테마 / 섹터 *</label>
-                <input required id="mSector" type="text" placeholder="예: AI·사이버보안" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
+                <input required id="mSector" type="text" placeholder="예: 주도 테마" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-slate-400 mb-1">핵심 상승 재료 및 뉴스 *</label>
-              <input required id="mCatalyst" type="text" placeholder="예: 보안 이슈 부각 및 수급 유입" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
+              <input required id="mCatalyst" type="text" placeholder="예: 거래대금·수급 유입" class="w-full px-3 py-2 text-xs bg-[#0b0e14] border border-borderSubtle rounded-xl text-white focus:outline-none focus:border-rose-500" />
             </div>
 
             <div>
@@ -343,21 +343,22 @@
     <section id="closing-news-section" class="glass-panel rounded-2xl p-5 space-y-4 border-t-2 border-t-sky-500/50">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">CLOSING NEWS & MENTIONED STOCKS</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">CLOSING NEWS & RELATED STOCKS</span>
           <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">📰 장 마감 뉴스 & 뉴스 언급 관련 종목</h2>
         </div>
-        <span class="text-xs text-slate-400">위쪽 거래대금·상승률 종목과 분리된 뉴스 브리핑 칸</span>
+        <span class="text-xs text-slate-400">위쪽 거래대금·상승률 종목과 별도 분리된 뉴스 섹션</span>
       </div>
       <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
   </main>
 
+  <!-- 종목 상세 모달 -->
   <div id="stockModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="glass-panel w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
       <div class="px-5 py-4 bg-[#161c2b] border-b border-borderSubtle flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span id="modalMarketBadge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">코스닥</span>
+          <span id="modalMarketBadge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-800 text-slate-300">KRX</span>
           <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-white">종목명</h3>
           <span id="modalChangeBadge" class="px-2.5 py-0.5 rounded-lg text-sm font-extrabold font-mono bg-krUp/20 text-krUp">+0.00%</span>
         </div>
@@ -371,7 +372,7 @@
       <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-[#0d111a] p-4 rounded-xl border border-borderSubtle">
           <div class="space-y-2">
-            <div class="text-xs text-slate-400">소속 섹터 · 테마</div>
+            <div class="text-xs text-slate-400">소속 섹터 · 태그</div>
             <div id="modalSector" class="text-sm font-bold text-rose-400">주요 종목</div>
             <div class="text-xs text-slate-400 pt-1">수급 주체 및 특징</div>
             <div id="modalSupply" class="text-xs font-semibold text-slate-200">수급 동향 반영</div>
@@ -386,7 +387,7 @@
         </div>
 
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">📰 핵심 재료 및 주요 뉴스</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">📰 핵심 재료 및 요약</h4>
           <div id="modalCatalyst" class="p-3.5 rounded-xl bg-[#161b29] border border-borderSubtle text-xs sm:text-sm text-slate-200 leading-relaxed space-y-1.5"></div>
         </div>
 
@@ -406,36 +407,8 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs sm:text-sm font-semibold text-white shadow-xl"></div>
 
   <script>
-    const INITIAL_STOCKS = [
-      {
-        id: 'default_top_1',
-        name: '삼성전자',
-        market: 'KOSPI',
-        change: 0,
-        isLimitUp: false,
-        isVolumeTop: true,
-        volumeText: '거래대금 상위 후보',
-        sector: '반도체·대형주',
-        role: '지수 대표주',
-        supply: '시세 업데이트 대기',
-        catalyst: ['워크플로 실행 후 당일 거래대금·상승률 상위 종목으로 갱신됩니다.'],
-        chartFlow: '장마감 시세 데이터 반영 대기',
-        chartPoints: [45, 50, 52, 55, 58, 60],
-        peers: ['SK하이닉스']
-      }
-    ];
-
-    let SECTORS_DATA = [
-      {
-        title: '주도 테마 & 섹터 서열',
-        badge: '대장주 → 후발주',
-        summary: '거래대금·상승률 상위 종목과 테마 흐름을 기준으로 대장주 및 후발주 서열을 정리합니다.',
-        tiers: [
-          { label: '주요 서열', stocks: ['워크플로 실행 후 업데이트'] }
-        ]
-      }
-    ];
-
+    const INITIAL_STOCKS = [];
+    let SECTORS_DATA = [];
     let NEWS_DATA = [];
 
     const WATCHLIST_DATA = [
@@ -492,11 +465,11 @@
       let stocks = getAllStocks();
 
       if (currentFilter === 'volume') {
-        stocks = stocks.filter(s => s.isVolumeTop);
+        stocks = stocks.filter(s => s.isVolumeTop || (Array.isArray(s.categories) && s.categories.includes('turnover')));
       } else if (currentFilter === 'gainer') {
-        stocks = stocks.filter(s => parseChangeNumber(s.change) >= 20);
+        stocks = stocks.filter(s => parseChangeNumber(s.change) >= 20 || (Array.isArray(s.categories) && s.categories.includes('gainer')));
       } else if (currentFilter === 'limit') {
-        stocks = stocks.filter(s => s.isLimitUp || parseChangeNumber(s.change) >= 29.5);
+        stocks = stocks.filter(s => s.isLimitUp || parseChangeNumber(s.change) >= 29.5 || (Array.isArray(s.categories) && s.categories.includes('limit')));
       }
 
       if (searchQuery.trim() !== '') {
@@ -516,8 +489,8 @@
       if (stocks.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-2">
-            <div class="text-slate-400 text-sm font-semibold">조건에 해당하는 종목 데이터가 없습니다.</div>
-            <p class="text-xs text-slate-500">다른 필터를 선택하거나 검색어를 지워 보세요.</p>
+            <div class="text-slate-400 text-sm font-semibold">표시할 종목 데이터가 없습니다.</div>
+            <p class="text-xs text-slate-500">필터를 변경하거나 워크플로 실행 후 새로고침해 주세요.</p>
           </div>
         `;
         return;
@@ -538,7 +511,7 @@
 
         const catalysts = Array.isArray(stock.catalyst) && stock.catalyst.length > 0
           ? stock.catalyst
-          : ['최신 시세 및 재료 확인 중'];
+          : ['시세 및 수급 데이터 반영'];
 
         return `
           <article
@@ -566,7 +539,7 @@
               </div>
 
               <div class="mt-3 pt-3 border-t border-borderSubtle/80 space-y-1.5">
-                <div class="text-[11px] font-bold text-slate-400">핵심 재료 · 요약</div>
+                <div class="text-[11px] font-bold text-slate-400">핵심 요약 · 재료</div>
                 <p class="text-xs text-slate-200 line-clamp-2 leading-relaxed">
                   • ${catalysts[0]}
                 </p>
@@ -574,7 +547,7 @@
             </div>
 
             <div class="mt-3 pt-2.5 border-t border-borderSubtle/60 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400 truncate max-w-[80%]">📈 ${stock.chartFlow || '차트 및 수급 흐름 확인'}</span>
+              <span class="text-slate-400 truncate max-w-[80%]">📈 ${stock.chartFlow || '상세 흐름 보기'}</span>
               <span class="text-rose-400 font-bold shrink-0 group-hover:translate-x-0.5 transition">상세 →</span>
             </div>
           </article>
@@ -585,7 +558,10 @@
     function renderSectors() {
       const container = document.getElementById('sectorContainer');
       const list = Array.isArray(SECTORS_DATA) && SECTORS_DATA.length > 0 ? SECTORS_DATA : [];
-      if (!list.length) return;
+      if (!list.length) {
+        container.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-xs text-slate-400">섹터 서열 데이터 대기 중입니다.</div>`;
+        return;
+      }
 
       container.innerHTML = list.map(sec => `
         <div class="glass-panel rounded-2xl p-5 space-y-4">
@@ -598,7 +574,7 @@
             ${(sec.tiers || []).map((tier, idx) => `
               <div class="p-3 rounded-xl bg-[#0e121b] border border-borderSubtle flex flex-col sm:flex-row sm:items-center gap-2">
                 <span class="text-[11px] font-extrabold px-2 py-0.5 rounded w-fit shrink-0 ${
-                  idx === 0 ? 'bg-krUp text-white' : idx === 1 ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-300'
+                  idx === 0 ? 'bg-krUp text-white' : 'bg-slate-800 text-slate-300'
                 }">${tier.label || '서열'}</span>
                 <div class="flex flex-wrap gap-1.5">
                   ${(tier.stocks || []).map(stName => {
@@ -617,7 +593,7 @@
       const container = document.getElementById('newsContainer');
       if (!container) return;
       if (!Array.isArray(NEWS_DATA) || NEWS_DATA.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-xs text-slate-400">워크플로 실행 시 장 마감 뉴스 및 뉴스 언급 종목이 이곳에 표시됩니다.</div>`;
+        container.innerHTML = `<div class="col-span-full text-xs text-slate-400">장 마감 뉴스 및 뉴스 언급 관련 종목 데이터가 없습니다.</div>`;
         return;
       }
 
@@ -634,11 +610,11 @@
               ${item.summary ? `<p class="text-xs text-slate-300 leading-relaxed">${item.summary}</p>` : ''}
             </div>
             <div class="pt-2 border-t border-borderSubtle/70 flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] text-slate-400 font-semibold">관련 종목:</span>
+              <span class="text-[11px] text-slate-400 font-semibold">뉴스 언급 종목:</span>
               ${
                 mentioned.length > 0
                   ? mentioned.map(st => `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">${st}</span>`).join('')
-                  : `<span class="text-[11px] text-slate-500">기사 본문 기준 시황/정책 이슈</span>`
+                  : `<span class="text-[11px] text-slate-500">시황·정책 중심 기사</span>`
               }
             </div>
           </div>
@@ -725,7 +701,7 @@
       if (found) {
         openStockModal(found.id);
       } else {
-        showToast(`${name} 상세 정보가 목록에 없습니다.`);
+        showToast(`${name} 상세 카드 정보가 목록에 없습니다.`);
       }
     }
 
@@ -754,9 +730,7 @@
       document.getElementById('modalCandleTag').textContent = isLimit ? '상한가 안착' : isUp ? '상승 마감' : '하락/약보합';
       document.getElementById('modalCandleTag').className = `font-bold ${isUp ? 'text-krUp' : 'text-krDown'}`;
 
-      const pts = Array.isArray(stock.chartPoints) && stock.chartPoints.length > 1
-        ? stock.chartPoints
-        : (isUp ? [25, 42, 58, 72, 84, 90] : [72, 62, 54, 48, 44, 42]);
+      const pts = isUp ? [25, 42, 58, 72, 84, 90] : [72, 62, 54, 48, 44, 42];
       const width = 220;
       const height = 70;
       const stepX = width / (pts.length - 1);
@@ -776,7 +750,7 @@
 
       const catalysts = Array.isArray(stock.catalyst) && stock.catalyst.length > 0
         ? stock.catalyst
-        : [stock.news || '관련 뉴스 및 재료 확인 중'];
+        : [stock.news || '관련 재료 확인 중'];
 
       document.getElementById('modalCatalyst').innerHTML = catalysts
         .map(c => `<p>• ${c}</p>`)
@@ -856,7 +830,6 @@
         supply: '사용자 추가 시황 데이터',
         catalyst: [catalystText],
         chartFlow,
-        chartPoints: change >= 0 ? [20, 35, 50, 68, 82, 92] : [70, 60, 50, 45, 42, 40],
         peers: [],
         isCustom: true
       };
@@ -900,7 +873,6 @@
           supply: '사용자 메모 반영',
           catalyst: [line],
           chartFlow: '메모 기반 등록 종목',
-          chartPoints: change >= 0 ? [25, 45, 62, 78, 88] : [65, 55, 48, 42, 38],
           peers: [],
           isCustom: true
         });
@@ -976,9 +948,10 @@
           document.getElementById('topThemeVal').textContent = String(data.topTheme).trim();
         }
         if (data.moneyFlowSummary && String(data.moneyFlowSummary).trim()) {
-          const mfEl = document.getElementById('moneyFlowVal');
-          mfEl.textContent = String(data.moneyFlowSummary).trim();
-          mfEl.classList.remove('hidden');
+          document.getElementById('moneyFlowVal').textContent = String(data.moneyFlowSummary).trim();
+        }
+        if (data.supplyNote && String(data.supplyNote).trim()) {
+          document.getElementById('supplyNoteText').textContent = String(data.supplyNote).trim();
         }
 
         if (Array.isArray(data.stocks) && data.stocks.length > 0) {
@@ -1004,14 +977,14 @@
                 isUp,
                 isLimitUp: cats.includes('limit') || numChg >= 29.5,
                 isVolumeTop: cats.includes('turnover'),
+                categories: cats,
                 volumeText: tagsArr.join(' · ') || st.summary || '',
                 sector: tagsArr[0] || '거래대금·상승률 종목',
                 role: tagsArr.slice(1).join(', ') || '',
                 supply: st.chart || '수급 동향 반영',
                 catalyst: catalystList.length ? catalystList : ['최신 시세 반영'],
                 chartFlow: st.chart || '',
-                chartPoints: isUp ? [22, 38, 55, 70, 84, 90] : [70, 62, 54, 48, 44, 42],
-                peers: [],
+                peers: Array.isArray(st.peers) ? st.peers.filter(Boolean) : [],
                 isCustom: false
               };
             });
@@ -1027,8 +1000,8 @@
             .filter(sec => sec && sec.title && Array.isArray(sec.items) && sec.items.length > 0)
             .map(sec => ({
               title: String(sec.title).trim(),
-              badge: '대장주 → 후발주',
-              summary: '섹터별 대장주 및 후발주 수급 서열입니다.',
+              badge: sec.badge ? String(sec.badge).trim() : '대장주 → 후발주',
+              summary: sec.summary ? String(sec.summary).trim() : '섹터별 대장주 및 후발주 수급 서열입니다.',
               tiers: [
                 {
                   label: '종목 서열',
@@ -1047,7 +1020,7 @@
           renderNews();
         }
       } catch (err) {
-        console.log('기본 데이터 유지 중:', err);
+        console.log('데이터 로드 안내:', err);
       }
     }
 
