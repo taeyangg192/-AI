@@ -32,6 +32,26 @@ MODEL_CANDIDATES = [
     "gemini-3-flash-preview",
 ]
 
+NON_COMMON_KEYWORDS = (
+    "인버스", "레버리지", "선물", "ETN", "ETF", "KODEX", "TIGER", "KBSTAR",
+    "SOL ", "ACE ", "PLUS ", "RISE ", "HANARO", "KOSEF", "ARIRANG", "WOORI",
+    "스팩", "리츠", "채권", "원유", "천연가스", "국고채", "달러", "금현물", "은선물",
+)
+
+
+def is_common_stock(name: str) -> bool:
+    nm = (name or "").strip()
+    if not nm:
+        return False
+    upper_nm = nm.upper()
+    for kw in NON_COMMON_KEYWORDS:
+        if kw.upper() in upper_nm:
+            return False
+    # 우선주 제외 (예: 삼성전자우, 깨끗한나라우, 크라운해태홀딩스우, OO1우B 등)
+    if nm.endswith("우") or re.search(r"\d*우[A-Z]?$", nm):
+        return False
+    return True
+
 
 class StockItem(BaseModel):
     name: str
@@ -49,6 +69,15 @@ class StockItem(BaseModel):
     chart: str
     news: str
     peers: list[str] = Field(default_factory=list)
+
+
+class CompressedPick(BaseModel):
+    role: str = Field(description="눌림·선점 후보, 주도 섹터 후발주, 대장주 갭 관찰 중 하나")
+    name: str = Field(description="종목명")
+    market: str = Field(default="KRX")
+    pct: str = Field(description="등락률 문자열")
+    reason: str = Field(description="선별 근거 팩트 한 줄")
+    htsCheck: str = Field(description="익일 장중 HTS/앱에서 확인할 체크포인트 한 줄")
 
 
 class SectorGroup(BaseModel):
@@ -79,6 +108,7 @@ class MarketReport(BaseModel):
     supplyNote: str
     foreignTop: list[str] = Field(default_factory=list)
     instTop: list[str] = Field(default_factory=list)
+    compressedPicks: list[CompressedPick] = Field(default_factory=list, description="4단계 자동 압축 1차 관심후보 최대 3개")
     stocks: list[StockItem]
     sectors: list[SectorGroup]
     news: list[NewsItem]
@@ -195,7 +225,7 @@ def fetch_index_info(
     return {"close": fallback_close, "change": fallback_change}
 
 
-def _fetch_naver_mobile_rank(rank_type: str, market: str, page_size: int = 30) -> list[dict[str, Any]]:
+def _fetch_naver_mobile_rank(rank_type: str, market: str, page_size: int = 40) -> list[dict[str, Any]]:
     url = f"https://m.stock.naver.com/api/stocks/{rank_type}/{market}?page=1&pageSize={page_size}"
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -224,6 +254,7 @@ def _fetch_naver_mobile_rank(rank_type: str, market: str, page_size: int = 30) -
                 "close": close_p,
                 "chg_rate": 0.0 if ratio is None else ratio,
                 "turnover": amt,
+                "is_common": is_common_stock(name),
             })
         return results
     except Exception as e:
@@ -231,7 +262,7 @@ def _fetch_naver_mobile_rank(rank_type: str, market: str, page_size: int = 30) -
         return []
 
 
-def _fetch_investor_top(investor_type: str, market: str, limit: int = 6) -> list[str]:
+def _fetch_investor_top(investor_type: str, market: str, limit: int = 8) -> list[str]:
     url = f"https://m.stock.naver.com/api/stocks/investor/{investor_type}/{market}?page=1&pageSize={limit}"
     try:
         resp = requests.get(url, headers=HEADERS, timeout=12)
@@ -242,7 +273,7 @@ def _fetch_investor_top(investor_type: str, market: str, limit: int = 6) -> list
         out: list[str] = []
         for it in items or []:
             nm = str(it.get("stockName") or "").strip()
-            if nm and nm not in out:
+            if nm and is_common_stock(nm) and nm not in out:
                 out.append(nm)
         return out
     except Exception:
@@ -254,8 +285,8 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
     gainer_pool: list[dict[str, Any]] = []
 
     for mkt in ("KOSPI", "KOSDAQ"):
-        turnover_pool.extend(_fetch_naver_mobile_rank("quant", mkt, 30))
-        gainer_pool.extend(_fetch_naver_mobile_rank("up", mkt, 30))
+        turnover_pool.extend(_fetch_naver_mobile_rank("quant", mkt, 40))
+        gainer_pool.extend(_fetch_naver_mobile_rank("up", mkt, 40))
 
     combined_for_turn = turnover_pool if turnover_pool else gainer_pool
     turnover_dedup: dict[tuple[str, str], dict[str, Any]] = {}
@@ -265,32 +296,43 @@ def fetch_market_stocks() -> tuple[list[dict[str, str]], list[dict[str, str]], l
             item_copy["turnover"] = float(1000 - idx)
         turnover_dedup[(item_copy["name"], item_copy["market"])] = item_copy
 
-    turn_sorted = sorted(turnover_dedup.values(), key=lambda x: x["turnover"], reverse=True)[:8]
+    # 거래대금 상위도 보통주 우선
+    common_turn = [x for x in turnover_dedup.values() if x.get("is_common", True)]
+    turn_source = common_turn if len(common_turn) >= 5 else list(turnover_dedup.values())
+    turn_sorted = sorted(turn_source, key=lambda x: x["turnover"], reverse=True)[:8]
 
     gainer_dedup: dict[tuple[str, str], dict[str, Any]] = {}
     for r in gainer_pool:
         gainer_dedup[(r["name"], r["market"])] = r
-    gain_sorted = sorted(gainer_dedup.values(), key=lambda x: x["chg_rate"], reverse=True)[:10]
+    common_gain = [x for x in gainer_dedup.values() if x.get("is_common", True)]
+    gain_source = common_gain if len(common_gain) >= 6 else list(gainer_dedup.values())
+    gain_sorted = sorted(gain_source, key=lambda x: x["chg_rate"], reverse=True)[:10]
 
-    all_pool = list({(r["name"], r["market"]): r for r in (turnover_pool + gainer_pool)}.values())
+    # 선점 1차 후보: 인버스·ETF·ETN·우선주를 완전히 제외한 개별 보통주만 추출
+    all_common_pool = list({
+        (r["name"], r["market"]): r
+        for r in (turnover_pool + gainer_pool)
+        if r.get("is_common", True)
+    }.values())
+
     acc_candidates = [
-        r for r in all_pool
+        r for r in all_common_pool
         if -3.5 <= float(r["chg_rate"]) <= 4.5
     ]
     if len(acc_candidates) < 3:
         acc_candidates = [
-            r for r in all_pool
-            if -5.0 <= float(r["chg_rate"]) <= 6.0
+            r for r in all_common_pool
+            if -5.5 <= float(r["chg_rate"]) <= 6.5
         ]
     acc_sorted = sorted(acc_candidates, key=lambda x: x["turnover"], reverse=True)[:6]
 
     foreign_names: list[str] = []
     inst_names: list[str] = []
     for mkt in ("KOSPI", "KOSDAQ"):
-        for nm in _fetch_investor_top("foreign", mkt, 4):
+        for nm in _fetch_investor_top("foreign", mkt, 6):
             if nm not in foreign_names:
                 foreign_names.append(nm)
-        for nm in _fetch_investor_top("organization", mkt, 4):
+        for nm in _fetch_investor_top("organization", mkt, 6):
             if nm not in inst_names:
                 inst_names.append(nm)
 
@@ -434,13 +476,67 @@ def build_raw_bundle(prev: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _build_default_compressed_picks(raw: dict[str, Any]) -> list[dict[str, str]]:
+    picks: list[dict[str, str]] = []
+    used: set[str] = set()
+
+    # 1. 눌림·선점 후보 (보통주)
+    for item in raw.get("accumulation_candidates", []):
+        nm = item.get("name", "")
+        if nm and is_common_stock(nm) and nm not in used:
+            picks.append({
+                "role": "눌림·선점 후보",
+                "name": nm,
+                "market": item.get("market", "KRX"),
+                "pct": item.get("chg_rate", "+0.00%"),
+                "reason": f"등락폭 제한 구간 내 거래대금 {item.get('turnover', '-')} 포착",
+                "htsCheck": "분봉 지지선 유지 및 프로그램·외인/기관 순매수 유입 확인",
+            })
+            used.add(nm)
+            break
+
+    # 2. 주도 섹터 후발주 (+8% ~ +25% 거래대금 상위 보통주)
+    for item in raw.get("top_turnover", []):
+        nm = item.get("name", "")
+        c = _parse_num(item.get("chg_rate")) or 0.0
+        if nm and is_common_stock(nm) and nm not in used and 6.0 <= c < 28.0:
+            picks.append({
+                "role": "주도 섹터 후발주",
+                "name": nm,
+                "market": item.get("market", "KRX"),
+                "pct": item.get("chg_rate", "+0.00%"),
+                "reason": f"거래대금 {item.get('turnover', '-')} 동반 강세 (대장주 후속 수급)",
+                "htsCheck": "전일 종가·단기 이평선 눌림 지지 및 체결강도 100% 이상 체크",
+            })
+            used.add(nm)
+            break
+
+    # 3. 대장주 갭 관찰 (+29% 이상 상한가 보통주)
+    for item in raw.get("top_gainers", []):
+        nm = item.get("name", "")
+        c = _parse_num(item.get("chg_rate")) or 0.0
+        if nm and is_common_stock(nm) and nm not in used and c >= 29.0:
+            picks.append({
+                "role": "대장주 갭 관찰",
+                "name": nm,
+                "market": item.get("market", "KRX"),
+                "pct": item.get("chg_rate", "+0.00%"),
+                "reason": f"상한가 마감 ({item.get('turnover', '거래대금 동반')})",
+                "htsCheck": "익일 시초가 갭 형성 후 시가 이탈 여부 및 매물 소화 관찰",
+            })
+            used.add(nm)
+            break
+
+    return picks[:3]
+
+
 def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     stocks: list[dict[str, Any]] = []
     seen_names: set[str] = set()
 
     for item in raw.get("accumulation_candidates", [])[:6]:
         nm = item.get("name", "")
-        if not nm or nm in seen_names:
+        if not nm or nm in seen_names or not is_common_stock(nm):
             continue
         seen_names.add(nm)
         pct_s = item.get("chg_rate", "+0.00%")
@@ -471,15 +567,15 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         pct_s = item.get("chg_rate", "+0.00%")
         num_c = _parse_num(pct_s) or 0.0
         cats = ["turnover"]
-        if -5.0 <= num_c <= 6.0:
+        if is_common_stock(nm) and -5.5 <= num_c <= 6.5:
             cats.append("accumulation")
-        if num_c >= 20.0:
+        if num_c >= 15.0:
             cats.append("gainer")
         if num_c >= 29.5:
             cats.append("limit")
         zone = (
             "등락폭 제한 구간(-3.5%~+4.5%)"
-            if -3.5 <= num_c <= 4.5
+            if "accumulation" in cats
             else ("단기 급등 구간" if num_c >= 10.0 else "중간 등락 구간")
         )
         stocks.append({
@@ -552,6 +648,7 @@ def _fallback_report(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any
         "supplyNote": "무료 공개 데이터 기반 1차 필터입니다. 실제 체결강도·수급 반전은 증권사 앱·HTS에서 확인하세요.",
         "foreignTop": raw.get("foreign_top") or prev.get("foreignTop") or [],
         "instTop": raw.get("inst_top") or prev.get("instTop") or [],
+        "compressedPicks": _build_default_compressed_picks(raw),
         "stocks": stocks if stocks else (prev.get("stocks") or []),
         "sectors": prev.get("sectors") or [],
         "news": news_out if news_out else (prev.get("news") or []),
@@ -564,10 +661,14 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 한국 증시 데이터({raw['dateLabel']})를 바탕으로 1차 후보 선별용 대시보드 JSON을 작성하세요.
 규칙:
 1. kospiClose, kospiChange, kosdaqClose, kosdaqChange, marketDirection은 제공된 원본 값을 그대로 유지하세요.
-2. stocks 배열에는 accumulation_candidates, top_turnover, top_gainers의 실제 종목을 모두 포함하고, 실제 chg_rate를 pct에 넣으세요.
-3. accumulation_candidates에 있는 종목들은 반드시 'accumulation' 카테고리를 포함하세요. 단, 등락률이 +8% 이상인 종목에는 'accumulation'을 넣지 말고 priceZone을 '단기 급등 구간'으로 적으세요.
-4. 거래대금 상위는 'turnover', 상승률 상위는 'gainer', +29.5% 이상은 'limit'를 넣으세요.
-5. "기관 매집 확정"이나 "수급 반전 확정"처럼 확인되지 않은 단정 표현은 피하세요. 대신 실제 등락률·거래대금·랭킹 팩트와 "차트·체결강도·수급 확인 필요"처럼 담백하게 작성하세요.
+2. stocks 배열에는 accumulation_candidates, top_turnover, top_gainers의 실제 종목을 포함하고, 실제 chg_rate를 pct에 넣으세요.
+3. 'accumulation' 카테고리는 인버스·ETF·ETN·우선주가 아닌 일반 보통주 중 등락률이 -3.5% ~ +4.5%(또는 accumulation_candidates)인 종목에만 넣으세요. 인버스·ETF·ETN·우선주 및 +8% 이상 급등주에는 절대 'accumulation'을 넣지 마세요.
+4. compressedPicks 배열에는 아래 3가지 역할별로 인버스·ETF·ETN·우선주를 제외한 일반 보통주만 최대 3개 뽑아 정리하세요:
+   - role 1: "눌림·선점 후보" (accumulation_candidates 중 거래대금 상위 보통주 1개)
+   - role 2: "주도 섹터 후발주" (상한가/강세 섹터의 2등주 중 거래대금이 큰 보통주 1개)
+   - role 3: "대장주 갭 관찰" (거래대금이 동반된 상한가 대장 보통주 1개)
+   각 항목의 htsCheck에는 "매수 추천"이 아니라 "내일 장중 HTS/앱에서 확인할 차트·체결·수급 체크포인트 1줄"만 담백하게 적으세요.
+5. 거래대금 상위는 'turnover', 상승률 상위는 'gainer', +29.5% 이상은 'limit'를 넣으세요.
 6. 뉴스 기사에서만 나온 종목은 stocks가 아니라 news의 relatedStocks에 넣으세요.
 7. sectors에는 주요 테마·섹터별 대장주 -> 후발주 서열을 items에 정리하세요.
 
@@ -630,18 +731,19 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 
     for st in stocks_list:
         cats = list(st.get("categories") or [])
-        nm = st.get("name")
+        nm = str(st.get("name") or "")
         num_pct = _parse_num(st.get("pct")) or 0.0
 
         if nm in turn_names and "turnover" not in cats:
             cats.append("turnover")
 
-        if num_pct >= 8.0:
+        # 인버스/ETF/ETN/우선주이거나 +8% 이상 급등주는 accumulation에서 강제 제외
+        if (not is_common_stock(nm)) or num_pct >= 8.0:
             cats = [c for c in cats if c != "accumulation"]
-            if "횡보" in str(st.get("priceZone") or "") or "눌림" in str(st.get("priceZone") or ""):
-                st["priceZone"] = "단기 급등 구간"
             if "선점" in str(st.get("signalTag") or ""):
-                st["signalTag"] = "상한가" if num_pct >= 29.5 else "상승률 상위"
+                st["signalTag"] = "상한가" if num_pct >= 29.5 else ("상승률 상위" if num_pct >= 15.0 else "거래대금 상위")
+            if "제한 구간" in str(st.get("priceZone") or ""):
+                st["priceZone"] = "단기 급등 구간" if num_pct >= 10.0 else "지수·변동 구간"
         elif nm in acc_names and "accumulation" not in cats:
             cats.append("accumulation")
 
@@ -658,7 +760,7 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
     existing_names = {s.get("name") for s in stocks_list}
     for item in raw.get("accumulation_candidates", []):
         nm = item.get("name", "")
-        if nm and nm not in existing_names:
+        if nm and is_common_stock(nm) and nm not in existing_names:
             pct_s = item.get("chg_rate", "+0.00%")
             num_c = _parse_num(pct_s) or 0.0
             stocks_list.insert(0, {
@@ -682,10 +784,18 @@ def summarize(raw: dict[str, Any], prev: dict[str, Any]) -> dict[str, Any]:
 
     parsed["stocks"] = stocks_list if stocks_list else fb.get("stocks", [])
 
-    if not parsed.get("foreignTop"):
-        parsed["foreignTop"] = fb.get("foreignTop") or []
-    if not parsed.get("instTop"):
-        parsed["instTop"] = fb.get("instTop") or []
+    # compressedPicks 검증 (인버스/ETF/우선주 제거 후 비어있으면 기본 생성기로 보충)
+    valid_picks = [
+        p for p in (parsed.get("compressedPicks") or [])
+        if p and is_common_stock(str(p.get("name") or ""))
+    ]
+    if len(valid_picks) < 2:
+        valid_picks = _build_default_compressed_picks(raw)
+    parsed["compressedPicks"] = valid_picks[:3]
+
+    parsed["foreignTop"] = [x for x in (parsed.get("foreignTop") or fb.get("foreignTop") or []) if is_common_stock(x)][:6]
+    parsed["instTop"] = [x for x in (parsed.get("instTop") or fb.get("instTop") or []) if is_common_stock(x)][:6]
+
     if not parsed.get("supplyNote"):
         parsed["supplyNote"] = fb["supplyNote"]
     if not parsed.get("news") and fb.get("news"):
