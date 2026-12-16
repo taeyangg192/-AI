@@ -1,16 +1,15 @@
 {
-  "dateLabel": "2026년 12월 16일 (수) 시황 업데이트 (00:01 KST)",
-  "newsDateLabel": "12/15 기준",
-  "kospiClose": "5,010.04",
-  "kospiChange": "-2.36% (-121.20pt)",
-  "kosdaqClose": "740.52",
-  "kosdaqChange": "+0.86% (+6.35pt)",
-  "topTheme": "핀테크·AI·인버스",
-  "marketDirection": "코스피 약세(-2.36%) · 코스닥 소폭 강세(+0.86%) → 지수 온도차 장세 · 주도주·수급 선별 대응",
-  "moneyFlowSummary": "지수 혼조세 속 인버스 및 핀테크, AI 관련 종목 중심 자금 유입",
-  "supplyNote": "무료 공개 데이터 기반 1차 필터입니다. 실제 체결강도·수급 반전은 증권사 앱·HTS에서 확인하세요.",
+  "dateLabel": "2026년 12월 16일 (수) 시황 업데이트 (09:48 KST)",
+  "newsDateLabel": "12/16 기준",
+  "kospiClose": "4,929.77",
+  "kospiChange": "-1.60% (-80.27pt)",
+  "kosdaqClose": "729.80",
+  "kosdaqChange": "-1.45% (-10.72pt)",
+  "topTheme": "로보틱스 및 반도체 관련주",
+  "marketDirection": "코스피 약세(-1.60%) · 코스닥 약세(-1.45%) → 양지수 동반 약세 · 비중 축소 및 보수 대응",
+  "moneyFlowSummary": "양지수 동반 하락 속 로봇 및 개별 테마주 중심 순환매 유입",
+  "supplyNote": "기관 및 외국인 수급 변동성 확대 구간, 보수적 접근 필요",
   "foreignTop": [
-    "KODEX 200선물인버스2X",
     "매드업",
     "인텔리빅스"
   ],
@@ -22,468 +21,640 @@
   "compressedPicks": [
     {
       "role": "눌림·선점 후보",
-      "name": "HD현대마린솔루션",
-      "market": "KOSPI",
-      "pct": "+5.61%",
-      "reason": "등락폭 제한 구간 내 거래대금 25,269백만 포착",
-      "htsCheck": "분봉 지지선 유지 및 프로그램·외인/기관 순매수 유입 확인"
+      "name": "세미파이브",
+      "market": "KOSDAQ",
+      "pct": "+6.30%",
+      "reason": "거래대금 유입 동반된 안정적 상승세 포착",
+      "htsCheck": "시가 이후 분봉상 5일선 지지 여부와 거래량 유지 체크"
     },
     {
       "role": "주도 섹터 후발주",
-      "name": "매드업",
+      "name": "웹케시",
       "market": "KOSDAQ",
-      "pct": "+19.79%",
-      "reason": "거래대금 168,953백만 동반 강세 (대장주 후속 수급)",
-      "htsCheck": "전일 종가·단기 이평선 눌림 지지 및 체결강도 100% 이상 체크"
+      "pct": "+15.48%",
+      "reason": "거래대금 상위 종목 중 강세 흐름 유지",
+      "htsCheck": "전일 고가 부근 매물 소화 과정과 체결강도 확인"
     },
     {
       "role": "대장주 갭 관찰",
-      "name": "쿠콘",
+      "name": "코츠테크놀로지",
       "market": "KOSDAQ",
-      "pct": "+29.96%",
-      "reason": "상한가 마감 (88,046백만)",
-      "htsCheck": "익일 시초가 갭 형성 후 시가 이탈 여부 및 매물 소화 관찰"
+      "pct": "+30.00%",
+      "reason": "상한가 진입 및 대장주 지위 확보",
+      "htsCheck": "시가 갭상승 이후 잔량 추이 및 오버나이트 물량 소화 관찰"
     }
   ],
   "stocks": [
     {
-      "name": "HD현대마린솔루션",
-      "market": "KOSPI",
-      "pct": "+5.61%",
-      "isUp": true,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +5.61% · 거래대금 25,269백만 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "25,269백만"
-      ],
-      "summary": "종가 209,000원 · 25,269백만",
-      "reason": "등락률 +5.61% 내 거래대금 포착",
-      "chart": "종가 209,000원 (+5.61%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "롯데에너지머티리얼즈",
-      "market": "KOSPI",
-      "pct": "+5.29%",
-      "isUp": true,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +5.29% · 거래대금 15,504백만 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "15,504백만"
-      ],
-      "summary": "종가 49,800원 · 15,504백만",
-      "reason": "등락률 +5.29% 내 거래대금 포착",
-      "chart": "종가 49,800원 (+5.29%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "유니온머티리얼",
-      "market": "KOSPI",
-      "pct": "+4.91%",
-      "isUp": true,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +4.91% · 거래대금 순위 #3 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "순위 #3"
-      ],
-      "summary": "종가 2,780원 · 순위 #3",
-      "reason": "등락률 +4.91% 내 거래대금 포착",
-      "chart": "종가 2,780원 (+4.91%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "UNICORN 포스트IPO액티브",
-      "market": "KOSPI",
-      "pct": "+6.38%",
-      "isUp": true,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +6.38% · 거래대금 순위 #4 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "순위 #4"
-      ],
-      "summary": "종가 4,420원 · 순위 #4",
-      "reason": "등락률 +6.38% 내 거래대금 포착",
-      "chart": "종가 4,420원 (+6.38%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "매드업",
+      "name": "빅웨이브로보틱스",
       "market": "KOSDAQ",
-      "pct": "+19.79%",
+      "pct": "+14.50%",
       "isUp": true,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +19.79% · 거래대금 168,953백만 관측",
-      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
-      "categories": [
-        "turnover",
-        "gainer"
-      ],
-      "tags": [
-        "거래대금 상위",
-        "168,953백만"
-      ],
-      "summary": "종가 15,010원 · 168,953백만",
-      "reason": "거래대금 상위권 (+19.79%)",
-      "chart": "종가 15,010원 (+19.79%)",
-      "news": "거래대금 상위 종목",
-      "peers": []
-    },
-    {
-      "name": "코나아이",
-      "market": "KOSDAQ",
-      "pct": "+20.88%",
-      "isUp": true,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +20.88% · 거래대금 129,512백만 관측",
-      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
-      "categories": [
-        "turnover",
-        "gainer"
-      ],
-      "tags": [
-        "거래대금 상위",
-        "129,512백만"
-      ],
-      "summary": "종가 34,450원 · 129,512백만",
-      "reason": "거래대금 상위권 (+20.88%)",
-      "chart": "종가 34,450원 (+20.88%)",
-      "news": "거래대금 상위 종목",
-      "peers": []
-    },
-    {
-      "name": "인텔리빅스",
-      "market": "KOSDAQ",
-      "pct": "+18.59%",
-      "isUp": true,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +18.59% · 거래대금 97,649백만 관측",
-      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
-      "categories": [
-        "turnover",
-        "gainer"
-      ],
-      "tags": [
-        "거래대금 상위",
-        "97,649백만"
-      ],
-      "summary": "종가 12,630원 · 97,649백만",
-      "reason": "거래대금 상위권 (+18.59%)",
-      "chart": "종가 12,630원 (+18.59%)",
-      "news": "거래대금 상위 종목",
-      "peers": []
-    },
-    {
-      "name": "에이엘로봇",
-      "market": "KOSDAQ",
-      "pct": "+15.69%",
-      "isUp": true,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +15.69% · 거래대금 94,765백만 관측",
-      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
-      "categories": [
-        "turnover",
-        "gainer"
-      ],
-      "tags": [
-        "거래대금 상위",
-        "94,765백만"
-      ],
-      "summary": "종가 23,600원 · 94,765백만",
-      "reason": "거래대금 상위권 (+15.69%)",
-      "chart": "종가 23,600원 (+15.69%)",
-      "news": "거래대금 상위 종목",
-      "peers": []
-    },
-    {
-      "name": "쿠콘",
-      "market": "KOSDAQ",
-      "pct": "+29.96%",
-      "isUp": true,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +29.96% · 거래대금 88,046백만 관측",
-      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
-      "categories": [
-        "turnover",
-        "gainer",
-        "limit"
-      ],
-      "tags": [
-        "거래대금 상위",
-        "88,046백만"
-      ],
-      "summary": "종가 35,350원 · 88,046백만",
-      "reason": "거래대금 상위권 (+29.96%)",
-      "chart": "종가 35,350원 (+29.96%)",
-      "news": "거래대금 상위 종목",
-      "peers": []
-    },
-    {
-      "name": "엘리스",
-      "market": "KOSDAQ",
-      "pct": "+11.93%",
-      "isUp": true,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +11.93% · 거래대금 66,231백만 관측",
-      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
+      "accumulationClue": "거래대금 최상위 기록",
+      "playPlan": "장중 변동성 활용 단기 대응",
       "categories": [
         "turnover"
       ],
       "tags": [
-        "거래대금 상위",
-        "66,231백만"
+        "로봇",
+        "거래대금"
       ],
-      "summary": "종가 54,900원 · 66,231백만",
-      "reason": "거래대금 상위권 (+11.93%)",
-      "chart": "종가 54,900원 (+11.93%)",
-      "news": "거래대금 상위 종목",
-      "peers": []
+      "summary": "거래대금 1위 기록하며 강세",
+      "reason": "대규모 거래대금 유입",
+      "chart": "상승 추세 유지",
+      "news": "로보틱스 관련주 강세"
     },
     {
       "name": "웹케시",
       "market": "KOSDAQ",
-      "pct": "+29.95%",
+      "pct": "+15.48%",
       "isUp": true,
-      "signalTag": "상한가",
+      "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +29.95% 상승률 상위권",
-      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "accumulationClue": "거래대금 상위권 위치",
+      "playPlan": "후발주 수급 유입 지속 여부 체크",
       "categories": [
-        "gainer",
-        "limit"
+        "turnover"
       ],
       "tags": [
-        "상승률 상위",
-        "KOSDAQ"
+        "소프트웨어",
+        "거래대금"
       ],
-      "summary": "종가 8,460원 · +29.95%",
-      "reason": "상승률 상위 (+29.95%)",
-      "chart": "종가 8,460원 (+29.95%)",
-      "news": "상승률 상위 종목",
-      "peers": []
+      "summary": "안정적인 거래대금 동반 상승",
+      "reason": "매수세 유입 집중",
+      "chart": "단기 저항선 돌파 시도",
+      "news": "시장 순환매 편승"
+    },
+    {
+      "name": "브릴스",
+      "market": "KOSDAQ",
+      "pct": "+8.46%",
+      "isUp": true,
+      "signalTag": "거래대금 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 상위 종목",
+      "playPlan": "눌림목 형성 시 분할 접근",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "IT",
+        "거래대금"
+      ],
+      "summary": "견조한 상승세",
+      "reason": "거래대금 상위 안착",
+      "chart": "우상향 패턴",
+      "news": "개별 테마 순환"
+    },
+    {
+      "name": "미래에셋벤처투자",
+      "market": "KOSDAQ",
+      "pct": "+10.89%",
+      "isUp": true,
+      "signalTag": "거래대금 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 상위권",
+      "playPlan": "체결강도 확인 후 대응",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "창투사",
+        "거래대금"
+      ],
+      "summary": "투자심리 개선 속 상승",
+      "reason": "거래대금 유입",
+      "chart": "장대양봉 형성 후 안정화",
+      "news": "시장 동향 연동"
     },
     {
       "name": "유수홀딩스",
       "market": "KOSPI",
-      "pct": "+29.91%",
+      "pct": "+20.63%",
       "isUp": true,
-      "signalTag": "상한가",
+      "signalTag": "상승률 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +29.91% 상승률 상위권",
-      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "accumulationClue": "상승률 및 거래대금 동반 상위",
+      "playPlan": "고가 매물대 소화 여부 관찰",
       "categories": [
-        "gainer",
-        "limit"
+        "turnover",
+        "gainer"
       ],
       "tags": [
-        "상승률 상위",
-        "KOSPI"
+        "물류",
+        "상승률"
       ],
-      "summary": "종가 10,640원 · +29.91%",
-      "reason": "상승률 상위 (+29.91%)",
-      "chart": "종가 10,640원 (+29.91%)",
-      "news": "상승률 상위 종목",
-      "peers": []
+      "summary": "코스피 상승률 및 거래대금 상위",
+      "reason": "강한 매수세 집중",
+      "chart": "급등 패턴",
+      "news": "개별 호재 부각"
     },
     {
-      "name": "더즌",
+      "name": "PS일렉트로닉스",
       "market": "KOSDAQ",
-      "pct": "+29.91%",
+      "pct": "+11.30%",
       "isUp": true,
-      "signalTag": "상한가",
+      "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +29.91% 상승률 상위권",
-      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "accumulationClue": "거래대금 상위",
+      "playPlan": "눌림 지지 테스트",
       "categories": [
-        "gainer",
-        "limit"
+        "turnover"
       ],
       "tags": [
-        "상승률 상위",
-        "KOSDAQ"
+        "전자",
+        "거래대금"
       ],
-      "summary": "종가 2,910원 · +29.91%",
-      "reason": "상승률 상위 (+29.91%)",
-      "chart": "종가 2,910원 (+29.91%)",
-      "news": "상승률 상위 종목",
-      "peers": []
+      "summary": "상승 흐름 지속",
+      "reason": "거래대금 유입",
+      "chart": "단기 반등세",
+      "news": "테마 편입"
     },
     {
-      "name": "네오사피엔스",
+      "name": "텔레칩스",
       "market": "KOSDAQ",
-      "pct": "+29.90%",
+      "pct": "+13.21%",
+      "isUp": true,
+      "signalTag": "거래대금 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 상위",
+      "playPlan": "주도주 연동 흐름 체크",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "반도체",
+        "거래대금"
+      ],
+      "summary": "반도체 관련 수급 유입",
+      "reason": "거래대금 상위 기록",
+      "chart": "상승 탄력 유지",
+      "news": "시스템반도체 이슈"
+    },
+    {
+      "name": "깨끗한나라",
+      "market": "KOSPI",
+      "pct": "+11.16%",
+      "isUp": true,
+      "signalTag": "거래대금 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "거래대금 상위",
+      "playPlan": "변동성 주의 단기 대응",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "제지",
+        "거래대금"
+      ],
+      "summary": "거래대금 유입으로 강세",
+      "reason": "매수세 집중",
+      "chart": "급등 후 횡보",
+      "news": "개별 테마"
+    },
+    {
+      "name": "코츠테크놀로지",
+      "market": "KOSDAQ",
+      "pct": "+30.00%",
       "isUp": true,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +29.90% 상승률 상위권",
-      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "accumulationClue": "상한가 도달",
+      "playPlan": "상한가 잔량 및 오버나이트 체크",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "상승률 상위",
-        "KOSDAQ"
+        "방산",
+        "상한가"
       ],
-      "summary": "종가 6,560원 · +29.90%",
-      "reason": "상승률 상위 (+29.90%)",
-      "chart": "종가 6,560원 (+29.90%)",
-      "news": "상승률 상위 종목",
-      "peers": []
+      "summary": "상한가 마감 기록",
+      "reason": "강력한 매수세로 상한가 진입",
+      "chart": "상한가 안착",
+      "news": "방산 및 기술주 강세"
+    },
+    {
+      "name": "스마트레이더시스템",
+      "market": "KOSDAQ",
+      "pct": "+30.00%",
+      "isUp": true,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 도달",
+      "playPlan": "상한가 유지 여부 확인",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "레이더",
+        "상한가"
+      ],
+      "summary": "상한가 기록",
+      "reason": "매수 집중",
+      "chart": "상한가 차트",
+      "news": "자율주행 및 레이더 관련"
+    },
+    {
+      "name": "퓨런티어",
+      "market": "KOSDAQ",
+      "pct": "+29.98%",
+      "isUp": true,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 임박 및 도달",
+      "playPlan": "체결강도 주시",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "장비",
+        "상한가"
+      ],
+      "summary": "상한가 근접 마감",
+      "reason": "강한 상방 압력",
+      "chart": "상한가 고점 형성",
+      "news": "전장부품 관련주 부각"
+    },
+    {
+      "name": "루멘스바이오스",
+      "market": "KOSDAQ",
+      "pct": "+29.88%",
+      "isUp": true,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 도달",
+      "playPlan": "물량 소화 과정 관찰",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "바이오",
+        "상한가"
+      ],
+      "summary": "상한가 진입",
+      "reason": "개별 호재 및 수급 집중",
+      "chart": "상한가 안착",
+      "news": "바이오 섹터 순환"
     },
     {
       "name": "아이오케이이엔엠",
       "market": "KOSDAQ",
-      "pct": "+29.83%",
+      "pct": "+26.63%",
       "isUp": true,
-      "signalTag": "상한가",
+      "signalTag": "상승률 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +29.83% 상승률 상위권",
-      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "accumulationClue": "상승률 상위권",
+      "playPlan": "단기 변동성 대응",
       "categories": [
-        "gainer",
-        "limit"
+        "gainer"
       ],
       "tags": [
-        "상승률 상위",
-        "KOSDAQ"
+        "엔터",
+        "상승률"
       ],
-      "summary": "종가 5,070원 · +29.83%",
-      "reason": "상승률 상위 (+29.83%)",
-      "chart": "종가 5,070원 (+29.83%)",
-      "news": "상승률 상위 종목",
-      "peers": []
+      "summary": "강한 상승률 기록",
+      "reason": "매수세 유입",
+      "chart": "급등세 연출",
+      "news": "엔터/미디어 테마"
+    },
+    {
+      "name": "팅크웨어",
+      "market": "KOSDAQ",
+      "pct": "+23.72%",
+      "isUp": true,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상승률 상위",
+      "playPlan": "저항선 돌파 여부 확인",
+      "categories": [
+        "gainer"
+      ],
+      "tags": [
+        "내비게이션",
+        "상승률"
+      ],
+      "summary": "큰 폭의 상승세",
+      "reason": "실적 및 테마 기대감",
+      "chart": "장대양봉",
+      "news": "블랙박스 및 내비 이슈"
+    },
+    {
+      "name": "디티에스",
+      "market": "KOSDAQ",
+      "pct": "+20.62%",
+      "isUp": true,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상승률 상위",
+      "playPlan": "추가 상승 여력 체크",
+      "categories": [
+        "gainer"
+      ],
+      "tags": [
+        "IT",
+        "상승률"
+      ],
+      "summary": "강세 흐름 유지",
+      "reason": "매수세 집중",
+      "chart": "상승 캔들",
+      "news": "개별 종목 모멘텀"
+    },
+    {
+      "name": "넥스트칩",
+      "market": "KOSDAQ",
+      "pct": "+19.19%",
+      "isUp": true,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상승률 상위",
+      "playPlan": "반도체 섹터 연동 확인",
+      "categories": [
+        "gainer"
+      ],
+      "tags": [
+        "반도체",
+        "상승률"
+      ],
+      "summary": "두 자릿수 급등",
+      "reason": "반도체 관련 수급",
+      "chart": "우상향 급등",
+      "news": "차량용 반도체 부각"
+    },
+    {
+      "name": "GC메디아이",
+      "market": "KOSDAQ",
+      "pct": "+16.08%",
+      "isUp": true,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상승률 상위",
+      "playPlan": "분할 매도 관점 접근",
+      "categories": [
+        "gainer"
+      ],
+      "tags": [
+        "헬스케어",
+        "상승률"
+      ],
+      "summary": "급등세 기록",
+      "reason": "매수세 유입",
+      "chart": "급등 패턴",
+      "news": "의료기기 관련 이슈"
+    },
+    {
+      "name": "세미파이브",
+      "market": "KOSDAQ",
+      "pct": "+6.30%",
+      "isUp": true,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "-3.5%~+4.5% 구간 인근",
+      "accumulationClue": "안정적 거래대금과 함께 상승세",
+      "playPlan": "눌림목 지지 확인 후 매수",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "반도체",
+        "눌림목"
+      ],
+      "summary": "거래대금 동반한 안정적 상승",
+      "reason": "매집 흔적 포착",
+      "chart": "완만한 우상향",
+      "news": "반도체 생태계 확장 기대"
+    },
+    {
+      "name": "슈어소프트테크",
+      "market": "KOSDAQ",
+      "pct": "+5.97%",
+      "isUp": true,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "-3.5%~+4.5% 구간 인근",
+      "accumulationClue": "안정적 매수세 유입",
+      "playPlan": "시가선 기준 대응",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "소프트웨어",
+        "눌림목"
+      ],
+      "summary": "꾸준한 우상향 흐름",
+      "reason": "저점 매수세 유입",
+      "chart": "안정적 차트 패턴",
+      "news": "소프트웨어 안정성 검증 테마"
+    },
+    {
+      "name": "케이씨텍",
+      "market": "KOSPI",
+      "pct": "+5.37%",
+      "isUp": true,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "-3.5%~+4.5% 구간 인근",
+      "accumulationClue": "코스피 우량주 매수세",
+      "playPlan": "분할 접근 유효",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "반도체",
+        "코스피"
+      ],
+      "summary": "대형주 반등 주도",
+      "reason": "기관/외인 관심 포착",
+      "chart": "박스권 상단 돌파 시도",
+      "news": "반도체 장비 수혜"
+    },
+    {
+      "name": "롯데에너지머티리얼즈",
+      "market": "KOSPI",
+      "pct": "+4.52%",
+      "isUp": true,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "-3.5%~+4.5% 구간 인근",
+      "accumulationClue": "거래대금 동반 안정적 상승",
+      "playPlan": "지지선 이탈 여부 관찰",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "2차전지",
+        "코스피"
+      ],
+      "summary": "2차전지 관련 매수 유입",
+      "reason": "저가 매수세 유입",
+      "chart": "바닥권 탈피 시도",
+      "news": "배터리 소재 이슈"
+    },
+    {
+      "name": "진에어",
+      "market": "KOSPI",
+      "pct": "+5.93%",
+      "isUp": true,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "-3.5%~+4.5% 구간 인근",
+      "accumulationClue": "거래대금과 함께 반등",
+      "playPlan": "단기 추세 추종",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "항공",
+        "코스피"
+      ],
+      "summary": "항공주 반등세",
+      "reason": "수급 유입",
+      "chart": "양봉 형성",
+      "news": "여행/항공 수요 기대"
+    },
+    {
+      "name": "KG케미칼",
+      "market": "KOSPI",
+      "pct": "+5.02%",
+      "isUp": true,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "-3.5%~+4.5% 구간 인근",
+      "accumulationClue": "거래대금 상위권 진입",
+      "playPlan": "지지력 테스트",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "화학",
+        "코스피"
+      ],
+      "summary": "화학주 매수세 유입",
+      "reason": "거래대금 순위 상위",
+      "chart": "우상향 전환",
+      "news": "화학 섹터 순환매"
     }
   ],
   "sectors": [
     {
-      "title": "핀테크 · 결제",
-      "badge": "주도",
-      "summary": "웹케시, 더즌 상한가 및 쿠콘, 코나아이 등 핀테크 관련주 전반의 강한 상승세 기록",
+      "title": "로보틱스 및 인공지능",
+      "badge": "주도 테마",
+      "summary": "빅웨이브로보틱스, 브릴스 등 로봇 관련 종목군 중심 강세 지속",
+      "items": [
+        "빅웨이브로보틱스",
+        "브릴스"
+      ]
+    },
+    {
+      "title": "반도체 및 장비",
+      "badge": "강세 섹터",
+      "summary": "코츠테크놀로지, 텔레칩스, 넥스트칩 등 시스템반도체 및 관련 장비주 강세",
+      "items": [
+        "코츠테크놀로지",
+        "텔레칩스",
+        "넥스트칩",
+        "세미파이브"
+      ]
+    },
+    {
+      "title": "소프트웨어 및 IT",
+      "badge": "순환매",
+      "summary": "웹케시, 슈어소프트테크 등 소프트웨어 서비스 업종 수급 유입",
       "items": [
         "웹케시",
-        "더즌",
-        "쿠콘",
-        "코나아이",
-        "갤럭시아머니트리"
-      ]
-    },
-    {
-      "title": "AI · 소프트웨어",
-      "badge": "관심",
-      "summary": "인텔리빅스, 네오사피엔스, 래블업 등 AI 관련 종목들의 높은 거래대금 및 상승세",
-      "items": [
-        "네오사피엔스",
-        "래블업",
-        "인텔리빅스",
-        "에이엘로봇"
-      ]
-    },
-    {
-      "title": "인버스 · 헤지상품",
-      "badge": "방어",
-      "summary": "코스피 하락(-2.36%)에 따른 인버스 상품 및 ETN으로 자금 집중",
-      "items": [
-        "SOL SK하이닉스선물단일종목인버스2X",
-        "삼성 인버스 2X 코스피200 선물 ETN B",
-        "KB 인버스 2X KOSPI 200 선물 ETN B",
-        "미래에셋 인버스 2X 코스피200 선물 ETN B",
-        "PLUS 200선물인버스2X"
+        "슈어소프트테크"
       ]
     }
   ],
   "news": [
     {
-      "title": "AI 인기 시들? 관록의 차?' 샐러드 제조·AI 기업, 청약 '희비'",
+      "title": "신한증권 \"퇴직연금 원리금보장 수익률 증권업 최상위 사업자\"",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 김태종 기자 = 같은 날 공모주 청약을 마친 &apos;샐러드·가정간편식(HMR) 전문 제조기업&apos; 엠디에스코리아와 &apos;인공지능(AI) 솔...",
+      "summary": "신한투자증권은 '2026년 우수 퇴직연금사업자 평가'에서 원리금보장상품 수익률 성과 부문 증권업권 최상위 사업자로 선정됨.",
       "relatedStocks": []
     },
     {
-      "title": "위메이드맥스, 애프터마켓서 10%대 급등",
+      "title": "'월가 전설' 아이칸의 몰락…억만장자 밀려나고 회사도 신용위기",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 코스닥 상장사 위메이드맥스[101730]가 15일 애프터마켓에서 10%대 급등 중이다.",
+      "summary": "월스트리트 행동주의 투자자 칼 아이칸이 몰락의 길을 걸으며 신용위기에 직면함.",
       "relatedStocks": []
     },
     {
-      "title": "계룡건설 \"자회사 케이알디앤디 주식 247억원에 추가취득\"",
+      "title": "신한운용 '마이크론커버드콜채권혼합' ETF, 첫 분배금 주당 70원",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 코스피 상장사 계룡건설[013580]은 부동산업 및 임대업 자회사 케이알디앤디의 주식 273만9천408주를 약 247억원에 추...",
+      "summary": "신한자산운용의 해당 ETF가 첫 월 분배금으로 주당 70원을 지급함.",
       "relatedStocks": []
     },
     {
-      "title": "올릭스, 450억원 규모 제3자 배정 유상증자 결정",
+      "title": "다올증권, '해킹 시도'로 중단했던 홈피 서비스 17일 재개",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 코스닥 상장사 올릭스[226950]는 운영자금 등 약 410억원을 조달하고자 제3자배정 유상증자를 결정했다고 15일 공시했다.",
+      "summary": "다올투자증권은 해킹 시도로 잠정 중단했던 홈페이지 서비스를 오는 17일 0시부터 재개한다고 밝힘.",
       "relatedStocks": []
     },
     {
-      "title": "산업은행, KDB생명 1조원 유증 추진…\"조기에 매각 여건 조성\"",
+      "title": "코스피 2%대 하락, 장중 또 5천피 아래로…코스닥 1%대↓(종합)",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 김지연 기자 = 산업은행이 매각을 추진하는 KDB생명에 1조원의 유상증자를 추진한다고 15일 밝혔다.",
+      "summary": "코스피가 장 초반 2% 넘게 하락해 약세를 보이고 코스닥도 동반 하락함.",
       "relatedStocks": []
     },
     {
-      "title": "효성 김광오 신임 대표이사 취임",
+      "title": "삼전 2%대 하락, 장중 시총 1천조 밑으로…하이닉스 4%↓",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 박초롱 기자 = 효성그룹의 지주사인 ㈜효성 신임 대표이사로 김광오(62) 사장이 취임했다.",
-      "relatedStocks": []
+      "summary": "미국 추가 긴축과 AI 투자 우려 지속으로 뉴욕증시 관련주가 하락한 영향에 국내 반도체주 약세 기록.",
+      "relatedStocks": [
+        "삼성전자",
+        "SK하이닉스"
+      ]
     },
     {
-      "title": "강호동 농협중앙회장, 한국협동조합협의회장 취임",
+      "title": "11월 전남광주 취업자 1만1천명 증가",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 김수연 기자 = 농협중앙회는 강호동 회장이 15일 서울 노량진수산시장에서 열린 한국협동조합협의회 회장단 회의에서 협의회 신임 ...",
+      "summary": "11월 전남광주통합특별시 취업자가 전년 동월 대비 증가함.",
       "relatedStocks": []
     },
     {
-      "title": "'비상경영' 대동, 서울사무소·임직원용 사택 매각 추진",
+      "title": "수은, CJ올리브영 협력기업 해외 진출 돕는다",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 구정모 기자 = 실적 부진과 재무 부담으로 비상경영 체제에 돌입한 농기계 업체 대동[000490]이 유동성을 확보하기 위해 서...",
+      "summary": "한국수출입은행은 CJ올리브영과 상생협약을 체결함.",
+      "relatedStocks": [
+        "CJ올리브영"
+      ]
+    },
+    {
+      "title": "강서 국회대로 인근 도심복합사업 속도…지구지정 막바지",
+      "source": "연합뉴스 경제",
+      "category": "마감뉴스",
+      "summary": "LH가 서울 강서 국회대로 인근 도심 공공주택 복합사업에 대한 공익성 협의를 진행 중임.",
+      "relatedStocks": []
+    },
+    {
+      "title": "원주시, 청년이 머무는 도시 만든다…중장기 계획 마련",
+      "source": "연합뉴스 경제",
+      "category": "마감뉴스",
+      "summary": "원주시가 향후 5년간 추진할 청년정책의 밑그림을 마련함.",
+      "relatedStocks": []
+    },
+    {
+      "title": "대한민국역사박물관, 우리은행과 근현대 금융사 연구 '맞손'",
+      "source": "연합뉴스 경제",
+      "category": "마감뉴스",
+      "summary": "대한민국역사박물관은 우리은행과 한국 근현대 금융사 가치 연구를 위한 업무협약을 체결함.",
+      "relatedStocks": [
+        "우리은행"
+      ]
+    },
+    {
+      "title": "노동장관 \"정년연장 대상자 11만명…청년 채용 줄지 않게 지원\"",
+      "source": "연합뉴스 경제",
+      "category": "마감뉴스",
+      "summary": "고용노동부 장관이 정년연장 직접 대상자를 추산하고 청년 채용 지원 방안을 언급함.",
       "relatedStocks": []
     }
   ]
