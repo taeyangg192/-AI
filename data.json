@@ -1,5 +1,5 @@
 {
-  "dateLabel": "2026년 12월 17일 (목) 시황 업데이트 (17:19 KST)",
+  "dateLabel": "2026년 12월 17일 (목) 시황 업데이트 (19:51 KST)",
   "newsDateLabel": "12/17 기준",
   "kospiClose": "5,153.66",
   "kospiChange": "+2.26% (+113.97pt)",
@@ -8,7 +8,7 @@
   "topTheme": "보안 및 AI 관련주",
   "marketDirection": "코스피 강세(+2.26%) · 코스닥 강세(+1.49%) → 양지수 동반 상승 · 눌림 선점 유리",
   "moneyFlowSummary": "엔키화이트햇 및 안랩 등 보안 관련주로 대규모 자금 유입",
-  "supplyNote": "외국인 및 기관 동반 매수 우위",
+  "supplyNote": "무료 공개 데이터 기반 1차 필터입니다. 실제 체결강도·수급 반전은 증권사 앱·HTS에서 확인하세요.",
   "foreignTop": [
     "엔키화이트햇",
     "안랩"
@@ -20,107 +20,297 @@
   "compressedPicks": [
     {
       "role": "주도 섹터 후발주",
-      "name": "윈스테크넷",
+      "name": "엔키화이트햇",
       "market": "KOSDAQ",
-      "pct": "+27.94%",
-      "reason": "보안 섹터 강세 속 높은 거래대금 동반한 후발주",
-      "htsCheck": "시초가 형성 후 거래대금 유지 여부 및 호가 잔량 확인"
+      "pct": "+27.20%",
+      "sectorTag": "1055493백만",
+      "reason": "거래대금 1,055,493백만 동반 강세 (후속 수급)",
+      "htsCheck": "전일 종가·단기 이평선 눌림 지지 및 체결강도 100% 이상 체크"
     },
     {
       "role": "대장주 갭 관찰",
       "name": "뉴온",
       "market": "KOSDAQ",
       "pct": "+30.00%",
-      "reason": "상한가 기록 및 상승률 상위 종목",
-      "htsCheck": "시가 갭상승 이후 차익실현 물량 소화 과정 체크"
+      "sectorTag": "순위 1",
+      "reason": "상한가 마감 (순위 #1)",
+      "htsCheck": "익일 시초가 갭 형성 후 시가 이탈 여부 및 매물 소화 관찰"
     }
   ],
   "stocks": [
     {
       "name": "엔키화이트햇",
       "market": "KOSDAQ",
-      "pct": "+25.04%",
+      "pct": "+27.20%",
       "isUp": true,
+      "sectorTag": "1055493백만",
+      "turnoverMillion": 1055493.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "압도적인 거래대금 동반",
-      "playPlan": "분봉 20일선 지지 여부 확인",
+      "accumulationClue": "등락 +27.20% · 거래대금 1,055,493백만 관측",
+      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
       "categories": [
         "turnover",
         "gainer"
       ],
       "tags": [
-        "보안",
-        "거래대금"
+        "거래대금 상위",
+        "1,055,493백만"
       ],
-      "summary": "보안 관련주 거래대금 최상위 종목",
-      "reason": "막대한 거래대금 유입으로 주도주 역할 수행",
-      "chart": "장대양봉 형성 후 고가권 횡보",
-      "news": "보안 관련 이슈 부각"
+      "summary": "종가 82,300원 · 1,055,493백만",
+      "reason": "거래대금 상위권 (+27.20%)",
+      "chart": "종가 82,300원 (+27.20%)",
+      "news": "거래대금 상위 종목",
+      "peers": []
     },
     {
       "name": "안랩",
       "market": "KOSDAQ",
-      "pct": "+27.76%",
+      "pct": "+30.00%",
       "isUp": true,
+      "sectorTag": "399724백만",
+      "turnoverMillion": 399724.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "대규모 거래대금 유입",
-      "playPlan": "전고점 돌파 여부 체크",
+      "accumulationClue": "등락 +30.00% · 거래대금 399,724백만 관측",
+      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
       "categories": [
         "turnover",
-        "gainer"
+        "gainer",
+        "limit"
       ],
       "tags": [
-        "보안",
-        "대형주"
+        "거래대금 상위",
+        "399,724백만"
       ],
-      "summary": "보안 섹터 대표 대장주",
-      "reason": "섹터 전반의 상승을 견인",
-      "chart": "거래량 동반한 급등 흐름",
-      "news": "금융권 해킹 이슈 등에 따른 보안주 강세"
+      "summary": "종가 318,500원 · 399,724백만",
+      "reason": "거래대금 상위권 (+30.00%)",
+      "chart": "종가 318,500원 (+30.00%)",
+      "news": "거래대금 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "LG전자",
+      "market": "KOSPI",
+      "pct": "+8.01%",
+      "isUp": true,
+      "sectorTag": "169758백만",
+      "turnoverMillion": 169758.0,
+      "signalTag": "거래대금 상위",
+      "priceZone": "중간 등락 구간",
+      "accumulationClue": "등락 +8.01% · 거래대금 169,758백만 관측",
+      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "거래대금 상위",
+        "169,758백만"
+      ],
+      "summary": "종가 161,800원 · 169,758백만",
+      "reason": "거래대금 상위권 (+8.01%)",
+      "chart": "종가 161,800원 (+8.01%)",
+      "news": "거래대금 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "윈스테크넷",
+      "market": "KOSDAQ",
+      "pct": "+29.81%",
+      "isUp": true,
+      "sectorTag": "167178백만",
+      "turnoverMillion": 167178.0,
+      "signalTag": "거래대금 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "등락 +29.81% · 거래대금 167,178백만 관측",
+      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
+      "categories": [
+        "turnover",
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "거래대금 상위",
+        "167,178백만"
+      ],
+      "summary": "종가 24,300원 · 167,178백만",
+      "reason": "거래대금 상위권 (+29.81%)",
+      "chart": "종가 24,300원 (+29.81%)",
+      "news": "거래대금 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "한국정보통신",
+      "market": "KOSDAQ",
+      "pct": "+14.45%",
+      "isUp": true,
+      "sectorTag": "131835백만",
+      "turnoverMillion": 131835.0,
+      "signalTag": "거래대금 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "등락 +14.45% · 거래대금 131,835백만 관측",
+      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "거래대금 상위",
+        "131,835백만"
+      ],
+      "summary": "종가 11,720원 · 131,835백만",
+      "reason": "거래대금 상위권 (+14.45%)",
+      "chart": "종가 11,720원 (+14.45%)",
+      "news": "거래대금 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "원익IPS",
+      "market": "KOSDAQ",
+      "pct": "+11.10%",
+      "isUp": true,
+      "sectorTag": "93852백만",
+      "turnoverMillion": 93852.0,
+      "signalTag": "거래대금 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "등락 +11.10% · 거래대금 93,852백만 관측",
+      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "거래대금 상위",
+        "93,852백만"
+      ],
+      "summary": "종가 79,100원 · 93,852백만",
+      "reason": "거래대금 상위권 (+11.10%)",
+      "chart": "종가 79,100원 (+11.10%)",
+      "news": "거래대금 상위 종목",
+      "peers": []
     },
     {
       "name": "뉴온",
       "market": "KOSDAQ",
       "pct": "+30.00%",
       "isUp": true,
+      "sectorTag": "순위 1",
+      "turnoverMillion": 390.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "상한가 안착",
-      "playPlan": "익일 시가 갭상승률 및 체결강도 확인",
+      "accumulationClue": "등락 +30.00% 상승률 상위권",
+      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "상한가"
+        "상승률 상위",
+        "KOSDAQ"
       ],
-      "summary": "상한가 기록 종목",
-      "reason": "매수세 집중되며 상한가 마감",
-      "chart": "상한가 잔량 누적",
-      "news": "개별 호재 및 수급 집중"
+      "summary": "종가 1,521원 · +30.00%",
+      "reason": "상승률 상위 (+30.00%)",
+      "chart": "종가 1,521원 (+30.00%)",
+      "news": "상승률 상위 종목",
+      "peers": []
     },
     {
-      "name": "윈스테크넷",
+      "name": "삼기",
       "market": "KOSDAQ",
-      "pct": "+27.94%",
+      "pct": "+29.87%",
       "isUp": true,
-      "signalTag": "상승률 상위",
+      "sectorTag": "8772백만",
+      "turnoverMillion": 8772.0,
+      "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "거래대금 상위권 동반",
-      "playPlan": "조정 시 분할 매수 관점 접근",
+      "accumulationClue": "등락 +29.87% 상승률 상위권",
+      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
       "categories": [
-        "turnover",
-        "gainer"
+        "gainer",
+        "limit"
       ],
       "tags": [
-        "보안"
+        "상승률 상위",
+        "KOSDAQ"
       ],
-      "summary": "보안 테마 강세 속 급등",
-      "reason": "보안 관련주 동반 상승",
-      "chart": "우상향 패턴 유지",
-      "news": "보안 관련 이슈"
+      "summary": "종가 2,165원 · +29.87%",
+      "reason": "상승률 상위 (+29.87%)",
+      "chart": "종가 2,165원 (+29.87%)",
+      "news": "상승률 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "자화전자",
+      "market": "KOSPI",
+      "pct": "+29.83%",
+      "isUp": true,
+      "sectorTag": "25154백만",
+      "turnoverMillion": 25154.0,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "등락 +29.83% 상승률 상위권",
+      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상승률 상위",
+        "KOSPI"
+      ],
+      "summary": "종가 21,500원 · +29.83%",
+      "reason": "상승률 상위 (+29.83%)",
+      "chart": "종가 21,500원 (+29.83%)",
+      "news": "상승률 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "E8",
+      "market": "KOSDAQ",
+      "pct": "+29.83%",
+      "isUp": true,
+      "sectorTag": "4034백만",
+      "turnoverMillion": 4034.0,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "등락 +29.83% 상승률 상위권",
+      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상승률 상위",
+        "KOSDAQ"
+      ],
+      "summary": "종가 2,115원 · +29.83%",
+      "reason": "상승률 상위 (+29.83%)",
+      "chart": "종가 2,115원 (+29.83%)",
+      "news": "상승률 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "대호특수강",
+      "market": "KOSDAQ",
+      "pct": "+29.83%",
+      "isUp": true,
+      "sectorTag": "순위 6",
+      "turnoverMillion": 769.0,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "등락 +29.83% 상승률 상위권",
+      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상승률 상위",
+        "KOSDAQ"
+      ],
+      "summary": "종가 2,285원 · +29.83%",
+      "reason": "상승률 상위 (+29.83%)",
+      "chart": "종가 2,285원 (+29.83%)",
+      "news": "상승률 상위 종목",
+      "peers": []
     }
   ],
   "sectors": [
@@ -137,51 +327,60 @@
   ],
   "news": [
     {
-      "title": "4대 은행 모두 해킹 피해…AI 공격 진화에 금융권 비상(종합)",
+      "title": "한샘, 애프터마켓서 10%대 급등",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "KB국민은행, 신한은행, 하나은행에 이어 우리은행에서도 해킹에 따른 개인정보 유출 사고 발생",
-      "relatedStocks": [
-        "안랩",
-        "엔키화이트햇",
-        "윈스테크넷"
-      ]
+      "summary": "(서울=연합뉴스) 코스피 상장사 한샘[009240]이 17일 애프터마켓에서 10%대 급등 중이다.",
+      "relatedStocks": []
     },
     {
-      "title": "SK하이닉스, 20조원 규모 2차 자사주 매입 완료",
+      "title": "금융위, 은행권 해킹 비상에 5대 지주·은행 소집한다",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "SK하이닉스가 20조원 규모의 2차 자사주 매입을 마감함",
-      "relatedStocks": [
-        "SK하이닉스"
-      ]
+      "summary": "(서울=연합뉴스) 김지연 한지훈 강류나 기자 = 금융위원회가 최근 잇달아 해킹 피해가 발생한 5대 지주와 은행을 다음 주 소집할 것으로 17일 ...",
+      "relatedStocks": []
     },
     {
-      "title": "효성티앤씨 \"중국 계열사에 608억원 출자\"",
+      "title": "폴라리스AI파마, 75억유증…폴라리스오피스 등에 3자 배정",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "효성티앤씨가 중국 계열사에 대규모 출자를 진행함",
-      "relatedStocks": [
-        "효성티앤씨"
-      ]
+      "summary": "(서울=연합뉴스) 코스닥 상장사 폴라리스AI파마[041910]는 채무상환자금 등 약 75억원을 조달하고자 제3자배정 유상증자를 결정했다고 17일...",
+      "relatedStocks": []
     },
     {
-      "title": "SK이노베이션, 인천석화 지분 50% 비톨에 9천억원 매각",
+      "title": "中 CXMT, 통신장비업체 ZTE에 4천551억 투자…지분 3% 확보",
+      "source": "연합뉴스 증시",
+      "category": "마감뉴스",
+      "summary": "(상하이=연합뉴스) 차병섭 특파원 = 삼성전자·SK하이닉스 주도의 메모리 반도체 시장에 도전 중인 중국 창신메모리(CXMT)가 통신장비업체 중싱...",
+      "relatedStocks": []
+    },
+    {
+      "title": "보이스피싱 피해 때 카드사 한 곳에 신고…모든 카드 정지 가능",
+      "source": "연합뉴스 증시",
+      "category": "마감뉴스",
+      "summary": "(서울=연합뉴스) 김지연 기자 = 앞으로 보이스피싱 피해를 봤거나 피해가 의심될 때 카드사 한 곳에만 신고해도 다른 카드사의 카드까지 한꺼번에 ...",
+      "relatedStocks": []
+    },
+    {
+      "title": "우리은행, 희망퇴직 실시…기본급 최대 31개월치 특별퇴직금",
+      "source": "연합뉴스 증시",
+      "category": "마감뉴스",
+      "summary": "(서울=연합뉴스) 이도흔 기자 = 우리은행이 올해 희망퇴직 조건을 공개했다.",
+      "relatedStocks": []
+    },
+    {
+      "title": "뉴라이즌, UNIST에 청년 창업 발전 기금 5천만원 기탁",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "SK이노베이션이 자회사 지분 매각을 통해 재무구조 개선 추진",
-      "relatedStocks": [
-        "SK이노베이션"
-      ]
+      "summary": "(울산=연합뉴스) 김용태 기자 = 울산과학기술원(UNIST)은 산업용 필터 소재를 사업화한 스타트업 뉴라이즌으로부터 발전 기금 5천만원을 기탁받...",
+      "relatedStocks": []
     },
     {
-      "title": "[바이오스냅] 셀트리온, 안과질환 치료제 '아이덴젤트' 브라질 출시",
+      "title": "[경제스냅] 우리금융, 보호아동 6천500명에 꿈 응원상자 전달",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "셀트리온이 중남미 최대 제약 시장인 브라질에 안과질환 치료제 출시",
-      "relatedStocks": [
-        "셀트리온"
-      ]
+      "summary": "▲ 우리금융미래재단은 전국 보호아동 6천500명에게 총 8억원 규모의 크리스마스 선물 &apos;우리는 해&apos; 꿈 응원상자를 전달했다고 17일 밝혔다. 임...",
+      "relatedStocks": []
     }
   ]
 }
