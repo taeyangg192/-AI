@@ -69,25 +69,76 @@
           id="searchInput"
           type="text"
           placeholder="종목·섹터·관측 검색..."
-          class="w-44 sm:w-52 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-rose-500"
+          class="w-40 sm:w-48 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-rose-500"
         />
         <button
           id="refreshBtn"
           onclick="manualRefresh()"
-          class="px-3.5 py-2 text-sm font-bold bg-[#1c2334] hover:bg-bgHover text-white border border-borderSubtle rounded-xl transition"
+          class="px-3 py-2 text-sm font-bold bg-[#1c2334] hover:bg-bgHover text-white border border-borderSubtle rounded-xl transition"
         >
-          ↻ 최신 반영
+          ↻ 갱신
+        </button>
+        <button
+          onclick="toggleJournalPanel()"
+          class="px-3 py-2 text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 rounded-xl transition"
+        >
+          📓 매매일지 <span id="headerJournalCount" class="font-mono text-xs">(0)</span>
         </button>
         <button
           onclick="toggleDrawer()"
-          class="px-3.5 py-2 text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl transition"
+          class="px-3 py-2 text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl transition"
         >
-          + 종목/메모 추가
+          + 종목/메모
         </button>
       </div>
     </div>
   </header>
 
+  <!-- 별도 분리된 매매일지 패널 -->
+  <div id="journalDrawer" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <section class="glass-panel rounded-2xl p-4 sm:p-5 border border-emerald-500/40 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">📓 실전 연동 매매일지</h2>
+          <p class="text-xs text-slate-300 mt-0.5">대시보드 1차 필터 → MTS/HTS 실시간 확인 → 진입·청산·복기 기록</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="journalStatsBadge" class="text-xs font-bold font-mono px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200">기록 0건</span>
+          <button onclick="exportJournalJson()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1c2334] hover:bg-bgHover text-slate-200 border border-borderSubtle">
+            JSON 내보내기
+          </button>
+          <button onclick="toggleJournalPanel()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">
+            닫기 ✕
+          </button>
+        </div>
+      </div>
+
+      <form onsubmit="handleJournalSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3.5 rounded-xl bg-[#0e1320] border border-borderSubtle">
+        <input required id="jStockName" type="text" placeholder="종목명" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
+        <select id="jRole" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white">
+          <option value="눌림·선점 후보">눌림·선점 후보</option>
+          <option value="주도 섹터 후발주">주도 섹터 후발주</option>
+          <option value="대장주 갭 관찰">대장주 갭 관찰</option>
+          <option value="기타 단타">기타 단타</option>
+        </select>
+        <input id="jSetup" type="text" placeholder="타점/체결강도 메모" class="md:col-span-3 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
+        <select id="jResult" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white">
+          <option value="관망/미진입">관망/미진입</option>
+          <option value="익절">익절</option>
+          <option value="손절">손절</option>
+          <option value="보유중">보유중</option>
+        </select>
+        <input id="jReview" type="text" placeholder="복기 메모" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
+        <button type="submit" class="md:col-span-1 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold">
+          저장
+        </button>
+      </form>
+
+      <div id="journalList" class="space-y-2.5"></div>
+    </section>
+  </div>
+
+  <!-- 종목/메모 추가 패널 -->
   <div id="addDrawer" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
     <div class="glass-panel rounded-2xl p-4 grid grid-cols-1 lg:grid-cols-2 gap-4 border border-rose-500/40">
       <div class="space-y-2">
@@ -163,18 +214,6 @@
       </div>
     </section>
 
-    <!-- 섹터별 합산 거래대금 & 자금 쏠림 감지 -->
-    <section class="glass-panel rounded-2xl p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="text-sm sm:text-base font-extrabold text-sky-300">📊 섹터별 합산 거래대금 & 자금 쏠림 감지</span>
-          <span id="sectorSurgeBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-500/40 font-bold">쏠림 분석 중</span>
-        </div>
-        <span class="text-xs text-slate-300">섹터 칩 클릭 시 해당 섹터 종목 필터링</span>
-      </div>
-      <div id="sectorFlowBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-    </section>
-
     <!-- 1차 압축 관심후보 3선 -->
     <section class="glass-panel rounded-2xl p-4 border border-amber-500/40 bg-gradient-to-r from-[#171d2c] to-[#1a1826] space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -190,7 +229,7 @@
     <!-- 메인 종목 그리드 & 우측 섹터/뉴스 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <section class="lg:col-span-8 space-y-4">
+      <section class="lg:col-span-8 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="setStockFilter('all')" data-filter="all" id="allFilterBtn" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-900">전체</button>
@@ -199,10 +238,13 @@
             <button onclick="setStockFilter('gainer')" data-filter="gainer" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-bgCard text-slate-200 hover:bg-bgHover border border-borderSubtle">🚀 상승률 상위</button>
             <button onclick="setStockFilter('limit')" data-filter="limit" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-bgCard text-slate-200 hover:bg-bgHover border border-borderSubtle">🔺 상한가</button>
           </div>
-          <span id="activeSectorFilterBadge" class="text-xs text-slate-300">카드 클릭 시 상세</span>
+          <span class="text-xs text-slate-300">카드 클릭 시 상세</span>
         </div>
 
-        <div id="stockGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        <!-- 섹터별 거래대금 합산 & 쏠림 칩 바 (필터 바 바로 아래 깔끔한 칩 형태) -->
+        <div id="sectorChipBar" class="flex flex-wrap items-center gap-2 pt-0.5"></div>
+
+        <div id="stockGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1"></div>
       </section>
 
       <aside class="lg:col-span-4 space-y-4">
@@ -224,45 +266,6 @@
       </aside>
 
     </div>
-
-    <!-- 매매일지 섹션 -->
-    <section id="journalSection" class="glass-panel rounded-2xl p-4 sm:p-5 border border-emerald-500/35 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-white">📓 실전 연동 매매일지</h2>
-          <p class="text-xs text-slate-300 mt-0.5">대시보드 1차 필터 → MTS/HTS 실시간 확인 → 진입·청산·복기 기록</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="journalStatsBadge" class="text-xs font-bold font-mono px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200">기록 0건</span>
-          <button onclick="exportJournalJson()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1c2334] hover:bg-bgHover text-slate-200 border border-borderSubtle">
-            JSON 내보내기
-          </button>
-        </div>
-      </div>
-
-      <form onsubmit="handleJournalSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3.5 rounded-xl bg-[#0e1320] border border-borderSubtle">
-        <input required id="jStockName" type="text" placeholder="종목명 (예: 코나아이)" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
-        <select id="jRole" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white">
-          <option value="눌림·선점 후보">눌림·선점 후보</option>
-          <option value="주도 섹터 후발주">주도 섹터 후발주</option>
-          <option value="대장주 갭 관찰">대장주 갭 관찰</option>
-          <option value="기타 단타">기타 단타</option>
-        </select>
-        <input id="jSetup" type="text" placeholder="타점/근거 (예: 분봉 지지 + 체결강도 110%)" class="md:col-span-3 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
-        <select id="jResult" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white">
-          <option value="관망/미진입">관망/미진입</option>
-          <option value="익절">익절</option>
-          <option value="손절">손절</option>
-          <option value="보유중">보유중</option>
-        </select>
-        <input id="jReview" type="text" placeholder="복기 메모 (실수/잘한 점)" class="md:col-span-2 px-3 py-2 text-sm bg-[#0b0e14] border border-borderSubtle rounded-xl text-white" />
-        <button type="submit" class="md:col-span-1 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold">
-          저장
-        </button>
-      </form>
-
-      <div id="journalList" class="space-y-2.5"></div>
-    </section>
 
   </main>
 
@@ -323,7 +326,7 @@
     const NON_COMMON_REGEX = /(인버스|레버리지|선물|ETN|ETF|KODEX|TIGER|KBSTAR|SOL\s|ACE\s|PLUS\s|RISE\s|HANARO|KOSEF|ARIRANG|WOORI|스팩|리츠|채권|원유|천연가스|국고채|달러|금현물|은선물|\d*우[A-Z]?$)/i;
 
     const SECTOR_MATCHERS = [
-      { sector: '반도체·AI', keys: ['반도체', '하이닉스', '삼성전자', 'HBM', 'AI', '온디바이스', '서버', '데이터센터', '소프트웨어', '로봇'] },
+      { sector: '반도체·AI', keys: ['반도체', '하이닉스', '삼성전자', 'HBM', 'AI', '온디바이스', '서버', '데이터센터', '소프트웨어', '로봇', '보안'] },
       { sector: '핀테크·결제', keys: ['핀테크', '결제', '페이', 'PG', '마이데이터', 'STO', '블록체인', '가상자산', '토큰'] },
       { sector: '방산·우주', keys: ['방산', '항공', '우주', '미사일', '드론', '탄약', '해군'] },
       { sector: '조선·해운·물류', keys: ['조선', '해운', '선박', '물류', '항만', '컨테이너', '운임'] },
@@ -337,6 +340,15 @@
       return !NON_COMMON_REGEX.test(nm);
     }
 
+    function isValidSectorName(val) {
+      const s = String(val || '').trim();
+      if (!s || s.length < 2 || s.length > 16) return false;
+      // 숫자·백만·억·순위·상위·구간 등 지표/금액 문구는 섹터 이름에서 배제
+      if (/^[\d,+.\-\s억만원%]+$/.test(s)) return false;
+      if (/(백만|억|순위|상위|구간|선점|상한가|거래대금)/.test(s)) return false;
+      return true;
+    }
+
     function detectSectorClient(name, hints = []) {
       const text = `${name || ''} ${hints.join(' ')}`.toLowerCase();
       for (const rule of SECTOR_MATCHERS) {
@@ -345,10 +357,7 @@
         }
       }
       for (const h of hints) {
-        const clean = String(h || '').replace(/[^\uAC00-\uD7A3A-Za-z0-9·/ ]/g, '').trim();
-        if (clean.length >= 2 && clean.length <= 14 && !clean.includes('구간') && !clean.includes('상위')) {
-          return clean;
-        }
+        if (isValidSectorName(h)) return String(h).trim();
       }
       return '기타·개별주';
     }
@@ -370,7 +379,7 @@
     }
 
     function formatMillionToEok(mil) {
-      if (!mil || mil <= 0) return '거래대금 집계 전';
+      if (!mil || mil <= 0) return '-';
       if (mil >= 10000) return `${(mil / 100).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}억`;
       return `${Math.round(mil).toLocaleString('ko-KR')}백만`;
     }
@@ -395,12 +404,19 @@
     }
 
     function toggleDrawer() {
+      document.getElementById('journalDrawer').classList.add('hidden');
       document.getElementById('addDrawer').classList.toggle('hidden');
     }
 
-    function renderSectorFlow() {
-      const bar = document.getElementById('sectorFlowBar');
-      const badge = document.getElementById('sectorSurgeBadge');
+    function toggleJournalPanel() {
+      document.getElementById('addDrawer').classList.add('hidden');
+      document.getElementById('journalDrawer').classList.toggle('hidden');
+      renderJournal();
+    }
+
+    // 필터 바 아래 깔끔한 섹터 칩 렌더
+    function renderSectorChipBar() {
+      const bar = document.getElementById('sectorChipBar');
       if (!bar) return;
 
       const commons = getAllStocks().filter(s => isCommonStockClient(s.name));
@@ -408,7 +424,10 @@
       let totalMil = 0;
 
       for (const st of commons) {
-        const sec = st.sectorTag || detectSectorClient(st.name, [st.sector, st.priceZone]);
+        const rawSec = st.sectorTag || '';
+        const sec = isValidSectorName(rawSec)
+          ? rawSec.trim()
+          : detectSectorClient(st.name, [st.sector, st.priceZone]);
         const mil = parseTurnoverMillionClient(st);
         totalMil += mil;
         const prev = map.get(sec) || { sector: sec, sumMil: 0, count: 0 };
@@ -419,57 +438,47 @@
 
       const ranked = Array.from(map.values()).sort((a, b) => b.sumMil - a.sumMil);
       if (ranked.length === 0) {
-        bar.innerHTML = `<div class="col-span-full text-xs text-slate-300">종목 데이터 반영 후 섹터별 거래대금 합계가 표시됩니다.</div>`;
-        if (badge) badge.textContent = '대기 중';
+        bar.innerHTML = '';
         return;
       }
 
-      const top = ranked[0];
-      const topShare = totalMil > 0 ? Math.round((top.sumMil / totalMil) * 100) : 0;
-      if (badge) {
-        badge.textContent = totalMil > 0
-          ? `쏠림 1위: ${top.sector} (${topShare}%)`
-          : `상위 섹터: ${top.sector}`;
-      }
+      const allChipClass = !selectedSectorFilter
+        ? 'bg-sky-500/20 text-sky-200 border-sky-400'
+        : 'bg-[#131722] text-slate-300 border-borderSubtle hover:bg-bgHover';
 
-      bar.innerHTML = ranked.slice(0, 4).map((row, idx) => {
+      const chipsHtml = ranked.slice(0, 4).map((row, idx) => {
         const share = totalMil > 0 ? Math.round((row.sumMil / totalMil) * 100) : 0;
         const isSelected = selectedSectorFilter === row.sector;
-        const isSurge = idx === 0 && share >= 25;
+        const amtText = row.sumMil > 0 ? ` · ${formatMillionToEok(row.sumMil)}` : '';
+        const shareText = totalMil > 0 ? ` (${share}%)` : '';
+        const surgeTag = idx === 0 && share >= 25 ? ' 🔥쏠림' : '';
+
         return `
           <button
             onclick="toggleSectorFilter('${String(row.sector).replace(/'/g, "\\'")}')"
-            class="text-left p-3 rounded-xl border transition ${
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
               isSelected
-                ? 'bg-sky-500/20 border-sky-400'
-                : isSurge
-                  ? 'bg-[#1a1829] border-rose-500/50 hover:bg-bgHover'
-                  : 'bg-[#0e1320] border-borderSubtle hover:bg-bgHover'
+                ? 'bg-sky-500 text-slate-950 border-sky-400'
+                : 'bg-[#131722] text-slate-200 border-borderSubtle hover:bg-bgHover'
             }"
           >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-extrabold text-white truncate">${row.sector}</span>
-              <span class="text-xs font-extrabold font-mono px-2 py-0.5 rounded ${
-                isSurge ? 'bg-rose-500/25 text-rose-200' : 'bg-sky-500/20 text-sky-200'
-              }">${totalMil > 0 ? share + '%' : row.count + '종목'}</span>
-            </div>
-            <div class="text-xs text-slate-300 mt-1 font-mono">
-              합계 ${formatMillionToEok(row.sumMil)} · ${row.count}종목
-            </div>
+            ${row.sector}${shareText}${amtText}${surgeTag}
           </button>
         `;
       }).join('');
+
+      bar.innerHTML = `
+        <span class="text-xs font-extrabold text-slate-400 mr-1">섹터 수급:</span>
+        <button onclick="toggleSectorFilter('')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${allChipClass}">
+          전체 섹터
+        </button>
+        ${chipsHtml}
+      `;
     }
 
     function toggleSectorFilter(sectorName) {
       selectedSectorFilter = selectedSectorFilter === sectorName ? '' : sectorName;
-      const badge = document.getElementById('activeSectorFilterBadge');
-      if (badge) {
-        badge.textContent = selectedSectorFilter
-          ? `섹터 필터: ${selectedSectorFilter} (다시 클릭 시 해제)`
-          : '카드 클릭 시 상세';
-      }
-      renderSectorFlow();
+      renderSectorChipBar();
       renderStocks();
     }
 
@@ -492,7 +501,7 @@
             name: accPick.name,
             market: accPick.market,
             pct: accPick.pct,
-            sectorTag: accPick.sectorTag || detectSectorClient(accPick.name),
+            sectorTag: isValidSectorName(accPick.sectorTag) ? accPick.sectorTag : detectSectorClient(accPick.name),
             reason: accPick.accumulationClue || '등락폭 제한 구간 거래대금 포착',
             htsCheck: accPick.playPlan || '분봉 지지선 및 수급 유입 확인'
           });
@@ -506,7 +515,7 @@
             name: runnerUp.name,
             market: runnerUp.market,
             pct: runnerUp.pct,
-            sectorTag: runnerUp.sectorTag || detectSectorClient(runnerUp.name),
+            sectorTag: isValidSectorName(runnerUp.sectorTag) ? runnerUp.sectorTag : detectSectorClient(runnerUp.name),
             reason: runnerUp.accumulationClue || '거래대금 동반 강세 종목',
             htsCheck: runnerUp.playPlan || '눌림 지지 및 체결강도 100% 이상 체크'
           });
@@ -520,7 +529,7 @@
             name: leader.name,
             market: leader.market,
             pct: leader.pct,
-            sectorTag: leader.sectorTag || detectSectorClient(leader.name),
+            sectorTag: isValidSectorName(leader.sectorTag) ? leader.sectorTag : detectSectorClient(leader.name),
             reason: leader.accumulationClue || '상한가 마감 대장주',
             htsCheck: leader.playPlan || '익일 시초가 갭 형성 후 지지 여부 관찰'
           });
@@ -536,7 +545,7 @@
       box.innerHTML = list.slice(0, 3).map((item, idx) => {
         const chgNum = parseChangeNumber(item.pct);
         const pctColor = chgNum >= 0 ? 'text-krUp bg-krUp/20' : 'text-krDown bg-krDown/20';
-        const secLabel = item.sectorTag || detectSectorClient(item.name);
+        const secLabel = isValidSectorName(item.sectorTag) ? item.sectorTag : detectSectorClient(item.name);
         return `
           <div
             onclick="openStockByName('${String(item.name).replace(/'/g, "\\'")}')"
@@ -584,7 +593,12 @@
       let stocks = [...allStocks];
 
       if (selectedSectorFilter) {
-        stocks = stocks.filter(s => (s.sectorTag || detectSectorClient(s.name, [s.sector])) === selectedSectorFilter);
+        stocks = stocks.filter(s => {
+          const sec = isValidSectorName(s.sectorTag)
+            ? String(s.sectorTag).trim()
+            : detectSectorClient(s.name, [s.sector, s.priceZone]);
+          return sec === selectedSectorFilter;
+        });
       }
 
       if (currentFilter === 'accumulation') {
@@ -636,7 +650,9 @@
           : `${numChange >= 0 ? '+' : ''}${numChange.toFixed(2)}%`;
         const isLimit = Boolean(stock.isLimitUp) || numChange >= 29.5;
         const isAcc = isCommonStockClient(stock.name) && Array.isArray(stock.categories) && stock.categories.includes('accumulation');
-        const secTag = stock.sectorTag || detectSectorClient(stock.name, [stock.sector]);
+        const secTag = isValidSectorName(stock.sectorTag)
+          ? String(stock.sectorTag).trim()
+          : detectSectorClient(stock.name, [stock.sector, stock.priceZone]);
 
         const badgeBg = isLimit
           ? 'bg-krUp text-white'
@@ -734,6 +750,8 @@
     function renderJournal() {
       const box = document.getElementById('journalList');
       const badge = document.getElementById('journalStatsBadge');
+      const headerCnt = document.getElementById('headerJournalCount');
+      if (headerCnt) headerCnt.textContent = `(${journalEntries.length})`;
       if (!box) return;
 
       const winCnt = journalEntries.filter(x => x.result === '익절').length;
@@ -827,7 +845,10 @@
       document.getElementById('jStockName').value = stock.name || '';
       document.getElementById('jSetup').value = stock.playPlan || stock.accumulationClue || '';
       closeStockModal();
-      document.getElementById('journalSection').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('addDrawer').classList.add('hidden');
+      document.getElementById('journalDrawer').classList.remove('hidden');
+      renderJournal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`'${stock.name}' 내용을 매매일지 입력창에 불러왔어.`);
     }
 
@@ -870,7 +891,9 @@
         isUp ? 'bg-krUp/20 text-krUp' : 'bg-krDown/20 text-krDown'
       }`;
 
-      const secLabel = stock.sectorTag || detectSectorClient(stock.name, [stock.sector]);
+      const secLabel = isValidSectorName(stock.sectorTag)
+        ? String(stock.sectorTag).trim()
+        : detectSectorClient(stock.name, [stock.sector, stock.priceZone]);
       document.getElementById('modalSector').textContent = `${secLabel} · ${stock.priceZone || ''}`;
       document.getElementById('modalSupply').textContent = stock.accumulationClue || '';
 
@@ -922,7 +945,7 @@
         isUp: change >= 0,
         isLimitUp: change >= 29.5,
         isVolumeTop: true,
-        sectorTag: sector || detectSectorClient(name),
+        sectorTag: isValidSectorName(sector) ? sector : detectSectorClient(name),
         turnoverMillion: parseTurnoverMillionClient(clue),
         signalTag: '선점 1차 후보',
         priceZone: '직접 등록 구간',
@@ -938,7 +961,7 @@
       });
       localStorage.setItem('custom_stocks_v1', JSON.stringify(customStocks));
       e.target.reset();
-      renderSectorFlow();
+      renderSectorChipBar();
       renderStocks();
       showToast(`'${name}' 추가 완료`);
     }
@@ -978,7 +1001,7 @@
       localStorage.setItem('custom_stocks_v1', JSON.stringify(customStocks));
       document.getElementById('rawMarketInput').value = '';
       document.getElementById('aiStatusBox').textContent = `${parsed.length}개 추가됨`;
-      renderSectorFlow();
+      renderSectorChipBar();
       renderStocks();
       showToast(`${parsed.length}개 종목 추가 완료`);
     }
@@ -1055,7 +1078,9 @@
               if (st.reason) catList.push(String(st.reason).trim());
               if (st.news) catList.push(String(st.news).trim());
               if (!catList.length && st.summary) catList.push(String(st.summary).trim());
-              const secTag = st.sectorTag || detectSectorClient(st.name, tagsArr);
+              const secTag = isValidSectorName(st.sectorTag)
+                ? String(st.sectorTag).trim()
+                : detectSectorClient(st.name, [st.priceZone, st.accumulationClue]);
 
               return {
                 id: `ext_${idx}_${String(st.name).trim()}`,
@@ -1085,7 +1110,7 @@
             });
           if (mapped.length) {
             INITIAL_STOCKS.splice(0, INITIAL_STOCKS.length, ...mapped);
-            renderSectorFlow();
+            renderSectorChipBar();
             renderStocks();
           }
         }
@@ -1114,7 +1139,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       renderInvestorChips();
-      renderSectorFlow();
+      renderSectorChipBar();
       renderCompressedPicks();
       renderStocks();
       renderSectors();
