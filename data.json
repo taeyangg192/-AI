@@ -1,12 +1,12 @@
 {
-  "dateLabel": "2026년 12월 22일 (화) 시황 업데이트 (10:34 KST)",
+  "dateLabel": "2026년 12월 22일 (화) 시황 업데이트 (11:28 KST)",
   "newsDateLabel": "12/22 기준",
-  "kospiClose": "5,212.75",
-  "kospiChange": "-1.47% (-77.59pt)",
-  "kosdaqClose": "751.03",
-  "kosdaqChange": "-1.07% (-8.16pt)",
+  "kospiClose": "5,194.95",
+  "kospiChange": "-1.80% (-95.39pt)",
+  "kosdaqClose": "747.86",
+  "kosdaqChange": "-1.49% (-11.33pt)",
   "topTheme": "방산·우주 및 인공지능 관련주",
-  "marketDirection": "코스피 약세(-1.47%) · 코스닥 약세(-1.07%) → 양지수 동반 약세 · 비중 축소 및 보수 대응",
+  "marketDirection": "코스피 약세(-1.80%) · 코스닥 약세(-1.49%) → 양지수 동반 약세 · 비중 축소 및 보수 대응",
   "moneyFlowSummary": "양지수 동반 약세 흐름 속에서 일부 개별 테마주 및 방산 관련 종목으로 거래대금 집중",
   "supplyNote": "무료 공개 데이터 기반 1차 필터입니다. 실제 체결강도·수급 반전은 증권사 앱·HTS에서 확인하세요.",
   "foreignTop": [
@@ -20,43 +20,43 @@
   "compressedPicks": [
     {
       "role": "눌림·선점 후보",
-      "name": "한화에어로스페이스",
+      "name": "LIG디펜스앤에어로스페이스",
       "market": "KOSPI",
-      "pct": "+6.01%",
+      "pct": "+5.26%",
       "sectorTag": "핀테크·결제",
-      "reason": "등락폭 제한 구간 내 거래대금 39,848백만 포착",
+      "reason": "등락폭 제한 구간 내 거래대금 63,192백만 포착",
       "htsCheck": "분봉 지지선 유지 및 프로그램·외인/기관 순매수 유입 확인"
     },
     {
       "role": "주도 섹터 후발주",
-      "name": "엔키화이트햇",
+      "name": "한컴위드",
       "market": "KOSDAQ",
-      "pct": "+7.48%",
-      "sectorTag": "273573백만",
-      "reason": "거래대금 273,573백만 동반 강세 (후속 수급)",
+      "pct": "+23.36%",
+      "sectorTag": "177941백만",
+      "reason": "거래대금 177,941백만 동반 강세 (후속 수급)",
       "htsCheck": "전일 종가·단기 이평선 눌림 지지 및 체결강도 100% 이상 체크"
     },
     {
       "role": "대장주 갭 관찰",
       "name": "데스틴파워",
       "market": "KOSDAQ",
-      "pct": "+106.50%",
-      "sectorTag": "461123백만",
-      "reason": "상한가 마감 (461,123백만)",
+      "pct": "+142.33%",
+      "sectorTag": "673288백만",
+      "reason": "상한가 마감 (673,288백만)",
       "htsCheck": "익일 시초가 갭 형성 후 시가 이탈 여부 및 매물 소화 관찰"
     }
   ],
   "stocks": [
     {
-      "name": "한화에어로스페이스",
+      "name": "LIG디펜스앤에어로스페이스",
       "market": "KOSPI",
-      "pct": "+6.01%",
+      "pct": "+5.26%",
       "isUp": true,
       "sectorTag": "핀테크·결제",
-      "turnoverMillion": 39848.0,
+      "turnoverMillion": 63192.0,
       "signalTag": "선점 1차 후보",
       "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +6.01% · 거래대금 39,848백만 관측",
+      "accumulationClue": "등락 +5.26% · 거래대금 63,192백만 관측",
       "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
       "categories": [
         "accumulation",
@@ -64,124 +64,24 @@
       ],
       "tags": [
         "선점 1차 후보",
-        "39,848백만"
+        "63,192백만"
       ],
-      "summary": "종가 741,000원 · 39,848백만",
-      "reason": "등락률 +6.01% 내 거래대금 포착",
-      "chart": "종가 741,000원 (+6.01%)",
+      "summary": "종가 440,500원 · 63,192백만",
+      "reason": "등락률 +5.26% 내 거래대금 포착",
+      "chart": "종가 440,500원 (+5.26%)",
       "news": "1차 후보군",
       "peers": []
     },
     {
-      "name": "자화전자",
-      "market": "KOSPI",
-      "pct": "+5.52%",
-      "isUp": true,
-      "sectorTag": "30453백만",
-      "turnoverMillion": 30453.0,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +5.52% · 거래대금 30,453백만 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "30,453백만"
-      ],
-      "summary": "종가 24,850원 · 30,453백만",
-      "reason": "등락률 +5.52% 내 거래대금 포착",
-      "chart": "종가 24,850원 (+5.52%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "신세계",
-      "market": "KOSPI",
-      "pct": "+5.58%",
-      "isUp": true,
-      "sectorTag": "10852백만",
-      "turnoverMillion": 10852.0,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +5.58% · 거래대금 10,852백만 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "10,852백만"
-      ],
-      "summary": "종가 274,500원 · 10,852백만",
-      "reason": "등락률 +5.58% 내 거래대금 포착",
-      "chart": "종가 274,500원 (+5.58%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "티앤이코리아",
-      "market": "KOSDAQ",
-      "pct": "+5.83%",
-      "isUp": true,
-      "sectorTag": "4238백만",
-      "turnoverMillion": 4238.0,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +5.83% · 거래대금 4,238백만 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "4,238백만"
-      ],
-      "summary": "종가 27,250원 · 4,238백만",
-      "reason": "등락률 +5.83% 내 거래대금 포착",
-      "chart": "종가 27,250원 (+5.83%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "효성티앤씨",
-      "market": "KOSPI",
-      "pct": "+5.47%",
-      "isUp": true,
-      "sectorTag": "3379백만",
-      "turnoverMillion": 3379.0,
-      "signalTag": "선점 1차 후보",
-      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +5.47% · 거래대금 3,379백만 관측",
-      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
-      "categories": [
-        "accumulation",
-        "turnover"
-      ],
-      "tags": [
-        "선점 1차 후보",
-        "3,379백만"
-      ],
-      "summary": "종가 279,500원 · 3,379백만",
-      "reason": "등락률 +5.47% 내 거래대금 포착",
-      "chart": "종가 279,500원 (+5.47%)",
-      "news": "1차 후보군",
-      "peers": []
-    },
-    {
-      "name": "메디아나",
+      "name": "한컴",
       "market": "KOSDAQ",
       "pct": "+6.40%",
       "isUp": true,
-      "sectorTag": "2529백만",
-      "turnoverMillion": 2529.0,
+      "sectorTag": "14196백만",
+      "turnoverMillion": 14196.0,
       "signalTag": "선점 1차 후보",
       "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
-      "accumulationClue": "등락 +6.40% · 거래대금 2,529백만 관측",
+      "accumulationClue": "등락 +6.40% · 거래대금 14,196백만 관측",
       "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
       "categories": [
         "accumulation",
@@ -189,24 +89,124 @@
       ],
       "tags": [
         "선점 1차 후보",
-        "2,529백만"
+        "14,196백만"
       ],
-      "summary": "종가 8,480원 · 2,529백만",
+      "summary": "종가 21,600원 · 14,196백만",
       "reason": "등락률 +6.40% 내 거래대금 포착",
-      "chart": "종가 8,480원 (+6.40%)",
+      "chart": "종가 21,600원 (+6.40%)",
+      "news": "1차 후보군",
+      "peers": []
+    },
+    {
+      "name": "한화",
+      "market": "KOSPI",
+      "pct": "+5.46%",
+      "isUp": true,
+      "sectorTag": "8462백만",
+      "turnoverMillion": 8462.0,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "등락 +5.46% · 거래대금 8,462백만 관측",
+      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
+      "categories": [
+        "accumulation",
+        "turnover"
+      ],
+      "tags": [
+        "선점 1차 후보",
+        "8,462백만"
+      ],
+      "summary": "종가 96,600원 · 8,462백만",
+      "reason": "등락률 +5.46% 내 거래대금 포착",
+      "chart": "종가 96,600원 (+5.46%)",
+      "news": "1차 후보군",
+      "peers": []
+    },
+    {
+      "name": "롯데지주",
+      "market": "KOSPI",
+      "pct": "+6.37%",
+      "isUp": true,
+      "sectorTag": "6331백만",
+      "turnoverMillion": 6331.0,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "등락 +6.37% · 거래대금 6,331백만 관측",
+      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
+      "categories": [
+        "accumulation",
+        "turnover"
+      ],
+      "tags": [
+        "선점 1차 후보",
+        "6,331백만"
+      ],
+      "summary": "종가 26,700원 · 6,331백만",
+      "reason": "등락률 +6.37% 내 거래대금 포착",
+      "chart": "종가 26,700원 (+6.37%)",
+      "news": "1차 후보군",
+      "peers": []
+    },
+    {
+      "name": "아리바이오홀딩스",
+      "market": "KOSDAQ",
+      "pct": "+6.46%",
+      "isUp": true,
+      "sectorTag": "바이오·제약",
+      "turnoverMillion": 5772.0,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "등락 +6.46% · 거래대금 5,772백만 관측",
+      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
+      "categories": [
+        "accumulation",
+        "turnover"
+      ],
+      "tags": [
+        "선점 1차 후보",
+        "5,772백만"
+      ],
+      "summary": "종가 2,555원 · 5,772백만",
+      "reason": "등락률 +6.46% 내 거래대금 포착",
+      "chart": "종가 2,555원 (+6.46%)",
+      "news": "1차 후보군",
+      "peers": []
+    },
+    {
+      "name": "LK삼양",
+      "market": "KOSDAQ",
+      "pct": "+6.33%",
+      "isUp": true,
+      "sectorTag": "5383백만",
+      "turnoverMillion": 5383.0,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "등락 +6.33% · 거래대금 5,383백만 관측",
+      "playPlan": "HTS/앱에서 체결강도·수급·지지선 확인 후 판단",
+      "categories": [
+        "accumulation",
+        "turnover"
+      ],
+      "tags": [
+        "선점 1차 후보",
+        "5,383백만"
+      ],
+      "summary": "종가 4,785원 · 5,383백만",
+      "reason": "등락률 +6.33% 내 거래대금 포착",
+      "chart": "종가 4,785원 (+6.33%)",
       "news": "1차 후보군",
       "peers": []
     },
     {
       "name": "데스틴파워",
       "market": "KOSDAQ",
-      "pct": "+106.50%",
+      "pct": "+142.33%",
       "isUp": true,
-      "sectorTag": "461123백만",
-      "turnoverMillion": 461123.0,
+      "sectorTag": "673288백만",
+      "turnoverMillion": 673288.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +106.50% · 거래대금 461,123백만 관측",
+      "accumulationClue": "등락 +142.33% · 거래대금 673,288백만 관측",
       "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
       "categories": [
         "turnover",
@@ -215,48 +215,24 @@
       ],
       "tags": [
         "거래대금 상위",
-        "461,123백만"
+        "673,288백만"
       ],
-      "summary": "종가 12,390원 · 461,123백만",
-      "reason": "거래대금 상위권 (+106.50%)",
-      "chart": "종가 12,390원 (+106.50%)",
-      "news": "거래대금 상위 종목",
-      "peers": []
-    },
-    {
-      "name": "엔키화이트햇",
-      "market": "KOSDAQ",
-      "pct": "+7.48%",
-      "isUp": true,
-      "sectorTag": "273573백만",
-      "turnoverMillion": 273573.0,
-      "signalTag": "거래대금 상위",
-      "priceZone": "중간 등락 구간",
-      "accumulationClue": "등락 +7.48% · 거래대금 273,573백만 관측",
-      "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
-      "categories": [
-        "turnover"
-      ],
-      "tags": [
-        "거래대금 상위",
-        "273,573백만"
-      ],
-      "summary": "종가 87,600원 · 273,573백만",
-      "reason": "거래대금 상위권 (+7.48%)",
-      "chart": "종가 87,600원 (+7.48%)",
+      "summary": "종가 14,540원 · 673,288백만",
+      "reason": "거래대금 상위권 (+142.33%)",
+      "chart": "종가 14,540원 (+142.33%)",
       "news": "거래대금 상위 종목",
       "peers": []
     },
     {
       "name": "한컴위드",
       "market": "KOSDAQ",
-      "pct": "+24.45%",
+      "pct": "+23.36%",
       "isUp": true,
-      "sectorTag": "160142백만",
-      "turnoverMillion": 160142.0,
+      "sectorTag": "177941백만",
+      "turnoverMillion": 177941.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +24.45% · 거래대금 160,142백만 관측",
+      "accumulationClue": "등락 +23.36% · 거래대금 177,941백만 관측",
       "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
       "categories": [
         "turnover",
@@ -264,24 +240,24 @@
       ],
       "tags": [
         "거래대금 상위",
-        "160,142백만"
+        "177,941백만"
       ],
-      "summary": "종가 7,990원 · 160,142백만",
-      "reason": "거래대금 상위권 (+24.45%)",
-      "chart": "종가 7,990원 (+24.45%)",
+      "summary": "종가 7,920원 · 177,941백만",
+      "reason": "거래대금 상위권 (+23.36%)",
+      "chart": "종가 7,920원 (+23.36%)",
       "news": "거래대금 상위 종목",
       "peers": []
     },
     {
       "name": "AP위성",
       "market": "KOSDAQ",
-      "pct": "+18.06%",
+      "pct": "+16.14%",
       "isUp": true,
-      "sectorTag": "78843백만",
-      "turnoverMillion": 78843.0,
+      "sectorTag": "83929백만",
+      "turnoverMillion": 83929.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +18.06% · 거래대금 78,843백만 관측",
+      "accumulationClue": "등락 +16.14% · 거래대금 83,929백만 관측",
       "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
       "categories": [
         "turnover",
@@ -289,59 +265,59 @@
       ],
       "tags": [
         "거래대금 상위",
-        "78,843백만"
+        "83,929백만"
       ],
-      "summary": "종가 12,290원 · 78,843백만",
-      "reason": "거래대금 상위권 (+18.06%)",
-      "chart": "종가 12,290원 (+18.06%)",
+      "summary": "종가 12,090원 · 83,929백만",
+      "reason": "거래대금 상위권 (+16.14%)",
+      "chart": "종가 12,090원 (+16.14%)",
       "news": "거래대금 상위 종목",
       "peers": []
     },
     {
       "name": "하나에어로",
       "market": "KOSDAQ",
-      "pct": "+14.35%",
+      "pct": "+9.80%",
       "isUp": true,
-      "sectorTag": "73787백만",
-      "turnoverMillion": 73787.0,
+      "sectorTag": "83276백만",
+      "turnoverMillion": 83276.0,
       "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +14.35% · 거래대금 73,787백만 관측",
+      "priceZone": "중간 등락 구간",
+      "accumulationClue": "등락 +9.80% · 거래대금 83,276백만 관측",
       "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
       "categories": [
         "turnover"
       ],
       "tags": [
         "거래대금 상위",
-        "73,787백만"
+        "83,276백만"
       ],
-      "summary": "종가 8,050원 · 73,787백만",
-      "reason": "거래대금 상위권 (+14.35%)",
-      "chart": "종가 8,050원 (+14.35%)",
+      "summary": "종가 7,730원 · 83,276백만",
+      "reason": "거래대금 상위권 (+9.80%)",
+      "chart": "종가 7,730원 (+9.80%)",
       "news": "거래대금 상위 종목",
       "peers": []
     },
     {
-      "name": "지씨지놈",
-      "market": "KOSDAQ",
-      "pct": "+6.87%",
+      "name": "한국항공우주",
+      "market": "KOSPI",
+      "pct": "+7.93%",
       "isUp": true,
-      "sectorTag": "59321백만",
-      "turnoverMillion": 59321.0,
+      "sectorTag": "방산·우주",
+      "turnoverMillion": 48800.0,
       "signalTag": "거래대금 상위",
       "priceZone": "중간 등락 구간",
-      "accumulationClue": "등락 +6.87% · 거래대금 59,321백만 관측",
+      "accumulationClue": "등락 +7.93% · 거래대금 48,800백만 관측",
       "playPlan": "차트 지지 여부와 호가·체결 흐름 별도 확인",
       "categories": [
         "turnover"
       ],
       "tags": [
         "거래대금 상위",
-        "59,321백만"
+        "48,800백만"
       ],
-      "summary": "종가 16,180원 · 59,321백만",
-      "reason": "거래대금 상위권 (+6.87%)",
-      "chart": "종가 16,180원 (+6.87%)",
+      "summary": "종가 107,500원 · 48,800백만",
+      "reason": "거래대금 상위권 (+7.93%)",
+      "chart": "종가 107,500원 (+7.93%)",
       "news": "거래대금 상위 종목",
       "peers": []
     },
@@ -351,7 +327,7 @@
       "pct": "+29.98%",
       "isUp": true,
       "sectorTag": "순위 2",
-      "turnoverMillion": 322.0,
+      "turnoverMillion": 324.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
       "accumulationClue": "등락 +29.98% 상승률 상위권",
@@ -375,8 +351,8 @@
       "market": "KOSDAQ",
       "pct": "+29.85%",
       "isUp": true,
-      "sectorTag": "3471백만",
-      "turnoverMillion": 3471.0,
+      "sectorTag": "3509백만",
+      "turnoverMillion": 3509.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
       "accumulationClue": "등락 +29.85% 상승률 상위권",
@@ -396,39 +372,15 @@
       "peers": []
     },
     {
-      "name": "유니온머티리얼",
-      "market": "KOSPI",
-      "pct": "+26.09%",
-      "isUp": true,
-      "sectorTag": "1646백만",
-      "turnoverMillion": 1646.0,
-      "signalTag": "상승률 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +26.09% 상승률 상위권",
-      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
-      "categories": [
-        "gainer"
-      ],
-      "tags": [
-        "상승률 상위",
-        "KOSPI"
-      ],
-      "summary": "종가 3,480원 · +26.09%",
-      "reason": "상승률 상위 (+26.09%)",
-      "chart": "종가 3,480원 (+26.09%)",
-      "news": "상승률 상위 종목",
-      "peers": []
-    },
-    {
-      "name": "아이엠비디엑스",
+      "name": "디에스케이",
       "market": "KOSDAQ",
-      "pct": "+24.30%",
+      "pct": "+25.97%",
       "isUp": true,
-      "sectorTag": "5368백만",
-      "turnoverMillion": 5368.0,
+      "sectorTag": "1612백만",
+      "turnoverMillion": 1612.0,
       "signalTag": "상승률 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "등락 +24.30% 상승률 상위권",
+      "accumulationClue": "등락 +25.97% 상승률 상위권",
       "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
       "categories": [
         "gainer"
@@ -437,9 +389,33 @@
         "상승률 상위",
         "KOSDAQ"
       ],
-      "summary": "종가 4,425원 · +24.30%",
-      "reason": "상승률 상위 (+24.30%)",
-      "chart": "종가 4,425원 (+24.30%)",
+      "summary": "종가 3,395원 · +25.97%",
+      "reason": "상승률 상위 (+25.97%)",
+      "chart": "종가 3,395원 (+25.97%)",
+      "news": "상승률 상위 종목",
+      "peers": []
+    },
+    {
+      "name": "루미르",
+      "market": "KOSDAQ",
+      "pct": "+24.25%",
+      "isUp": true,
+      "sectorTag": "14218백만",
+      "turnoverMillion": 14218.0,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "등락 +24.25% 상승률 상위권",
+      "playPlan": "단기 급등 상태이므로 추격 자제 및 눌림 여부 관찰",
+      "categories": [
+        "gainer"
+      ],
+      "tags": [
+        "상승률 상위",
+        "KOSDAQ"
+      ],
+      "summary": "종가 7,020원 · +24.25%",
+      "reason": "상승률 상위 (+24.25%)",
+      "chart": "종가 7,020원 (+24.25%)",
       "news": "상승률 상위 종목",
       "peers": []
     }
@@ -481,59 +457,59 @@
   ],
   "news": [
     {
-      "title": "[2027 경제정책] 석유 최고가격제 내년 해제 추진…공공요금 안정 관리",
+      "title": "스틱인베스트먼트, 경영진 인사…\"리더십 강화·우량 투자 확대\"",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(세종=연합뉴스) 안채원 기자 = 정부가 올해 3월부터 운영해 온 석유 최고가격제를 내년 중 단계적으로 해제하는 방안을 추진한다.",
+      "summary": "(서울=연합뉴스) 정회인 기자 = 사모펀드(PEF) 운용사 스틱인베스트먼트[026890]는 내년 1월 1일자로 경영진 인사를 단행했다고 22일 ...",
       "relatedStocks": []
     },
     {
-      "title": "오픈AI, 일부 고객에 미공개 최첨단 AI 모델 유료 제공",
+      "title": "[머니톡스] 성장 과실 나눌 민생처방…일회성 잔치 안 되려면",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 주종국 기자 = 오픈AI가 강력한 미공개 최첨단 인공지능(AI) 모델을 선별된 기업과 연구기관에 유료로 먼저 제공하는 &apos;보이저...",
+      "summary": "(서울=연합뉴스) 윤선희 선임기자 = ＃ 정부가 내년 우리 경제가 3.9% 성장하고, 경상수지 흑자 규모가 5천600억 달러로 올해보다 늘어날 ...",
       "relatedStocks": []
     },
     {
-      "title": "'황 사태' 엔비디아에 주주 반격…\"이사 해임 쉽게\" 압박",
+      "title": "러시아 원유생산 23년 만에 최저…드론에 발목",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 정주호 기자 = 젠슨 황 최고경영자(CEO) 사태로 홍역을 치른 엔비디아에서 주주들이 이사 해임 문턱을 낮추고 로비 지출을 공...",
+      "summary": "(서울=연합뉴스) 정주호 기자 = 러시아의 원유 생산량이 우크라이나의 잇따른 정유시설 공격 여파로 23년 만에 가장 낮은 수준으로 떨어졌다.",
       "relatedStocks": []
     },
     {
-      "title": "'인간 통제 벗어나는 AI'…오픈AI 실험 중단에 우려 재부각",
+      "title": "에프앤가이드, 글로벌 블록체인 플랫폼 플룸과 지수 토큰화 추진",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 설원태 기자 = 오픈AI가 인공지능(AI) 에이전트 모델을 이용한 실험을 중단한 사례는 AI가 인간의 통제에서 벗어날 수 있을...",
+      "summary": "(서울=연합뉴스) 정회인 기자 = 금융정보업체 에프앤가이드[064850]는 글로벌 실물연계자산(RWA) 플랫폼 플룸(Plume)과 지수 토큰화 ...",
       "relatedStocks": []
     },
     {
-      "title": "[특징주] 현대차, 장중 2%대 강세…이틀 연속 급등 흐름 지속",
+      "title": "'사모펀드 밸류업 비밀'…현역 운용사 대표, 20년 투자경험 발간",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 황철환 기자 = 세계 최대 가전·정보기술(IT) 전시회 &apos;CES 2027&apos; 개막을 앞두고 피지컬 인공지능(AI)에 대한 기대감...",
+      "summary": "(서울=연합뉴스) 정회인 기자 = 홈플러스 사태 등을 계기로 사모펀드(PEF)에 대한 대중의 관심이 높아졌지만, 정작 사모펀드가 어떤 기준으로 ...",
       "relatedStocks": []
     },
     {
-      "title": "내년 1월 채권시장 심리 호전…\"유가 하락·물가 안정 기대\"",
+      "title": "'상폐 기로' 단일 레버리지, 거래대금 고점대비 2% 수준으로 '풀썩'",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 고은지 기자 = 내년 1월 채권시장에 대한 체감지표가 전월보다 호전된 것으로 나타났다.",
+      "summary": "(서울=연합뉴스) 고은지 기자 = 단일종목 레버리지·인버스 16종의 거래대금이 고점과 비교해 2%에도 못 미치는 수준으로 쪼그라든 것으로 나타났...",
       "relatedStocks": []
     },
     {
-      "title": "[2027 경제정책] 20조원 이상 국부펀드 가동…배임죄도 손본다",
+      "title": "카카오뱅크, 신용보증기금과 200억원 규모 대출 공급 협약",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "(세종=연합뉴스) 이미령 기자 = 정부가 내년 초기 자본금 20조원 이상의 한국판 전략형 국부펀드를 가동해 첨단·전략산업 장기 투자에 나선다.",
+      "summary": "(서울=연합뉴스) 이도흔 기자 = 카카오뱅크[323410]는 지난 21일 신용보증기금과 중소기업 및 개인사업자 금융 지원을 위한 특별출연 업무 ...",
       "relatedStocks": []
     },
     {
-      "title": "[2027 경제정책] 11.5조 투입해 239만명 이상 일자리·훈련 지원",
+      "title": "[2027 경제정책] 전국민 산재보험 본격화…5인미만 사각지대 해소추진",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "(세종=연합뉴스) 김수현 기자 = 정부가 내년 11조5천억원을 투입해 239만명 이상에게 일자리와 직업훈련 기회를 제공한다.",
+      "summary": "(서울=연합뉴스) 옥성구 기자 = 정부가 노동시장 이중구조 개선을 위해 내년부터 산재보험 당연가입 적용 대상을 단계적 확대하기로 했다.",
       "relatedStocks": []
     }
   ]
