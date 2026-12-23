@@ -1,14 +1,14 @@
 {
-  "dateLabel": "2026년 12월 22일 (화) 시황 업데이트 (17:30 KST)",
-  "newsDateLabel": "12/22 기준",
-  "kospiClose": "5,173.41",
-  "kospiChange": "-2.21% (-116.93pt)",
-  "kosdaqClose": "744.27",
-  "kosdaqChange": "-1.97% (-14.92pt)",
-  "topTheme": "우주항공·방산 및 보안 테마 강세",
-  "marketDirection": "코스피 약세(-2.21%) · 코스닥 약세(-1.97%) → 양지수 동반 약세 · 비중 축소 및 보수 대응",
-  "moneyFlowSummary": "우주항공 및 보안, AI 관련 테마로 거래대금이 집중되는 모습",
-  "supplyNote": "외국인 및 기관 동반 매도 우위 속 보수적 접근 필요",
+  "dateLabel": "2026년 12월 23일 (수) 시황 업데이트 (09:23 KST)",
+  "newsDateLabel": "12/23 기준",
+  "kospiClose": "5,268.22",
+  "kospiChange": "+1.83% (+94.81pt)",
+  "kosdaqClose": "744.26",
+  "kosdaqChange": "+0.00% (-0.01pt)",
+  "topTheme": "우주항공·방산 및 핀테크·AI",
+  "marketDirection": "코스피 강세(+1.83%) · 코스닥 보합(+0.00%) → 지수 온도차 장세 · 주도주·수급 선별 대응",
+  "moneyFlowSummary": "우주항공 및 신재생에너지 관련 종목군으로 거래대금이 집중되는 모습",
+  "supplyNote": "외국인 및 기관 수급은 주도 섹터 대장주 위주로 유입 관측",
   "foreignTop": [
     "엔키화이트햇",
     "안랩"
@@ -20,222 +20,245 @@
   "compressedPicks": [
     {
       "role": "눌림·선점 후보",
-      "name": "마크로젠",
+      "name": "AP위성",
       "market": "KOSDAQ",
-      "pct": "+12.43%",
-      "sectorTag": "바이오·제약",
-      "reason": "바이오 섹터 내 거래대금 유입 및 안정적인 우상향 흐름 관측",
-      "htsCheck": "시가 후 거래량 유지 여부 및 분봉상 5일선 지지력 확인"
+      "pct": "+4.43%",
+      "sectorTag": "방산·우주",
+      "reason": "대규모 거래대금 유입 속 안정적인 우상향 눌림 구간 형성",
+      "htsCheck": "시가 이후 전일 고가 안착 여부 및 분봉 거래량 증가 추이 체크"
     },
     {
       "role": "주도 섹터 후발주",
-      "name": "루미르",
+      "name": "아주IB투자",
       "market": "KOSDAQ",
-      "pct": "+19.82%",
-      "sectorTag": "방산·우주",
-      "reason": "우주항공 테마 순환매 속 강한 상승세 기록",
-      "htsCheck": "시초가 갭상승 이후 매물 소화 과정과 거래대금 추이 관찰"
+      "pct": "+4.20%",
+      "sectorTag": "핀테크·결제",
+      "reason": "테마 순환매 속 안정적인 거래대금 동반하며 횡보 후 반등 시도",
+      "htsCheck": "오전장 거래대금 유입 강도와 매수 체결강도 우위 여부 확인"
     },
     {
       "role": "대장주 갭 관찰",
-      "name": "AP위성",
-      "market": "KOSDAQ",
-      "pct": "+29.97%",
-      "sectorTag": "방산·우주",
-      "reason": "우주항공 테마 상한가 진입 및 대장주 역할 수행",
-      "htsCheck": "익일 장초반 강한 갭 뜬 후 체결강도 및 호가 잔량 유지 여부 체크"
+      "name": "두산에너빌리티",
+      "market": "KOSPI",
+      "pct": "+5.78%",
+      "sectorTag": "2차전지·에너지",
+      "reason": "대형주 중 강한 거래대금과 상승률을 기록하며 주도력 입증",
+      "htsCheck": "장초반 갭상승 유지 여부와 외국인·기관 수급 연속성 관찰"
     }
   ],
   "stocks": [
     {
-      "name": "데스틴파워",
+      "name": "엠디에스코리아",
       "market": "KOSDAQ",
-      "pct": "+36.33%",
+      "pct": "+119.57%",
       "isUp": true,
-      "sectorTag": "2차전지·에너지",
-      "turnoverMillion": 1052089.0,
-      "signalTag": "상한가",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "역대급 거래대금 동반하며 급등세 연출",
-      "playPlan": "시가 이탈 여부 및 단기 변동성 주의 대응",
-      "categories": [
-        "turnover",
-        "gainer",
-        "limit"
-      ],
-      "tags": [
-        "에너지",
-        "급등"
-      ],
-      "summary": "데스틴파워 거래대금 1조원 돌파하며 강한 매수세 유입",
-      "reason": "거래대금 상위 및 상승률 상위 동시 기록",
-      "chart": "상한가 안착 후 고가권 유지",
-      "news": "데스틴파워 관련 시장 관심 집중"
-    },
-    {
-      "name": "한컴위드",
-      "market": "KOSDAQ",
-      "pct": "+28.04%",
-      "isUp": true,
-      "sectorTag": "핀테크·결제",
-      "turnoverMillion": 262304.0,
+      "sectorTag": "기타·개별주",
+      "turnoverMillion": 227826,
       "signalTag": "상승률 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "대규모 거래대금 유입 속 탄탄한 상승 흐름",
-      "playPlan": "전고점 저항선 돌파 여부와 체결강도 확인",
+      "accumulationClue": "압도적인 거래대금과 급등세 연출",
+      "playPlan": "변동성이 매우 높으므로 철저한 분할매도 및 리스크 관리 필수",
       "categories": [
         "turnover",
         "gainer"
       ],
       "tags": [
-        "보안",
-        "핀테크"
+        "급등주",
+        "거래대금1위"
       ],
-      "summary": "보안 및 IT 관련 테마로 대규모 자금 유입",
-      "reason": "거래대금 및 상승률 상위권 랭크",
-      "chart": "장중 강한 매수세로 고가 마감",
-      "news": "한컴위드 관련 보안 이슈 부각"
-    },
-    {
-      "name": "하나에어로",
-      "market": "KOSDAQ",
-      "pct": "+23.44%",
-      "isUp": true,
-      "sectorTag": "방산·우주",
-      "turnoverMillion": 185601.0,
-      "signalTag": "상승률 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "우주항공 테마 확산과 함께 대금 집중",
-      "playPlan": "익일 눌림목 구간에서의 분할 매수 관점 접근",
-      "categories": [
-        "turnover",
-        "gainer"
-      ],
-      "tags": [
-        "우주",
-        "방산"
-      ],
-      "summary": "우주항공 섹터 강세 속 높은 거래대금 기록",
-      "reason": "우주항공 테마 주도주 군집 형성",
-      "chart": "장대양봉 형성 후 거래량 동반",
-      "news": "우주항공 관련 정책 및 기대감 반영"
+      "summary": "시장 최고 거래대금과 상승률 기록",
+      "reason": "강력한 매수세 집중",
+      "chart": "초단기 급등 패턴",
+      "news": "시장 관심 집중"
     },
     {
       "name": "AP위성",
       "market": "KOSDAQ",
-      "pct": "+29.97%",
+      "pct": "+4.43%",
       "isUp": true,
       "sectorTag": "방산·우주",
-      "turnoverMillion": 141855.0,
-      "signalTag": "상한가",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "상한가 진입 및 우주항공 대장주 역할 부각",
-      "playPlan": "익일 갭상승 출발 후 지속성 여부 관찰",
+      "turnoverMillion": 88886,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "대규모 거래대금 수반하며 안정적 상승세 유지",
+      "playPlan": "중기 이평선 지지 여부 확인 후 분할 접근",
       "categories": [
         "turnover",
+        "accumulation"
+      ],
+      "tags": [
+        "우주항공",
+        "거래대금상위"
+      ],
+      "summary": "우주항공 관련 대규모 거래대금 유입",
+      "reason": "섹터 내 탄탄한 수급",
+      "chart": "정배열 초기 눌림",
+      "news": "우주항공 섹터 강세"
+    },
+    {
+      "name": "두산에너빌리티",
+      "market": "KOSPI",
+      "pct": "+5.78%",
+      "isUp": true,
+      "sectorTag": "2차전지·에너지",
+      "turnoverMillion": 45233,
+      "signalTag": "거래대금 상위",
+      "priceZone": "중기 변동 구간",
+      "accumulationClue": "대형주 중 이례적인 거래대금과 상승률 동반",
+      "playPlan": "시가총액 상위 종목 특성 고려하여 눌림목 공략",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "에너지",
+        "대형주"
+      ],
+      "summary": "대형 에너지 관련주 강세",
+      "reason": "기관 및 외국인 매수 유입 추정",
+      "chart": "중기 저항선 돌파 시도",
+      "news": "에너지 섹터 모멘텀"
+    },
+    {
+      "name": "아주IB투자",
+      "market": "KOSDAQ",
+      "pct": "+4.20%",
+      "isUp": true,
+      "sectorTag": "핀테크·결제",
+      "turnoverMillion": 43353,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "지속적인 자금 유입과 안정적 주가 흐름",
+      "playPlan": "전일 종가 부근 지지 테스트 후 매수",
+      "categories": [
+        "turnover",
+        "accumulation"
+      ],
+      "tags": [
+        "투자조합",
+        "핀테크"
+      ],
+      "summary": "꾸준한 거래대금과 함께 안정적 우상향",
+      "reason": "섹터 순환매 수혜",
+      "chart": "완만한 상승 채널",
+      "news": "VC 관련 재료 지속"
+    },
+    {
+      "name": "인터엑스",
+      "market": "KOSDAQ",
+      "pct": "+17.11%",
+      "isUp": true,
+      "sectorTag": "반도체·AI",
+      "turnoverMillion": 40226,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "두 자릿수 급등률과 활발한 체결강도",
+      "playPlan": "단기 과열 주의 및 분할 차익실현 관점",
+      "categories": [
+        "turnover",
+        "gainer"
+      ],
+      "tags": [
+        "AI",
+        "급등"
+      ],
+      "summary": "AI 관련 강한 상승세 시현",
+      "reason": "매수세 유입 가속화",
+      "chart": "장대양봉 출현",
+      "news": "AI 테마 부각"
+    },
+    {
+      "name": "다비오",
+      "market": "KOSDAQ",
+      "pct": "+6.68%",
+      "isUp": true,
+      "sectorTag": "방산·우주",
+      "turnoverMillion": 27924,
+      "signalTag": "거래대금 상위",
+      "priceZone": "중기 변동 구간",
+      "accumulationClue": "우주항공 테마 확산에 따른 동반 상승",
+      "playPlan": "대장주와의 연동성 확인 후 대응",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "위성",
+        "공간정보"
+      ],
+      "summary": "우주항공 섹터 후발주 강세",
+      "reason": "테마 확장 수혜",
+      "chart": "상승 흐름 유지",
+      "news": "위성 관련 이슈"
+    },
+    {
+      "name": "한온시스템",
+      "market": "KOSPI",
+      "pct": "+6.06%",
+      "isUp": true,
+      "sectorTag": "2차전지·에너지",
+      "turnoverMillion": 16982,
+      "signalTag": "거래대금 상위",
+      "priceZone": "중기 변동 구간",
+      "accumulationClue": "저가 매수세 유입 및 거래대금 증가",
+      "playPlan": "바닥권 탈출 여부 거래량과 함께 체크",
+      "categories": [
+        "turnover"
+      ],
+      "tags": [
+        "자동차부품",
+        "에너지"
+      ],
+      "summary": "저가 매수세 유입으로 반등",
+      "reason": "실적 및 개별 모멘텀",
+      "chart": "바닥 다지기 후 반등",
+      "news": "전기차 부품 관련"
+    },
+    {
+      "name": "LS에코에너지",
+      "market": "KOSPI",
+      "pct": "+20.96%",
+      "isUp": true,
+      "sectorTag": "2차전지·에너지",
+      "turnoverMillion": 15569,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "강한 거래대금 동반한 급등 흐름",
+      "playPlan": "급등에 따른 변동성 확대 대비",
+      "categories": [
+        "turnover",
+        "gainer"
+      ],
+      "tags": [
+        "전선",
+        "에너지"
+      ],
+      "summary": "에너지 인프라 관련 강한 상승",
+      "reason": "글로벌 전력망 수요 기대",
+      "chart": "강한 양봉 연속",
+      "news": "전력 인프라 수혜"
+    },
+    {
+      "name": "유니온머티리얼",
+      "market": "KOSPI",
+      "pct": "+30.00%",
+      "isUp": true,
+      "sectorTag": "2차전지·에너지",
+      "turnoverMillion": 1271,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 안착 및 매수 잔임 집중",
+      "playPlan": "익일 갭상승 출발 여부와 오버나잇 물량 체크",
+      "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "우주",
-        "상한가"
+        "상한가",
+        "희토류"
       ],
-      "summary": "우주항공 대장주로서 상한가 마감",
-      "reason": "거래대금 및 상한가 동시 달성",
-      "chart": "강한 상한가 잔량 유지",
-      "news": "AP위성 상한가 진입 뉴스"
-    },
-    {
-      "name": "삼성에피스홀딩스",
-      "market": "KOSPI",
-      "pct": "+15.01%",
-      "isUp": true,
-      "sectorTag": "바이오·제약",
-      "turnoverMillion": 94158.0,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "대형주 중심의 안정적인 수급 유입",
-      "playPlan": "주가 변동성 대비 리스크 관리 중심 대응",
-      "categories": [
-        "turnover"
-      ],
-      "tags": [
-        "바이오",
-        "대형주"
-      ],
-      "summary": "바이오 대형주 강세 주도",
-      "reason": "코스피 대형 바이오주 거래대금 상위",
-      "chart": "우상향 흐름 유지",
-      "news": "삼성에피스홀딩스 투자 심리 개선"
-    },
-    {
-      "name": "넥스아이",
-      "market": "KOSDAQ",
-      "pct": "+13.72%",
-      "isUp": true,
-      "sectorTag": "바이오·제약",
-      "turnoverMillion": 84070.0,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "바이오 섹터 내 활발한 순환매 포착",
-      "playPlan": "단기 이평선 기준 지지 여부 체크",
-      "categories": [
-        "turnover"
-      ],
-      "tags": [
-        "바이오",
-        "신약"
-      ],
-      "summary": "바이오 테마 후발주 동반 상승",
-      "reason": "거래대금 상위 종목 선정",
-      "chart": "견조한 상승 캔들 형성",
-      "news": "넥스아이 관련 연구 성과 기대감"
-    },
-    {
-      "name": "마크로젠",
-      "market": "KOSDAQ",
-      "pct": "+12.43%",
-      "isUp": true,
-      "sectorTag": "바이오·제약",
-      "turnoverMillion": 64979.0,
-      "signalTag": "거래대금 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "안정적인 거래량 유지하며 상승",
-      "playPlan": "눌림목 형성 시 분할 매수 고려",
-      "categories": [
-        "turnover"
-      ],
-      "tags": [
-        "바이오",
-        "유전자"
-      ],
-      "summary": "바이오 테마 내 탄탄한 수급 확인",
-      "reason": "거래대금 상위 및 완만한 상승세",
-      "chart": "안정적 우상향 패턴",
-      "news": "마크로젠 관련 바이오 모멘텀 지속"
-    },
-    {
-      "name": "미래에셋벤처투자",
-      "market": "KOSDAQ",
-      "pct": "+7.35%",
-      "isUp": true,
-      "sectorTag": "기타·개별주",
-      "turnoverMillion": 50129.0,
-      "signalTag": "거래대금 상위",
-      "priceZone": "중기 변동 구간",
-      "accumulationClue": "투자 및 금융 관련 테마 순환매",
-      "playPlan": "단기 박스권 상단 돌파 여부 확인",
-      "categories": [
-        "turnover"
-      ],
-      "tags": [
-        "투자",
-        "벤처"
-      ],
-      "summary": "벤처투자 섹터 수급 유입",
-      "reason": "거래대금 상위 랭크",
-      "chart": "변동성 속 상승 마감",
-      "news": "정부 정책 및 투자 관련 소식 반영"
+      "summary": "희토류 테마 상한가 기록",
+      "reason": "원자재 관련 이슈 부각",
+      "chart": "상한가 마감",
+      "news": "자원 무기화 이슈"
     },
     {
       "name": "비트맥스",
@@ -243,126 +266,104 @@
       "pct": "+29.98%",
       "isUp": true,
       "sectorTag": "기타·개별주",
-      "turnoverMillion": 339.0,
+      "turnoverMillion": 68,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "상한가 기록",
+      "playPlan": "소형 개별주 특성상 리스크 관리 철저",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상한가",
+        "개별주"
+      ],
+      "summary": "개별 호재로 상한가 진입",
+      "reason": "단기 수급 집중",
+      "chart": "상한가 안착",
+      "news": "개별 재료 반영"
+    },
+    {
+      "name": "뱅크웨어글로벌",
+      "market": "KOSDAQ",
+      "pct": "+29.89%",
+      "isUp": true,
+      "sectorTag": "핀테크·결제",
+      "turnoverMillion": 1104,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "핀테크 섹터 내 강한 상한가 달성",
+      "playPlan": "후속 테마 확산 여부 주시",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상한가",
+        "핀테크"
+      ],
+      "summary": "핀테크 및 토스 관련 연동 상승",
+      "reason": "핀테크 협업 기대감",
+      "chart": "상한가 직행",
+      "news": "핀테크·결제 서비스 융합 뉴스"
+    },
+    {
+      "name": "글로본",
+      "market": "KOSDAQ",
+      "pct": "+25.43%",
+      "isUp": true,
+      "sectorTag": "바이오·제약",
+      "turnoverMillion": 254,
       "signalTag": "상승률 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "소규모 거래대금 동반한 상한가 근접",
-      "playPlan": "적은 거래대금으로 인한 리스크 관리 필수",
+      "accumulationClue": "급등세 연출",
+      "playPlan": "시가 고가 형성 여부 확인",
       "categories": [
         "gainer"
       ],
       "tags": [
-        "개별주",
+        "바이오",
         "급등"
       ],
-      "summary": "개별 호재에 따른 급등세",
-      "reason": "상승률 상위 종목",
-      "chart": "상한가 부근 안착",
-      "news": "비트맥스 개별 이슈"
+      "summary": "바이오 관련 급등세",
+      "reason": "단기 모멘텀 발생",
+      "chart": "급등 패턴",
+      "news": "개별 재료"
     },
     {
-      "name": "크레오에스지",
+      "name": "엑시온그룹",
       "market": "KOSDAQ",
-      "pct": "+29.95%",
+      "pct": "+23.73%",
       "isUp": true,
       "sectorTag": "기타·개별주",
-      "turnoverMillion": 2322.0,
+      "turnoverMillion": 513,
       "signalTag": "상승률 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "급등 패턴 형성",
-      "playPlan": "익일 시가 동향 및 거래량 급감 여부 확인",
+      "accumulationClue": "급등세 기록",
+      "playPlan": "단기 변동성 대응",
       "categories": [
         "gainer"
       ],
       "tags": [
-        "개별주",
-        "상한가"
+        "급등주"
       ],
-      "summary": "개별 테마 탈바꿈하며 급등",
-      "reason": "상승률 상위 종목",
-      "chart": "상한가 기록",
-      "news": "크레오에스지 관련 단발성 이슈"
+      "summary": "강한 상승률 기록",
+      "reason": "단기 매수세 유입",
+      "chart": "상승 탄력 유지",
+      "news": "개별 이슈"
     },
     {
-      "name": "디에스케이",
-      "market": "KOSDAQ",
-      "pct": "+29.87%",
-      "isUp": true,
-      "sectorTag": "2차전지·에너지",
-      "turnoverMillion": 2628.0,
-      "signalTag": "상승률 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "장중 강한 매수세 유입",
-      "playPlan": "추세 지속 여부 장초반 체크",
-      "categories": [
-        "gainer"
-      ],
-      "tags": [
-        "장비",
-        "급등"
-      ],
-      "summary": "장비 관련 개별 호재로 급등",
-      "reason": "상승률 상위 종목",
-      "chart": "상한가 부근 마감",
-      "news": "디에스케이 관련 수주 기대감"
-    },
-    {
-      "name": "퀀텀레일",
-      "market": "KOSDAQ",
-      "pct": "+29.85%",
-      "isUp": true,
-      "sectorTag": "기타·개별주",
-      "turnoverMillion": 3529.0,
-      "signalTag": "상승률 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "저가주 형태의 급등세 출현",
-      "playPlan": "단기 변동성 주의 및 소액 접근",
-      "categories": [
-        "gainer"
-      ],
-      "tags": [
-        "저가주",
-        "급등"
-      ],
-      "summary": "저가 매수세 유입으로 급등",
-      "reason": "상승률 상위 종목",
-      "chart": "상한가 근접",
-      "news": "퀀텀레일 관련 테마 형성"
-    },
-    {
-      "name": "루미르",
-      "market": "KOSDAQ",
-      "pct": "+19.82%",
-      "isUp": true,
-      "sectorTag": "방산·우주",
-      "turnoverMillion": 22198.0,
-      "signalTag": "상승률 상위",
-      "priceZone": "단기 급등 구간",
-      "accumulationClue": "우주항공 테마 확산 속 강한 탄력",
-      "playPlan": "후발주 수급 지속성 확인",
-      "categories": [
-        "gainer"
-      ],
-      "tags": [
-        "우주",
-        "위성"
-      ],
-      "summary": "우주항공 후발주로 강한 상승세 기록",
-      "reason": "상승률 상위 종목",
-      "chart": "강한 양봉 캔들 형성",
-      "news": "루미르 우주 프로젝트 관련 모멘텀"
-    },
-    {
-      "name": "유니온머티리얼",
+      "name": "유니온",
       "market": "KOSPI",
-      "pct": "+17.75%",
+      "pct": "+19.68%",
       "isUp": true,
       "sectorTag": "2차전지·에너지",
-      "turnoverMillion": 3184.0,
+      "turnoverMillion": 5921,
       "signalTag": "상승률 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "희토류 및 소재 테마 부각",
-      "playPlan": "테마 순환매 주기 고려한 단기 대응",
+      "accumulationClue": "유니온머티리얼 상한가 동반 강세",
+      "playPlan": "대장주 후발주 관계 확인",
       "categories": [
         "gainer"
       ],
@@ -370,114 +371,192 @@
         "희토류",
         "소재"
       ],
-      "summary": "소재 관련 테마 강세 동참",
-      "reason": "상승률 상위 종목",
-      "chart": "급등 후 위꼬리 소폭 형성",
-      "news": "유니온머티리얼 원자재 관련 이슈"
+      "summary": "희토류 테마 동반 상승",
+      "reason": "원자재 테마 확산",
+      "chart": "급등 양봉",
+      "news": "원자재 관련주 강세"
+    },
+    {
+      "name": "리튬포어스",
+      "market": "KOSDAQ",
+      "pct": "+16.67%",
+      "isUp": true,
+      "sectorTag": "2차전지·에너지",
+      "turnoverMillion": 594,
+      "signalTag": "상승률 상위",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "이차전지 소재 관련 상승",
+      "playPlan": "주가 변동성 고려한 짧은 타점 공략",
+      "categories": [
+        "gainer"
+      ],
+      "tags": [
+        "리튬",
+        "이차전지"
+      ],
+      "summary": "리튬 관련주 상승세",
+      "reason": "이차전지 모멘텀",
+      "chart": "반등 흐름",
+      "news": "소재 관련 이슈"
+    },
+    {
+      "name": "이엔셀",
+      "market": "KOSDAQ",
+      "pct": "+4.49%",
+      "isUp": true,
+      "sectorTag": "바이오·제약",
+      "turnoverMillion": 476,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "안정적인 우상향 및 매물대 소화",
+      "playPlan": "저점 매수 후 중기 홀딩 전략",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "바이오",
+        "세포치료제"
+      ],
+      "summary": "바이오 섹터 내 안정적 매집 국면",
+      "reason": "점진적 거래량 증가",
+      "chart": "완만한 횡보 후 고개 듦",
+      "news": "바이오 섹터 개별 호재"
+    },
+    {
+      "name": "인디에프",
+      "market": "KOSPI",
+      "pct": "+4.32%",
+      "isUp": true,
+      "sectorTag": "기타·개별주",
+      "turnoverMillion": 141,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "안정적 변동폭 내에서 매수세 유입",
+      "playPlan": "단기 박스권 상단 돌파 여부 체크",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "경인전철",
+        "자산주"
+      ],
+      "summary": "철도 지하화 등 정책 테마 연동",
+      "reason": "정책 관련 수혜 기대",
+      "chart": "박스권 상단 테스트",
+      "news": "경인전철 지하화 계획 반영"
+    },
+    {
+      "name": "쎄노텍",
+      "market": "KOSDAQ",
+      "pct": "+4.24%",
+      "isUp": true,
+      "sectorTag": "2차전지·에너지",
+      "turnoverMillion": 110,
+      "signalTag": "선점 1차 후보",
+      "priceZone": "등락폭 제한 구간(-3.5%~+4.5%)",
+      "accumulationClue": "소폭 상승세 속 바닥권 매집 흔적",
+      "playPlan": "이평선 수렴 구간 분할 매수",
+      "categories": [
+        "accumulation"
+      ],
+      "tags": [
+        "세라믹",
+        "소재"
+      ],
+      "summary": "소재 관련 저가 매수세 유입",
+      "reason": "낙폭 과대 후 반등 시도",
+      "chart": "바닥권 횡보",
+      "news": "소재 산업 동향"
     }
   ],
   "sectors": [
     {
-      "title": "방산·우주",
-      "badge": "주도 테마",
-      "summary": "우주항공 관련 종목군 중심 강세 형성",
+      "title": "우주항공·방산",
+      "badge": "주도",
+      "summary": "대규모 거래대금 유입 속 대장주 및 관련 후발주 동반 강세",
       "items": [
-        "AP위성 (대장주)",
-        "하나에어로",
-        "루미르 (후발주)"
+        "AP위성",
+        "다비오"
       ]
     },
     {
-      "title": "핀테크·결제 및 보안",
-      "badge": "강세 테마",
-      "summary": "보안 및 IT 관련 종목군 자금 집중",
+      "title": "핀테크·결제",
+      "badge": "강세",
+      "summary": "핀테크 협업 및 플랫폼 확장 뉴스와 함께 상한가 및 강한 상승세 기록",
       "items": [
-        "한컴위드 (대장주)"
+        "뱅크웨어글로벌",
+        "아주IB투자"
+      ]
+    },
+    {
+      "title": "2차전지·에너지·소재",
+      "badge": "확산",
+      "summary": "희토류, 전선, 원자재 관련 종목들이 상한가 및 급등세 연출",
+      "items": [
+        "유니온머티리얼",
+        "LS에코에너지",
+        "유니온",
+        "두산에너빌리티",
+        "리튬포어스",
+        "쎄노텍",
+        "한온시스템"
+      ]
+    },
+    {
+      "title": "반도체·AI",
+      "badge": "순환",
+      "summary": "미국 반도체주 약세에도 국내 관련주 장초반 강세 및 개별 AI 종목 급등",
+      "items": [
+        "인터엑스"
       ]
     },
     {
       "title": "바이오·제약",
-      "badge": "순환매 테마",
-      "summary": "대형주 및 개별 제약바이오주 고른 분포",
+      "badge": "관심",
+      "summary": "개별 제약바이오 종목 중심의 변동성 장세",
       "items": [
-        "삼성에피스홀딩스 (대장주)",
-        "넥스아이",
-        "마크로젠"
-      ]
-    },
-    {
-      "title": "2차전지·에너지",
-      "badge": "거래대금 집중",
-      "summary": "초대형 거래대금 유입 종목 포진",
-      "items": [
-        "데스틴파워 (대장주)",
-        "디에스케이",
-        "유니온머티리얼"
+        "글로본",
+        "이엔셀"
       ]
     }
   ],
   "news": [
     {
-      "title": "글로벌 사모운용사 아디안 해킹…\"韓소재 정보주체도 영향 가능성\"",
+      "title": "[특징주] 삼전·닉스, 美반도체 급락에도 장초반 2%대 강세",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "프랑스 사모투자 운용사 아디안 외부 해킹 공격 발생, 국내 영향 주시",
-      "relatedStocks": []
-    },
-    {
-      "title": "펄어비스, 1천억원 규모 자사주 소각…\"기업가치 제고\"",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "펄어비스 이사회 결의 통해 자사주 300만주 이상 소각 결정",
+      "summary": "삼성전자와 SK하이닉스가 미국 반도체주 급락에도 불구, 23일 장 초반 강세를 보임.",
       "relatedStocks": [
-        "펄어비스"
+        "삼성전자",
+        "SK하이닉스"
       ]
     },
     {
-      "title": "증시 약세에 국고채 금리 일제히 하락…3년물 연 3.475%(종합)",
+      "title": "에이티넘인베, 김제욱 사장 승진 인사…\"대형 펀드 운용역량 강화\"",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "국내 증시 약세 속 국고채 금리 일제히 하락세 기록",
-      "relatedStocks": []
-    },
-    {
-      "title": "AK홀딩스 \"자회사 에이케이아이에스 주식 303억원에 추가취득\"",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "코스피 상장사 AK홀딩스 자회사 주식 추가 취득 공시",
+      "summary": "국내 대형 벤처캐피털 에이티넘인베스트먼트 임원 인사 단행.",
       "relatedStocks": [
-        "AK홀딩스"
+        "에이티넘인베스트먼트"
       ]
     },
     {
-      "title": "\"내년 경제정책, 성장·민생 동시제고…현장애로 해소도 속도를\"(종합)",
+      "title": "삼성물산, 토스페이먼츠 손잡고 공간·핀테크 융합서비스 개발",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "경제계 2027년도 경제정책방향에 대해 성장 및 민생 안정 도모 환영",
-      "relatedStocks": []
-    },
-    {
-      "title": "여수상의 \"산업용 전기요금 kWh당 최대 15.4원 인하 환영\"",
-      "source": "연합뉴스 경제",
-      "category": "마감뉴스",
-      "summary": "정부 내년 4월부터 산업용 전기요금 지역별 인하 방침 환영",
-      "relatedStocks": []
-    },
-    {
-      "title": "KT&G, 차기 사장 선임 절차 착수…내년 2월 말 최종 후보 선정",
-      "source": "연합뉴스 경제",
-      "category": "마감뉴스",
-      "summary": "KT&G 전날 이사회에서 사장 후보 심사 기준 및 사추위 구성안 의결",
+      "summary": "삼성물산이 토스페이먼츠와 협력해 스마트 빌딩 플랫폼에 결제 기능 도입.",
       "relatedStocks": [
-        "KT&G"
+        "삼성물산"
       ]
     },
     {
-      "title": "[경제스냅] 에잇퍼센트, 3개월 연속 흑자…RWA 등 신사업 확장",
+      "title": "경인전철 인천역∼온수역 지하화 국토부 종합계획에 반영",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "온라인투자연계금융업체 에잇퍼센트 AX 통한 생산성 향상으로 3개월 연속 영업이익 흑자",
-      "relatedStocks": []
+      "summary": "경인전철 지하화 사업이 국가 철도망계획에 담김.",
+      "relatedStocks": [
+        "인디에프"
+      ]
     }
   ]
 }
