@@ -1,5 +1,5 @@
 {
-  "dateLabel": "2026년 12월 31일 (목) 시황 업데이트 (11:18 KST)",
+  "dateLabel": "2026년 12월 31일 (목) 시황 업데이트 (12:14 KST)",
   "newsDateLabel": "12/31 기준",
   "kospiClose": "5,177.80",
   "kospiChange": "-1.16% (-60.64pt)",
@@ -7,8 +7,8 @@
   "kosdaqChange": "+2.27% (+17.31pt)",
   "topTheme": "보안·AI·바이오",
   "marketDirection": "코스피 약세(-1.16%) · 코스닥 강세(+2.27%) → 지수 온도차 장세 · 주도주·수급 선별 대응",
-  "moneyFlowSummary": "거래대금 상위 종목을 중심으로 디지털 보안, AI 응용, 바이오 섹터에 자금이 집중되는 흐름입니다.",
-  "supplyNote": "외국인과 기관의 수급은 혼조세를 보이며 개별 종목 장세가 전개 중입니다.",
+  "moneyFlowSummary": "지니언스, 인터엑스 등 보안 및 AI 관련 종목에 강한 거래대금이 유입됨.",
+  "supplyNote": "기관 및 외인 수급이 개별 주도주를 중심으로 분산 유입되는 양상",
   "foreignTop": [
     "엔키화이트햇",
     "안랩"
@@ -20,30 +20,30 @@
   "compressedPicks": [
     {
       "role": "눌림·선점 후보",
+      "name": "지니언스",
+      "market": "KOSDAQ",
+      "pct": "+21.68%",
+      "sectorTag": "보안·소프트웨어",
+      "reason": "대규모 거래대금 유입과 함께 강력한 모멘텀 유지 중",
+      "htsCheck": "시가 공방 후 5일선 지지 여부 및 외국인 연속 순매수 체결 강도 확인"
+    },
+    {
+      "role": "주도 섹터 후발주",
+      "name": "인터엑스",
+      "market": "KOSDAQ",
+      "pct": "+23.75%",
+      "sectorTag": "AI·자율제조",
+      "reason": "AI 관련 섹터 강세 속 높은 거래대금 수반하며 급등",
+      "htsCheck": "장 초반 프로그램 매매 동향 및 직전 고점 돌파 여부 확인"
+    },
+    {
+      "role": "대장주 갭 관찰",
       "name": "삼성바이오로직스",
       "market": "KOSPI",
       "pct": "+8.25%",
       "sectorTag": "바이오·제약",
-      "reason": "대형주 중 강한 거래대금 유입과 함께 상승 흐름 유지",
-      "htsCheck": "시가총액 상위 종목의 외국인 순매수 지속 여부 및 거래량 유지 체크"
-    },
-    {
-      "role": "주도 섹터 후발주",
-      "name": "한컴위드",
-      "market": "KOSDAQ",
-      "pct": "+24.16%",
-      "sectorTag": "반도체·AI",
-      "reason": "보안 및 AI 관련주 테마 속에서 높은 거래대금과 급등세 연출",
-      "htsCheck": "단기 급등에 따른 차익실현 매물 소화 과정 및 분봉 지지선 확인"
-    },
-    {
-      "role": "대장주 갭 관찰",
-      "name": "지니언스",
-      "market": "KOSDAQ",
-      "pct": "+21.68%",
-      "sectorTag": "반도체·AI",
-      "reason": "당일 거래대금 최상위를 기록하며 섹터 내 대장주 역할 수행",
-      "htsCheck": "시가 이후 갭상승 유지 여부와 장초반 체결강도 집중도 체크"
+      "reason": "정책 펀드 기대감 및 대형주 수급 유입으로 강한 상승 흐름",
+      "htsCheck": "갭상승 이후 차익실현 매물 소화 과정 및 거래량 추이 관찰"
     }
   ],
   "stocks": [
@@ -52,69 +52,69 @@
       "market": "KOSDAQ",
       "pct": "+21.68%",
       "isUp": true,
-      "sectorTag": "반도체·AI",
+      "sectorTag": "보안·소프트웨어",
       "turnoverMillion": 602510.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "거래대금 6,025억 원 이상 유입되며 섹터 내 대장주 역할",
-      "playPlan": "시가 이후 눌림목 형성 시 거래량 감소 여부 체크",
+      "accumulationClue": "압도적인 거래대금과 함께 강한 상승세 기록",
+      "playPlan": "장중 호가창 매수 잔량 집중도와 분봉 눌림목 지지 확인",
       "categories": [
         "turnover"
       ],
       "tags": [
         "보안",
-        "AI"
+        "거래대금1위"
       ],
-      "summary": "거래대금 1위 기록하며 강한 상승세 유지",
-      "reason": "압도적인 거래대금과 주가 상승률 동반 기록",
-      "chart": "상승 추세 중 단기 이격 확대",
-      "news": "보안 및 AI 관련 수급 집중"
+      "summary": "시장 내 가장 많은 거래대금을 기록하며 보안 섹터 상승을 주도",
+      "reason": "거래대금 6,025억 원 집중",
+      "chart": "상승 캔들 이후 고가권 횡보",
+      "news": "보안 및 AI 관련 수혜 기대감 지속"
     },
     {
       "name": "인터엑스",
       "market": "KOSDAQ",
       "pct": "+23.75%",
       "isUp": true,
-      "sectorTag": "반도체·AI",
+      "sectorTag": "AI·자율제조",
       "turnoverMillion": 307527.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "3,075억 원 규모의 대규모 거래대금 유입",
-      "playPlan": "전일 고가 부근에서의 공방 및 수급 유입 체크",
+      "accumulationClue": "대규모 거래대금 수반하며 강한 탄력 유지",
+      "playPlan": "후발주 추격매수보다는 거래량 감소 시 눌림 공략",
       "categories": [
         "turnover"
       ],
       "tags": [
         "AI",
-        "디지털전환"
+        "자율제조"
       ],
-      "summary": "대규모 거래대금과 함께 급등세 시현",
-      "reason": "높은 거래대금 동반한 강한 매수세",
-      "chart": "장대양봉 이후 변동성 확대 구간",
-      "news": "AI 인프라 관련 수혜 기대감"
+      "summary": "AI 관련 모멘텀으로 거래대금 상위권 안착",
+      "reason": "거래대금 3,075억 원 유입",
+      "chart": "장대양봉 형성 후 변동성 확대",
+      "news": "디지털 전환 및 스마트팩토리 관련 이슈"
     },
     {
       "name": "한컴위드",
       "market": "KOSDAQ",
       "pct": "+24.16%",
       "isUp": true,
-      "sectorTag": "반도체·AI",
+      "sectorTag": "보안·소프트웨어",
       "turnoverMillion": 202059.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "2,020억 원 거래대금 동반한 강한 탄력",
-      "playPlan": "후발주 순환매 시 체결 강도 유지 여부 확인",
+      "accumulationClue": "보안 테마 전반의 온기로 대규모 거래대금 발생",
+      "playPlan": "전일 고점 부근 수급 유입 여부 체크",
       "categories": [
         "turnover"
       ],
       "tags": [
         "보안",
-        "블록체인"
+        "핀테크"
       ],
-      "summary": "보안 및 AI 테마 내에서 높은 상승률과 거래대금 기록",
-      "reason": "테마 순환매 속 강한 후발 매수세 유입",
-      "chart": "저항선 돌파 시도 구간",
-      "news": "보안 관련 이슈 연동"
+      "summary": "보안 섹터 강세 속 급등 흐름 연출",
+      "reason": "거래대금 2,020억 원 기록",
+      "chart": "급등 패턴 유지",
+      "news": "보안 관련 테마 순환매"
     },
     {
       "name": "삼성바이오로직스",
@@ -125,8 +125,8 @@
       "turnoverMillion": 181814.0,
       "signalTag": "거래대금 상위",
       "priceZone": "중기 변동 구간",
-      "accumulationClue": "대형주임에도 1,818억 원의 풍부한 거래대금 유입",
-      "playPlan": "기관 및 외국인 양매수세 지속 여부 확인",
+      "accumulationClue": "코스피 대형주 중 이례적인 대규모 거래대금 유입",
+      "playPlan": "외국인 및 기관 수급 양방향 체결 강도 관찰",
       "categories": [
         "turnover"
       ],
@@ -134,22 +134,22 @@
         "바이오",
         "대형주"
       ],
-      "summary": "코스피 시가총액 상위 종목 중 강한 상승세",
-      "reason": "대형 바이오주 수급 집중",
-      "chart": "중기 박스권 상단 돌파 시도",
-      "news": "바이오 섹터 전반의 호조"
+      "summary": "바이오 정책펀드 기대감과 대형주 수급 결합",
+      "reason": "바이오 정책 관련 호재 및 거래대금 집중",
+      "chart": "장기 이평선 돌파 시도",
+      "news": "제약바이오 정책펀드 1조원 돌파 임박 소식"
     },
     {
       "name": "페스카로",
       "market": "KOSDAQ",
       "pct": "+19.36%",
       "isUp": true,
-      "sectorTag": "반도체·AI",
+      "sectorTag": "자율주행·보안",
       "turnoverMillion": 163745.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "1,637억 원 거래대금 수반",
-      "playPlan": "단기 차익실현 매물 대응 및 지지선 확인",
+      "accumulationClue": "자율주행 및 보안 관련 매수세 집중",
+      "playPlan": "체결강도 100 이상 유지 여부 확인",
       "categories": [
         "turnover"
       ],
@@ -157,22 +157,22 @@
         "자율주행",
         "보안"
       ],
-      "summary": "차량용 소프트웨어 보안 관련 강세",
-      "reason": "성장 테마 수급 유입",
-      "chart": "급등 후 횡보 흐름",
-      "news": "자율주행 보안 부각"
+      "summary": "차량용 보안 및 자율주행 모멘텀 반영",
+      "reason": "거래대금 상위권 진입",
+      "chart": "급등 후 단기 숨고르기",
+      "news": "미래 모빌리티 보안 이슈"
     },
     {
       "name": "에코프로머티",
       "market": "KOSPI",
       "pct": "+17.98%",
       "isUp": true,
-      "sectorTag": "2차전지·에너지",
+      "sectorTag": "2차전지·소재",
       "turnoverMillion": 113639.0,
       "signalTag": "거래대금 상위",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "1,136억 원 거래대금과 함께 반등 시도",
-      "playPlan": "2차전지 섹터 수급 연속성 체크",
+      "accumulationClue": "2차전지 소재 관련 수급 유입",
+      "playPlan": "매수 호가 잔량 두께와 체결 창구 확인",
       "categories": [
         "turnover"
       ],
@@ -180,10 +180,10 @@
         "2차전지",
         "소재"
       ],
-      "summary": "2차전지 관련주 반등 흐름 주도",
-      "reason": "저가 매수세 유입",
-      "chart": "바닥권 탈피 후 거래량 증가",
-      "news": "에너지 소재 관련 동향"
+      "summary": "코스닥 강세 속 2차전지 소재주 반등",
+      "reason": "거래대금 1,136억 원 유입",
+      "chart": "저점 매수세 유입 흔적",
+      "news": "배터리 소재 관련 업황 기대감"
     },
     {
       "name": "삼성에피스홀딩스",
@@ -194,8 +194,8 @@
       "turnoverMillion": 110579.0,
       "signalTag": "거래대금 상위",
       "priceZone": "중기 변동 구간",
-      "accumulationClue": "1,105억 원 거래대금 유입",
-      "playPlan": "바이오 대형주와 연동된 흐름 관찰",
+      "accumulationClue": "바이오 섹터 전반의 수급 확산",
+      "playPlan": "기관 수급의 지속 여부 체크",
       "categories": [
         "turnover"
       ],
@@ -203,10 +203,10 @@
         "바이오",
         "지주사"
       ],
-      "summary": "바이오 섹터 강세 속 안정적 상승",
-      "reason": "업종 전반의 매수세 확산",
-      "chart": "우상향 안정적 패턴",
-      "news": "제약·바이오 투자 심리 개선"
+      "summary": "바이오 관련주 동반 상승",
+      "reason": "거래대금 상위 종목 포착",
+      "chart": "완만한 우상향 추세",
+      "news": "바이오 정책펀드 수혜 기대"
     },
     {
       "name": "제논",
@@ -215,22 +215,22 @@
       "isUp": true,
       "sectorTag": "기타·개별주",
       "turnoverMillion": 107224.0,
-      "signalTag": "상승률 상위",
+      "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
       "accumulationClue": "상한가 진입 직전의 강력한 매수세",
-      "playPlan": "상한가 안착 여부 및 체결 강도 모니터링",
+      "playPlan": "익일 갭상승 비율 및 차익실현 물량 소화 관찰",
       "categories": [
         "turnover",
         "gainer"
       ],
       "tags": [
-        "급등주",
-        "개별주"
+        "상한가",
+        "급등주"
       ],
-      "summary": "상한가 임박한 강한 상승세와 거래대금 집중",
-      "reason": "단기 모멘텀에 의한 매수세 집중",
-      "chart": "장기 이평선 돌파 장대양봉",
-      "news": "개별 호재성 재료 유입"
+      "summary": "상한가 근접 마감하며 높은 거래대금 동반",
+      "reason": "상승률 및 거래대금 동시 상위",
+      "chart": "상한가 안착 패턴",
+      "news": "개별 호재성 재료 반영"
     },
     {
       "name": "강원에너지",
@@ -241,20 +241,20 @@
       "turnoverMillion": 41931.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "상한가 마감 및 거래대금 유입",
-      "playPlan": "익일 오버나잇 및 갭상승 출발 여부 확인",
+      "accumulationClue": "상한가 직행하며 강한 매수세 과시",
+      "playPlan": "오버나이트 물량 소화 과정 체크",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "에너지",
-        "상한가"
+        "상한가",
+        "에너지"
       ],
-      "summary": "에너지 관련 테마 상한가 기록",
-      "reason": "매수세 집중으로 상한가 달성",
-      "chart": "상한가 안착 차트",
-      "news": "신재생에너지 관련 모멘텀"
+      "summary": "에너지 및 2차전지 관련 상한가 기록",
+      "reason": "상승률 상위 종목",
+      "chart": "상한가 마감 캔들",
+      "news": "에너지 관련 모멘텀 부각"
     },
     {
       "name": "바이넥스",
@@ -265,44 +265,92 @@
       "turnoverMillion": 25295.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "제약 바이오 섹터 내 상한가 기록",
-      "playPlan": "바이오 후발주 확산 여부 체크",
+      "accumulationClue": "제약바이오 섹터 강세 속 상한가 달성",
+      "playPlan": "익일 시가 형성 위치와 거래량 집중도 확인",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "바이오",
-        "상한가"
+        "상한가",
+        "바이오"
       ],
-      "summary": "바이오주 강세 속 상한가 진입",
-      "reason": "바이오 섹터 수급 집중",
-      "chart": "상한가 상단 마감",
-      "news": "바이오 투자 심리 회복"
+      "summary": "제약바이오 수급 집중으로 상한가 기록",
+      "reason": "상승률 상위",
+      "chart": "상한가 안착",
+      "news": "바이오 정책 펀드 등 업종 호재"
+    },
+    {
+      "name": "제이케이시냅스",
+      "market": "KOSDAQ",
+      "pct": "+29.94%",
+      "isUp": true,
+      "sectorTag": "기타·개별주",
+      "turnoverMillion": 2036.0,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "적은 거래대금으로 상한가 진입",
+      "playPlan": "변동성 주의 및 체결 속도 모니터링",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상한가",
+        "저가주"
+      ],
+      "summary": "개별 테마에 따른 상한가 달성",
+      "reason": "상승률 상위",
+      "chart": "상한가 마감",
+      "news": "개별 이슈 반영"
+    },
+    {
+      "name": "광진실업",
+      "market": "KOSDAQ",
+      "pct": "+29.94%",
+      "isUp": true,
+      "sectorTag": "기타·개별주",
+      "turnoverMillion": 1152.0,
+      "signalTag": "상한가",
+      "priceZone": "단기 급등 구간",
+      "accumulationClue": "급등 패턴 형성",
+      "playPlan": "단기 과열 여부 확인",
+      "categories": [
+        "gainer",
+        "limit"
+      ],
+      "tags": [
+        "상한가",
+        "품절주"
+      ],
+      "summary": "품절주 성격의 상한가 기록",
+      "reason": "상승률 상위",
+      "chart": "상한가 캔들",
+      "news": "개별 테마 순환"
     },
     {
       "name": "뷰노",
       "market": "KOSDAQ",
       "pct": "+29.91%",
       "isUp": true,
-      "sectorTag": "바이오·제약",
+      "sectorTag": "바이오·의료AI",
       "turnoverMillion": 10627.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "의료 AI 관련 상한가 달성",
-      "playPlan": "의료 AI 테마 연속성 확인",
+      "accumulationClue": "의료AI 및 바이오 강세와 함께 상한가",
+      "playPlan": "의료AI 섹터 전반의 동반 상승 여부 체크",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "의료AI",
-        "상한가"
+        "상한가",
+        "의료AI"
       ],
-      "summary": "의료 AI 대표주 상한가 기록",
-      "reason": "AI 및 바이오 융합 모멘텀",
+      "summary": "의료AI 모멘텀으로 상한가 진입",
+      "reason": "상승률 상위",
       "chart": "상한가 안착",
-      "news": "AI 의료 서비스 확대 기대"
+      "news": "바이오 및 AI 융합 섹터 강세"
     },
     {
       "name": "소마젠",
@@ -313,44 +361,44 @@
       "turnoverMillion": 27320.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "유전체 분석 관련 상한가 기록",
-      "playPlan": "후발 바이오주 동조화 현상 체크",
+      "accumulationClue": "바이오 섹터 매수세 유입으로 상한가 달성",
+      "playPlan": "익일 거래대금 유지 여부 관찰",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "유전체",
-        "상한가"
+        "상한가",
+        "바이오"
       ],
-      "summary": "바이오 테마 확산에 따른 상한가",
-      "reason": "바이오 매수세 전이",
-      "chart": "상한가 마감",
-      "news": "바이오 관련 연구개발 이슈"
+      "summary": "제약바이오 강세 속 상한가 마감",
+      "reason": "상승률 상위",
+      "chart": "상한가 캔들",
+      "news": "바이오 정책 관련 기대감"
     },
     {
       "name": "뉴온",
       "market": "KOSDAQ",
       "pct": "+29.87%",
       "isUp": true,
-      "sectorTag": "기타·개별주",
+      "sectorTag": "바이오·제약",
       "turnoverMillion": 4525.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "개별 재료에 의한 상한가 마감",
-      "playPlan": "거래량 동반 여부 및 단기 변동성 주의",
+      "accumulationClue": "바이오 테마 순환매 속 상한가",
+      "playPlan": "후속 매수세 유입 확인",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "개별주",
-        "상한가"
+        "상한가",
+        "바이오"
       ],
-      "summary": "개별 모멘텀으로 상한가 달성",
-      "reason": "단기 수급 집중",
-      "chart": "상한가 안착",
-      "news": "개별 호재"
+      "summary": "바이오 관련 개별 호재로 상한가 기록",
+      "reason": "상승률 상위",
+      "chart": "상한가 마감",
+      "news": "바이오 섹터 강세"
     },
     {
       "name": "바이오톡스텍",
@@ -361,30 +409,29 @@
       "turnoverMillion": 9299.0,
       "signalTag": "상한가",
       "priceZone": "단기 급등 구간",
-      "accumulationClue": "비임상 시험 전문 기업 상한가 기록",
-      "playPlan": "바이오 섹터 전반의 흐름과 연동 관찰",
+      "accumulationClue": "비임상 CRO 및 바이오 관련 상한가",
+      "playPlan": "바이오 섹터 대장주 움직임과 연동 확인",
       "categories": [
         "gainer",
         "limit"
       ],
       "tags": [
-        "비임상",
-        "상한가"
+        "상한가",
+        "CRO"
       ],
-      "summary": "바이오 섹터 강세 속 상한가 진입",
-      "reason": "바이오 섹터 순환매",
-      "chart": "상한가 마감",
-      "news": "바이오 연구 수혜"
+      "summary": "바이오주 전반의 강세 흐름에 동참",
+      "reason": "상승률 상위",
+      "chart": "상한가 안착",
+      "news": "제약바이오 정책 펀드 수혜 기대"
     }
   ],
   "sectors": [
     {
-      "title": "반도체·AI 및 보안",
+      "title": "보안·소프트웨어",
       "badge": "주도",
-      "summary": "지니언스, 인터엑스, 한컴위드 등 거래대금 상위권 독점",
+      "summary": "지니언스, 한컴위드 등 대규모 거래대금 유입",
       "items": [
         "지니언스",
-        "인터엑스",
         "한컴위드",
         "페스카로"
       ]
@@ -392,7 +439,7 @@
     {
       "title": "바이오·제약",
       "badge": "강세",
-      "summary": "삼성바이오로직스 및 다수 중소형 바이오주 상한가 기록",
+      "summary": "정책 펀드 기대감 및 다수 상한가 종목 배출",
       "items": [
         "삼성바이오로직스",
         "삼성에피스홀딩스",
@@ -403,103 +450,81 @@
       ]
     },
     {
+      "title": "AI·자율제조",
+      "badge": "관심",
+      "summary": "인터엑스를 중심으로 한 기술주 강세",
+      "items": [
+        "인터엑스"
+      ]
+    },
+    {
       "title": "2차전지·에너지",
       "badge": "반등",
-      "summary": "에코프로머티 및 강원에너지 중심의 수급 유입",
+      "summary": "에코프로머티 및 강원은너지 중심 매수세",
       "items": [
-        "에코프로머티",
-        "강원에너지"
+        "강원에너지",
+        "에코프로머티"
       ]
     }
   ],
   "news": [
     {
-      "title": "올해 11월까지 국세 453.9조원 걷혀…작년보다 100조원 늘어",
+      "title": "인권위, 자본시장법 개정안에 \"인권정보도 의무공시에 포함해야\"",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(세종=연합뉴스) 이미령 기자 = 올해 11월까지 국세가 453조9천억원 걷혔다.",
+      "summary": "국가인권위원회는 기업의 인권존중 책임을 강화하기 위해 인권·노동 정보를 기업 의무공시 대상에 포함하도록 자본시장에 권고함.",
       "relatedStocks": []
     },
     {
-      "title": "[인사] 한국신용평가",
+      "title": "中 12월 제조업 PMI 49.5…중소기업 약세 속 '경기 위축' 유지",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "◇ 승진",
+      "summary": "중국의 12월 제조업 구매관리자지수가 소폭 상승했으나 여전히 경기 위축 국면을 지속함.",
       "relatedStocks": []
     },
     {
-      "title": "비트코인, 공식 깨고 사상 첫 2년 연속 하락…\"절망의 구렁텅이\"",
+      "title": "유망 제약바이오 기업 투자 정책펀드 내년 1월 누적 1조원 돌파",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(로스앤젤레스=연합뉴스) 김경윤 특파원 = 대표적인 가상화폐 비트코인 가격이 거래를 시작한 이래 처음으로 2년 연속 하락할 전망이다.",
-      "relatedStocks": []
-    },
-    {
-      "title": "NRG, 텍사스서 데이터센터 전용 전력공급 계약",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 정주호 기자 = 미국 텍사스주에서 인공지능(AI) 데이터센터 규제 논란이 이어지는 가운데 전용 가스발전소까지 함께 짓는 대형 ...",
-      "relatedStocks": []
-    },
-    {
-      "title": "미국 NSA \"암호체계 전환 시급\" 또 경고",
-      "source": "연합뉴스 증시",
-      "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 주종국 기자 = 미국 국가안보국(NSA)이 인공지능(AI) 기술 발전이 인터넷 보안의 근간을 위협할 수 있다는 우려가 커지고 ...",
+      "summary": "국내 제약바이오 기업의 신약 개발과 해외 진출을 지원하는 바이오 정책펀드의 누적 조성 규모가 내년 1월 1조원을 돌파할 예정임.",
       "relatedStocks": [
-        "지니언스",
-        "한컴위드"
+        "삼성바이오로직스",
+        "바이넥스"
       ]
     },
     {
-      "title": "새해 은행 대출 문턱 낮아진다…KB·하나 대출 제한 완화(종합)",
+      "title": "비트코인 5%대 급등 5만달러 회복…양자 위협 대응 절충안 나와",
       "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 채새롬 이도흔 기자 = 새해 주요 은행들이 대출 제한 조치를 잇달아 완화하면서 실수요자들의 대출 문턱도 다소 낮아질 것으로 보...",
+      "summary": "올해 마지막 날 비트코인 가격이 5% 넘게 급등하며 5만달러선을 회복함.",
       "relatedStocks": []
     },
     {
-      "title": "[신년사] 김철주 생보협회장 \"연금보험 활성화에 역량 집중\"",
-      "source": "연합뉴스 경제",
+      "title": "\"타임폴리오 美지수 액티브 ETF, 4년 연속 비교지수 수익률 상회\"",
+      "source": "연합뉴스 증시",
       "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 강수련 기자 = 김철주 생명보험협회장은 새해 연금보험 활성화 등을 통해 미래 성장 기반을 마련하고, 본업 경쟁력도 강화하겠다고...",
+      "summary": "타임폴리오자산운용의 주요 미국 주식형 액티브 ETF가 우수한 성과를 기록함.",
       "relatedStocks": []
     },
     {
-      "title": "전주시, 보조금 전용계좌 개설 기관 2→5곳 확대",
+      "title": "올해 중고차 피해 구제 신청 급증…70%는 '성능·상태 불일치'",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "(전주=연합뉴스) 김동철 기자 = 전북 전주시는 전주송천새마을금고, 전주파티마신협, 김제수협과 '지방보조금 전용계좌 업무협약'을 체결했다고 31...",
+      "summary": "한국소비자원은 올해 중고차 피해 구제 신청이 전년 대비 2배 이상 급증했다고 발표함.",
       "relatedStocks": []
     },
     {
-      "title": "HD현중, 연말 성과금 5천억원 지급…직영·협력사 3만7천명 대상",
+      "title": "내년 오피스텔·상가 기준시가 2년째 동반 하락…서울만 상승",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "(울산=연합뉴스) 김근주 기자 = HD현대중공업은 조선업 호황으로 직영 및 사내 협력사 근로자 3만7천여 명에게 총 5천억원이 넘는 올해 연말 ...",
-      "relatedStocks": [
-        "HD현대중공업"
-      ]
-    },
-    {
-      "title": "내년 상반기 건설임금 일 평균 28만4천원…1.62% 올라",
-      "source": "연합뉴스 경제",
-      "category": "마감뉴스",
-      "summary": "(서울=연합뉴스) 서미숙 기자 = 최근 건설업 임금 상승세는 지속되고 있지만 건설경기 위축으로 상승폭은 둔화한 것으로 나타났다.",
+      "summary": "전국 오피스텔·상업용 건물 기준시가가 2년 연속 동반 하락하는 가운데 서울은 유일하게 상승세를 기록함.",
       "relatedStocks": []
     },
     {
-      "title": "해양수산부, 1월의 수산물 '홍합·뱀장어' 선정",
+      "title": "'취임 100일' 이소영 장관 \"자영업 대책 마련하고 양극화 완화\"",
       "source": "연합뉴스 경제",
       "category": "마감뉴스",
-      "summary": "(부산=연합뉴스) 이영재 기자 = 해양수산부는 새해 1월 '이달의 수산물'로 홍합과 뱀장어를 선정했다고 31일 밝혔다.",
-      "relatedStocks": []
-    },
-    {
-      "title": "북극항로·해양수도권 지원 업무, 해양진흥공사가 맡는다",
-      "source": "연합뉴스 경제",
-      "category": "마감뉴스",
-      "summary": "(부산=연합뉴스) 이영재 기자 = 정부의 국정과제인 북극항로 활성화와 남부 해양수도권 육성을 지원할 전담 기관이 지정됐다.",
+      "summary": "중소벤처기업부 장관이 자영업자에 대한 근본적인 대책 마련과 대·중소기업 간 양극화 완화를 약속함.",
       "relatedStocks": []
     }
   ]
